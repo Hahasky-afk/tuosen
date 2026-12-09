@@ -298,6 +298,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(28px + env(safe-area
 .cat.basics:after{background:linear-gradient(0deg,#000d 0,#0000 40%)}
 .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
 html[lang^=zh]{--d:"Noto Sans TC","Anton",sans-serif;--b:"Space Grotesk","Noto Sans TC",system-ui,sans-serif}
+html[lang=zh-Hans]{--d:"Noto Sans SC","PingFang SC","Microsoft YaHei","Anton",sans-serif;--b:"Space Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html[lang^=zh] h1,html[lang^=zh] h2,html[lang^=zh] h3{font-weight:700;letter-spacing:.02em;line-height:1.25}
 html[lang^=zh] .hero h1{line-height:1.2}
 @media (max-width:640px){.srch{width:100%}}
