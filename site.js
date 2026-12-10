@@ -44,16 +44,16 @@ form.addEventListener('submit',async e=>{
   sent.hidden=true;formError.hidden=true;fallback.hidden=true;
   const f=e.target;if(!f.checkValidity()){f.reportValidity();return}
   const v=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
-  const wa=v('f-wa'),mail=v('f-mail');
+  const wa=v('f-wa'),mail=v('f-mail')||(wa.includes('@')?wa:'');
   if(!wa&&!mail){showError('needContact');const el=document.getElementById('f-wa');if(el)el.focus();return}
-  if(wa&&wa.replace(/\D/g,'').length<6){showError('badWa');const el=document.getElementById('f-wa');if(el)el.focus();return}
+  if(wa&&!wa.includes('@')&&wa.length<3){showError('badWa');const el=document.getElementById('f-wa');if(el)el.focus();return}
   const fl=[...document.getElementById('f-files').files];
   if(fl.length>5){showError('tooMany');return}
   if(fl.reduce((a,x)=>a+x.size,0)>10e6){showError('tooLarge');return}
   if(fl.some(x=>!/\.(jpe?g|png|pdf)$/i.test(x.name))){showError('badType');return}
   if(v('f-hp')){showError('failed',true);return}
   const submittedCodes=[...picked];
-  const subj=('Inquiry from '+(v('f-co')||v('f-name'))+(v('f-country')?' ('+v('f-country')+')':'')+(wa?' [WA: '+wa+']':'')).replace(/[\r\n]/g,' ').slice(0,250);
+  const subj=('Inquiry from '+(v('f-co')||v('f-name')||wa)+(v('f-country')?' ('+v('f-country')+')':'')+(wa?' ['+wa+']':'')).replace(/[\r\n]/g,' ').slice(0,250);
   const data={_subject:subj,_template:'box',name:v('f-name'),whatsapp:wa,country:v('f-country'),company:v('f-co'),product:v('f-prod'),quantity:v('f-qty'),styles:submittedCodes.join(', ')||'-',language:document.documentElement.lang,message:v('f-msg'),_honey:v('f-hp')};
   if(mail){data._replyto=mail;data.email=mail}
   let req;if(fl.length){const fd=new FormData();Object.entries(data).forEach(([k,x])=>fd.append(k,x));fl.forEach((x,i)=>fd.append('attachment'+(i?i+1:''),x));req={method:'POST',headers:{Accept:'application/json'},body:fd}}

@@ -368,3 +368,35 @@ input[type=file]::file-selector-button{font:600 14px var(--b);background:var(--a
 form .fhint{color:var(--soft);font-size:13.5px;line-height:1.45;margin-bottom:-4px}
 #form-error{border-color:#ff6b6b}
 html[dir=rtl] input[type=tel]{unicode-bidi:plaintext}
+/* 2026-12-10: v7 fast-conversion layout, full-width video, 3-line QC, clean QR cards & 3-field quote form */
+#products{padding:64px 0 56px}
+#film{padding:44px 0 60px}
+#film .film-wrap{grid-template-columns:1fr;gap:22px;align-items:stretch}
+#film .film-head h2{margin:0}
+#film .film{width:100%;max-width:100%;aspect-ratio:16/9}
+#record{padding:48px 0 56px}
+#quality{padding:56px 0 64px}
+#quality .qc{align-items:center}
+#quality .qc li{grid-template-columns:40px 1fr;align-items:baseline;padding:18px 0}
+#quality .qc li span{color:var(--ink);font-size:15.5px;line-height:1.55}
+#sizes{padding:52px 0}
+#process{padding:64px 0 48px}
+#process .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#process .step .sh{padding:16px 18px 4px}
+#process .step .sh .n{font-size:34px}
+#process .step .ic{width:30px;height:30px}
+#process .step .t{padding:8px 18px 18px}
+#faq{padding:44px 0 64px}
+#faq .faqg{grid-template-columns:1fr}
+.qr-stack{margin-top:22px;display:grid;gap:12px;max-width:340px}
+.qr-card{display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:12px;background:#101012;border:1px solid rgba(215,255,59,.28)}
+.qr-card.wa{border-color:rgba(37,211,102,.36)}
+.qr-card .qr-frame{flex:0 0 92px;width:92px;height:92px;padding:5px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.qr-card .qr-frame img{width:100%;height:100%;display:block;border-radius:3px;object-fit:contain}
+.qr-card .qr-title{margin:0;color:#fff;font:600 15px/1.35 var(--b);text-transform:none;letter-spacing:0}
+.qr-card .qr-title a{text-decoration:none;color:inherit}
+.qr-card .qr-title a:hover{color:var(--acc)}
+#contact form#q{background:var(--bg);border:1px solid var(--line);padding:28px;align-self:start}
+#contact form#q .picked{margin-bottom:2px}
+#contact form#q .opt-tag{color:var(--mut);font-weight:400;margin-inline-start:4px}
+@media (max-width:720px){#process .steps{grid-template-columns:1fr}}
