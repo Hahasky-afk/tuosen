@@ -1,5 +1,6 @@
 (() => {
   const bar = document.querySelector('.top');
+  if(!bar)return;
   const toggle = bar.querySelector('.hamb');
   const language = bar.querySelector('.lang');
   function menu(open) {
@@ -70,4 +71,51 @@
     }
   }, {rootMargin:'0px 0px -4% 0px'});
   document.querySelectorAll('.stats>div,.hd,.tile,#film .duo>*,.services article,#quality .duo>*,.steps>*,.faqg>*,.cg>*,.sheet>*').forEach(node => observer.observe(node));
+})();
+
+// Public product pictures only. A failed or stalled thumbnail must not leave a blank product card.
+(()=>{
+ const base='https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@f0fcac55971d540b6bda04e51c341cdc49c9d5fb';
+ const timers=new WeakMap();
+ let previews;
+ function monitor(img){
+   clearTimeout(timers.get(img));
+   const url=new URL(img.src,location.href);
+   if(!/^\/selection\/[\w-]+\.jpg$/.test(url.pathname)||url.origin!==location.origin)return;
+   const src=img.src;
+   const fallback=async()=>{
+     if(img.src!==src||img.naturalWidth)return;
+     const remote=base+url.pathname;
+     img.referrerPolicy='no-referrer';
+     img.src=remote;
+     previews??=fetch('/img/previews.json').then(r=>r.json()).catch(()=>({}));
+     const small=(await previews)[url.pathname.split('/').pop()];
+     if(!small||img.src!==remote)return;
+     img.style.background='white url("'+small+'") center/contain no-repeat';
+     const finish=()=>{
+       if(img.src!==remote)return;
+       if(!img.naturalWidth)img.src=small;
+       img.style.background='';
+     };
+     if(img.complete)finish();
+     else {img.addEventListener('error',finish,{once:true});img.addEventListener('load',finish,{once:true})}
+   };
+   if(img.complete){if(!img.naturalWidth)fallback();return}
+   const start=()=>timers.set(img,setTimeout(fallback,5500));
+   if(img.loading!=='lazy'||!('IntersectionObserver' in window))start();
+   else {
+     const observer=new IntersectionObserver(rows=>{
+       if(rows.some(r=>r.isIntersecting)){observer.disconnect();if(img.src===src)start()}
+     });
+     observer.observe(img);
+   }
+ }
+ document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)monitor(e.target)},true);
+ document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)clearTimeout(timers.get(e.target))},true);
+ const scan=node=>{if(node.nodeType!==1)return;if(node.matches('img.concept'))monitor(node);node.querySelectorAll('img.concept').forEach(monitor)};
+ new MutationObserver(changes=>changes.forEach(c=>{
+   if(c.type==='attributes'&&c.target.matches('img.concept')){c.target.style.background='';monitor(c.target)}
+   else c.addedNodes.forEach(scan)
+ })).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ scan(document.body);
 })();

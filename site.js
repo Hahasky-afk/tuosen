@@ -21,7 +21,7 @@ function card([code,img,k,t,z,b,sw]){
  const tags=t.map(x=>TG[x]).filter(Boolean).slice(0,2);
  const photo=conceptPhoto(code,esc(name));
  const href=T.root+'styles/'+code.toLowerCase()+'/';
- const image=T.featured.includes(code)?'<a class="ph" href="'+href+'" aria-label="'+esc(T.details+' '+code)+'">'+photo+'<span>↗</span></a>':'<div class="ph">'+photo+'</div>';
+ const image=T.featured.includes(code)?'<a class="ph" href="'+href+'" aria-label="'+esc(T.details+' '+code)+'">'+photo+'<span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>':'<div class="ph">'+photo+'</div>';
  const dots=Array.isArray(sw)&&sw.length>1?'<div class="swatches" role="group" aria-label="Colors">'+sw.map(([hex,vc],i)=>'<button type="button" class="sw" data-code="'+esc(vc)+'" style="background:'+esc(hex)+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(TSN[vc]||vc)+'" title="'+esc(TSN[vc]||vc)+'"></button>').join('')+'</div>':'';
  return '<article class="item">'+image+dots+'<div class="tx"><div class="row"><bdi>'+esc(code)+'</bdi><bdi>'+esc(z||'')+'</bdi></div><h3>'+esc(name)+'</h3>'+(tags.length?'<p>'+tags.map(esc).join(' · ')+'</p>':'')+'<button type="button" class="add" data-code="'+esc(code)+'" aria-pressed="'+picked.has(code)+'">'+esc(picked.has(code)?T.added:T.add)+'</button></div></article>';
 }
@@ -36,7 +36,9 @@ document.querySelectorAll('a[data-c]').forEach(a=>a.addEventListener('click',()=
 const filterFromUrl = new URL(location.href).searchParams.get('collection');
 if (filterFromUrl && [...document.querySelectorAll('.filters button')].some(el=>el.dataset.c===filterFromUrl)) setCat(filterFromUrl);
 let st;srch.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{q=srch.value;draw(true)},150)});
-(function load(n){fetch('/products.json?v='+(document.documentElement.dataset.pv||'')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
+(function load(n){
+ const abort=new AbortController(), deadline=setTimeout(()=>abort.abort(),5000);
+ fetch('/products.json?v='+(document.documentElement.dataset.pv||''),{signal:abort.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>JSON.parse(document.getElementById('catalog-backup').content.textContent)).finally(()=>clearTimeout(deadline)).then(d=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
 const box=document.getElementById('picked'),cta=document.getElementById('top-cta'),ctaTxt=cta.firstChild.textContent.trim();
 function drawPicked(){
   try { sessionStorage.setItem('tuosen-styles',JSON.stringify([...picked])); } catch {}
@@ -134,19 +136,54 @@ form.addEventListener('submit',async e=>{
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmbox');
 const hero=document.querySelector('.hero video'),pause=document.querySelector('.pause');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const mirror='https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@f0fcac55971d540b6bda04e51c341cdc49c9d5fb';
+const net=navigator.connection;
+const limited=net?.saveData || ['slow-2g','2g','3g'].includes(net?.effectiveType);
 const updatePause=()=>{
-  pause.textContent=hero.paused?'▶':'Ⅱ';
+  pause.innerHTML=hero.paused?'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>':'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M16 4v16"/></svg>';
   pause.setAttribute('aria-pressed',String(hero.paused));
 };
-if(reduced.matches){hero.autoplay=false;hero.pause()}
 hero.muted=true;
 hero.onplay=hero.onpause=updatePause;updatePause();
-pause.onclick=()=>hero.paused?hero.play().catch(updatePause):hero.pause();
-fv.onplay=()=>hero.pause();
-const playTour=()=>{
-  fv.controls=true;
-  fv.play().then(()=>fb.classList.add('on')).catch(()=>{fb.classList.remove('on');fv.controls=false});
-};
+// Only switch sources before playback. Pause, autoplay denial and aborted play are not network failures.
+function playback(el, sources, failed){
+  let attempt=0, timer, wanted=false;
+  const clear=()=>clearTimeout(timer);
+  function advance(){
+    if(!wanted)return;
+    clear();
+    if(attempt+1>=sources.length){wanted=false;el.pause();el.removeAttribute('src');el.load();attempt=0;failed();return}
+    attempt++;start();
+  }
+  function start(){
+    wanted=true;
+    const src=sources[attempt];
+    if(el.getAttribute('src')!==src)el.src=src;
+    clear();
+    if(!el.currentTime)timer=setTimeout(()=>{
+      // A silent origin timeout warrants a different network; a 404 can try local lite first.
+      if(attempt===0&&sources.length===3)attempt=1;
+      advance();
+    },attempt===0?6500:16000);
+    el.play().catch(e=>{
+      if(el.getAttribute('src')!==src||e.name==='AbortError'||!wanted)return;
+      if(e.name==='NotAllowedError'){clear();wanted=false;failed()}
+      else if(!el.error)advance();
+    });
+  }
+  el.addEventListener('playing',clear);
+  el.addEventListener('error',()=>{if(el.error)advance()});
+  return {start,stop(){wanted=false;clear();el.pause()}};
+}
+const lite='/video/loop-lite.mp4', tourLite='/video/tour-lite.mp4';
+const regular=matchMedia('(max-width:760px)').matches?'/video/hero-wide.mp4':'/video/hero.mp4';
+const loop=playback(hero,limited?[lite,mirror+lite]:[regular,lite,mirror+lite],updatePause);
+const tour=playback(fv,limited?[tourLite,mirror+tourLite]:['/film.mp4?v=6',tourLite,mirror+tourLite],()=>{fb.classList.remove('on');fv.controls=false});
+if(!limited&&!reduced.matches)loop.start();
+pause.onclick=()=>{if(hero.paused){fv.pause();loop.start()}else loop.stop()};
+fv.onplay=()=>loop.stop();
+fv.onplaying=()=>fb.classList.add('on');
+const playTour=()=>{loop.stop();fv.controls=true;tour.start()};
 document.getElementById('filmplay').addEventListener('click',playTour);
 document.querySelector('.cinema a').addEventListener('click',e=>{
   if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)playTour();
