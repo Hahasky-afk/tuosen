@@ -76,46 +76,61 @@
 // Public product pictures only. A failed or stalled thumbnail must not leave a blank product card.
 (()=>{
  const base='https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@f0fcac55971d540b6bda04e51c341cdc49c9d5fb';
- const timers=new WeakMap();
- let previews;
- function monitor(img){
-   clearTimeout(timers.get(img));
-   const url=new URL(img.src,location.href);
-   if(!/^\/selection\/[\w-]+\.jpg$/.test(url.pathname)||url.origin!==location.origin)return;
-   const src=img.src;
-   const fallback=async()=>{
-     if(img.src!==src||img.naturalWidth)return;
-     const remote=base+url.pathname;
-     img.referrerPolicy='no-referrer';
-     img.src=remote;
-     previews??=fetch('/img/previews.json').then(r=>r.json()).catch(()=>({}));
-     const small=(await previews)[url.pathname.split('/').pop()];
-     if(!small||img.src!==remote)return;
-     img.style.background='white url("'+small+'") center/contain no-repeat';
-     const finish=()=>{
-       if(img.src!==remote)return;
-       if(!img.naturalWidth)img.src=small;
-       img.style.background='';
-     };
-     if(img.complete)finish();
-     else {img.addEventListener('error',finish,{once:true});img.addEventListener('load',finish,{once:true})}
-   };
-   if(img.complete){if(!img.naturalWidth)fallback();return}
-   const start=()=>timers.set(img,setTimeout(fallback,5500));
-   if(img.loading!=='lazy'||!('IntersectionObserver' in window))start();
-   else {
-     const observer=new IntersectionObserver(rows=>{
-       if(rows.some(r=>r.isIntersecting)){observer.disconnect();if(img.src===src)start()}
-     });
-     observer.observe(img);
+ // Only swap the embedded preview once a full-size image has loaded.
+ const jobs=new WeakMap();
+ function upgrade(img){
+   const url=new URL(img.dataset.full,location.href);
+   if(url.origin!==location.origin||!/^\/selection\/[\w-]+\.jpg$/.test(url.pathname))return;
+   const job={};
+   jobs.set(img,job);
+   const current=()=>jobs.get(img)===job&&img.isConnected;
+   let backup=false,done=false,timer;
+   function mirror(){
+     if(backup||done||!current())return;
+     backup=true;
+     request(base+url.pathname);
    }
+   function request(src){
+     const photo=new Image();
+     photo.referrerPolicy='no-referrer';
+     photo.onload=()=>{
+       if(done||!current()||!photo.naturalWidth)return;
+       done=true;
+       clearTimeout(timer);
+       const preview=img.src;
+       img.onerror=()=>{img.onerror=null;if(current())img.src=preview};
+       img.referrerPolicy='no-referrer';
+       img.src=src;
+     };
+     photo.onerror=mirror;
+     photo.src=src;
+   }
+   request(url.href);
+   timer=setTimeout(mirror,4500);
  }
- document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)monitor(e.target)},true);
- document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)clearTimeout(timers.get(e.target))},true);
- const scan=node=>{if(node.nodeType!==1)return;if(node.matches('img.concept'))monitor(node);node.querySelectorAll('img.concept').forEach(monitor)};
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+     observer.unobserve(entry.target);
+     upgrade(entry.target);
+   }
+ },{rootMargin:'400px'}):null;
+ function watch(img){
+   jobs.delete(img);
+   img.onerror=null;
+   if(observer)observer.observe(img);else upgrade(img);
+ }
+ function scan(node,removed=false){
+   if(node.nodeType!==1)return;
+   const visit=removed?img=>observer?.unobserve(img):watch;
+   if(node.matches('img[data-full]'))visit(node);
+   node.querySelectorAll('img[data-full]').forEach(visit);
+ }
  new MutationObserver(changes=>changes.forEach(c=>{
-   if(c.type==='attributes'&&c.target.matches('img.concept')){c.target.style.background='';monitor(c.target)}
-   else c.addedNodes.forEach(scan)
- })).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+   if(c.type==='attributes')watch(c.target);
+   else{
+     c.removedNodes.forEach(node=>scan(node,true));
+     c.addedNodes.forEach(node=>scan(node));
+   }
+ })).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-full']});
  scan(document.body);
 })();
