@@ -419,3 +419,47 @@ html:has(#registry[open]){overflow:hidden}
 .sheet figure:has(.concept){background:#fff}
 .sheet figure img.concept{mix-blend-mode:normal}
 #grid h3:has(+ .add){margin-bottom:16px}
+
+/* Common hero geometry for all storefront languages. */
+html .centered .hero .pitch{text-align:start}
+html .centered .hero .pitch h1{margin:21px 0 25px;font-size:clamp(50px,5.1vw,86px);line-height:1.16;text-shadow:0 2px 20px #09120736}
+html .centered .hero .pitch p{margin-inline:0;width:100%;max-width:52ch;line-height:1.85;font-size:clamp(16px,1.35vw,21px);text-wrap:balance}
+html .centered .hero .pitch p:lang(zh){max-width:none}
+html .centered .hero .actions{gap:16px}
+html .centered .hero .actions a{height:52px;min-height:52px}
+html .centered .hero .pitch h1:lang(ar){line-height:1.35;letter-spacing:0}
+@media(max-width:760px){
+html .centered .hero .pitch h1{font-size:min(8.2vw,52px);margin:20px 0}
+html .centered .hero .pitch h1:lang(zh),html .centered .hero .pitch h1:lang(ar){font-size:min(10.7vw,55px)}
+html .centered .hero .pitch p{font-size:clamp(13px,3.74vw,16px);line-height:1.8}
+html .centered .hero .actions{gap:12px}
+html .centered .hero .actions a{padding-inline:clamp(9px,3.5vw,15px);height:46px;min-height:46px}
+}
+/* Reserve space for localized copy without clipping wrapped text. */
+.centered .hero .pitch .eyebrow{line-height:1.4}
+html .centered .hero .pitch p{min-height:3.7em}
+html .centered .hero .pitch h1:lang(ar){font-size:clamp(43px,4.38vw,74px)}
+.centered .stats>div{align-content:center}
+.centered .stats dt{min-height:1.3em}
+@media(min-width:1161px){
+.top .w nav.nav{gap:clamp(18px,2.15vw,44px)}
+.top .w nav.nav:lang(zh){gap:clamp(32px,3vw,56px)}
+}
+@media(min-width:961px){
+.centered .stats{min-height:clamp(124px,9vw,136px)}
+}
+@media(max-width:960px){
+.centered .stats{min-height:158px}
+}
+@media(min-width:701px){
+.services{grid-template-rows:auto auto auto;row-gap:0}
+.services article{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+}
+@media(max-width:760px){
+html .centered .hero .pitch h1:lang(ar){font-size:min(9.2vw,47px)}
+html .centered .hero .pitch h1:not(:lang(zh)):not(:lang(ar)){min-height:2.32em}
+html .centered .hero .pitch p{min-height:3.6em}
+}
+@media(max-width:480px){
+html .centered .hero .pitch p:not(:lang(zh)):not(:lang(ar)){min-height:5.4em}
+}
