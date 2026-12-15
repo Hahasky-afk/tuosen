@@ -418,6 +418,10 @@ html:has(#registry[open]){overflow:hidden}
 @container (max-width:384px){#q label[for=f-wa],#q label[for=f-qty]{grid-column:1/-1}}
 .sheet figure:has(.concept){background:#fff}
 .sheet figure img.concept{mix-blend-mode:normal}
+.swatches{display:flex;align-items:center;gap:7px;margin:10px 0 0;flex-wrap:wrap}
+.sw{width:15px;height:15px;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.38);cursor:pointer;transition:transform .15s,box-shadow .15s;flex:0 0 auto}
+.sw:hover{transform:scale(1.16)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px #0f1110,0 0 0 3.5px var(--acid);border-color:transparent}
 #grid h3:has(+ .add){margin-bottom:16px}
 
 /* Common hero geometry for all storefront languages. */

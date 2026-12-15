@@ -15,15 +15,17 @@ const C=T.cats||{},TG=T.tags||{},TSN=T.ts||{};
 const grid=document.getElementById('grid'),moreBtn=document.getElementById('more'),cnt=document.getElementById('cnt'),srch=document.getElementById('srch');
 let P=[],cat='all',q='',shown=0;const STEP=10;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function card([code,img,k,t,z]){
+function hasCode(code){return P.some(row=>row[0]===code||(Array.isArray(row[6])&&row[6].some(s=>s[1]===code)))}
+function card([code,img,k,t,z,b,sw]){
  const name=TSN[code]||C[k[0]]||code;
  const tags=t.map(x=>TG[x]).filter(Boolean).slice(0,2);
  const photo=conceptPhoto(code,esc(name));
  const href=T.root+'styles/'+code.toLowerCase()+'/';
  const image=T.featured.includes(code)?'<a class="ph" href="'+href+'" aria-label="'+esc(T.details+' '+code)+'">'+photo+'<span>↗</span></a>':'<div class="ph">'+photo+'</div>';
- return '<article class="item">'+image+'<div class="tx"><div class="row"><bdi>'+esc(code)+'</bdi><bdi>'+esc(z||'')+'</bdi></div><h3>'+esc(name)+'</h3>'+(tags.length?'<p>'+tags.map(esc).join(' · ')+'</p>':'')+'<button type="button" class="add" data-code="'+esc(code)+'" aria-pressed="'+picked.has(code)+'">'+esc(picked.has(code)?T.added:T.add)+'</button></div></article>';
+ const dots=Array.isArray(sw)&&sw.length>1?'<div class="swatches" role="group" aria-label="Colors">'+sw.map(([hex,vc],i)=>'<button type="button" class="sw" data-code="'+esc(vc)+'" style="background:'+esc(hex)+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(TSN[vc]||vc)+'" title="'+esc(TSN[vc]||vc)+'"></button>').join('')+'</div>':'';
+ return '<article class="item">'+image+dots+'<div class="tx"><div class="row"><bdi>'+esc(code)+'</bdi><bdi>'+esc(z||'')+'</bdi></div><h3>'+esc(name)+'</h3>'+(tags.length?'<p>'+tags.map(esc).join(' · ')+'</p>':'')+'<button type="button" class="add" data-code="'+esc(code)+'" aria-pressed="'+picked.has(code)+'">'+esc(picked.has(code)?T.added:T.add)+'</button></div></article>';
 }
-function list(){const Q=q.trim().toLocaleLowerCase();return P.filter(([code,img,cats,tags])=>(cat==='all'||cats.includes(cat))&&(!Q||[code,TSN[code],...cats.map(i=>C[i]),...tags.map(i=>TG[i])].join(' ').toLocaleLowerCase().includes(Q)))}
+function list(){const Q=q.trim().toLocaleLowerCase();return P.filter(([code,img,cats,tags,z,b,sw])=>(cat==='all'||cats.includes(cat))&&(!Q||[code,TSN[code],...cats.map(i=>C[i]),...tags.map(i=>TG[i]),...(Array.isArray(sw)?sw.flatMap(([,vc])=>[vc,TSN[vc]||""]):[])].join(' ').toLocaleLowerCase().includes(Q)))}
 function draw(reset){const L=list();if(reset){shown=0;grid.innerHTML=''}
  const next=L.slice(shown,shown+STEP);grid.insertAdjacentHTML('beforeend',next.map(card).join(''));shown+=next.length;
  cnt.textContent=!L.length?T.empty:(T.count||'{n}').replace('{n}',L.length);moreBtn.parentElement.hidden=shown>=L.length}
@@ -34,7 +36,7 @@ document.querySelectorAll('a[data-c]').forEach(a=>a.addEventListener('click',()=
 const filterFromUrl = new URL(location.href).searchParams.get('collection');
 if (filterFromUrl && [...document.querySelectorAll('.filters button')].some(el=>el.dataset.c===filterFromUrl)) setCat(filterFromUrl);
 let st;srch.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{q=srch.value;draw(true)},150)});
-(function load(n){fetch('/products.json?v='+(document.documentElement.dataset.pv||'')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!P.some(row=>row[0]===code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
+(function load(n){fetch('/products.json?v='+(document.documentElement.dataset.pv||'')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
 const box=document.getElementById('picked'),cta=document.getElementById('top-cta'),ctaTxt=cta.firstChild.textContent.trim();
 function drawPicked(){
   try { sessionStorage.setItem('tuosen-styles',JSON.stringify([...picked])); } catch {}
@@ -58,7 +60,22 @@ function drawPicked(){
   cta.firstChild.textContent=picked.size?`${ctaTxt} (${picked.size})`:ctaTxt;
   document.querySelectorAll('.add').forEach(b=>{const on=picked.has(b.dataset.code);b.setAttribute('aria-pressed',on);b.textContent=on?T.added:T.add});
 }
-grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const c=b.dataset.code;picked.has(c)?picked.delete(c):picked.add(c);drawPicked()});
+grid.addEventListener('click',e=>{
+ const sw=e.target.closest('.sw');
+ if(sw){
+  const item=sw.closest('.item'),vc=sw.dataset.code;
+  const img=item.querySelector('img.concept');
+  const title=TSN[vc]||vc;
+  if(img){img.src='/selection/'+vc+'.jpg';img.alt=title}
+  const bdi=item.querySelector('.row bdi:first-child');if(bdi)bdi.textContent=vc;
+  const h3=item.querySelector('h3');if(h3)h3.textContent=title;
+  const add=item.querySelector('.add');
+  if(add){add.dataset.code=vc;const on=picked.has(vc);add.setAttribute('aria-pressed',on);add.textContent=on?T.added:T.add}
+  sw.parentElement.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===sw));
+  return;
+ }
+ const b=e.target.closest('.add');if(!b)return;const c=b.dataset.code;picked.has(c)?picked.delete(c):picked.add(c);drawPicked();
+});
 box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;picked.delete(b.dataset.code);drawPicked()});
 let remembered=[];
 try { remembered=JSON.parse(sessionStorage.getItem('tuosen-styles') || '[]'); } catch {}
@@ -69,7 +86,7 @@ addEventListener('pageshow', event => {
   try{
     const old=JSON.parse(sessionStorage.getItem('tuosen-styles')||'[]');
     picked.clear();
-    old.filter(c=>P.some(row=>row[0]===c)).forEach(c=>picked.add(c));
+    old.filter(c=>hasCode(c)).forEach(c=>picked.add(c));
     drawPicked();
   }catch{}
 });
