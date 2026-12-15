@@ -1,5 +1,6 @@
+const previews=JSON.parse(document.getElementById('product-previews').content.textContent);
 function conceptPhoto(code,label){
- return '<img class="concept" src="/selection/'+code+'.jpg" alt="'+label+'" loading="lazy" width="640" height="800">';
+ return '<img class="concept" data-full="/selection/'+code+'.jpg" src="'+previews[code+'.jpg']+'" alt="'+label+'" width="640" height="800">';
 }
 (function(){
 const T=window.T||{};
@@ -22,7 +23,7 @@ function card([code,img,k,t,z,b,sw]){
  const photo=conceptPhoto(code,esc(name));
  const href=T.root+'styles/'+code.toLowerCase()+'/';
  const image=T.featured.includes(code)?'<a class="ph" href="'+href+'" aria-label="'+esc(T.details+' '+code)+'">'+photo+'<span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>':'<div class="ph">'+photo+'</div>';
- const dots=Array.isArray(sw)&&sw.length>1?'<div class="swatches" role="group" aria-label="Colors">'+sw.map(([hex,vc],i)=>'<button type="button" class="sw" data-code="'+esc(vc)+'" style="background:'+esc(hex)+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(TSN[vc]||vc)+'" title="'+esc(TSN[vc]||vc)+'"></button>').join('')+'</div>':'';
+ const dots=Array.isArray(sw)&&sw.length>1?'<div class="swatches" role="group" aria-label="'+({es:'Colores',fr:'Coloris',pt:'Cores',ar:'الألوان','zh-Hans':'颜色','zh-Hant':'顏色'}[document.documentElement.lang]||'Colors')+'">'+sw.map(([hex,vc],i)=>'<button type="button" class="sw" data-code="'+esc(vc)+'" style="background:'+esc(hex)+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(TSN[vc]||vc)+'" title="'+esc(TSN[vc]||vc)+'"></button>').join('')+'</div>':'';
  return '<article class="item">'+image+dots+'<div class="tx"><div class="row"><bdi>'+esc(code)+'</bdi><bdi>'+esc(z||'')+'</bdi></div><h3>'+esc(name)+'</h3>'+(tags.length?'<p>'+tags.map(esc).join(' · ')+'</p>':'')+'<button type="button" class="add" data-code="'+esc(code)+'" aria-pressed="'+picked.has(code)+'">'+esc(picked.has(code)?T.added:T.add)+'</button></div></article>';
 }
 function list(){const Q=q.trim().toLocaleLowerCase();return P.filter(([code,img,cats,tags,z,b,sw])=>(cat==='all'||cats.includes(cat))&&(!Q||[code,TSN[code],...cats.map(i=>C[i]),...tags.map(i=>TG[i]),...(Array.isArray(sw)?sw.flatMap(([,vc])=>[vc,TSN[vc]||""]):[])].join(' ').toLocaleLowerCase().includes(Q)))}
@@ -36,9 +37,21 @@ document.querySelectorAll('a[data-c]').forEach(a=>a.addEventListener('click',()=
 const filterFromUrl = new URL(location.href).searchParams.get('collection');
 if (filterFromUrl && [...document.querySelectorAll('.filters button')].some(el=>el.dataset.c===filterFromUrl)) setCat(filterFromUrl);
 let st;srch.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{q=srch.value;draw(true)},150)});
-(function load(n){
+// The embedded catalogue is versioned with the translated product names.
+async function catalogue(){
+ try{
+   const rows=JSON.parse(document.getElementById('catalog-backup').content.textContent);
+   if(Array.isArray(rows)&&rows.length)return rows;
+ }catch{}
  const abort=new AbortController(), deadline=setTimeout(()=>abort.abort(),5000);
- fetch('/products.json?v='+(document.documentElement.dataset.pv||''),{signal:abort.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>JSON.parse(document.getElementById('catalog-backup').content.textContent)).finally(()=>clearTimeout(deadline)).then(d=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
+ try{
+   const response=await fetch('/products.json?v='+(document.documentElement.dataset.pv||''),{signal:abort.signal});
+   if(!response.ok)throw Error('Catalogue unavailable');
+   return await response.json();
+ }finally{clearTimeout(deadline)}
+}
+(function load(n){
+ catalogue().then(d=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
 const box=document.getElementById('picked'),cta=document.getElementById('top-cta'),ctaTxt=cta.firstChild.textContent.trim();
 function drawPicked(){
   try { sessionStorage.setItem('tuosen-styles',JSON.stringify([...picked])); } catch {}
@@ -68,7 +81,7 @@ grid.addEventListener('click',e=>{
   const item=sw.closest('.item'),vc=sw.dataset.code;
   const img=item.querySelector('img.concept');
   const title=TSN[vc]||vc;
-  if(img){img.src='/selection/'+vc+'.jpg';img.alt=title}
+  if(img){img.src=previews[vc+'.jpg'];img.dataset.full='/selection/'+vc+'.jpg';img.alt=title}
   const bdi=item.querySelector('.row bdi:first-child');if(bdi)bdi.textContent=vc;
   const h3=item.querySelector('h3');if(h3)h3.textContent=title;
   const add=item.querySelector('.add');

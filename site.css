@@ -195,7 +195,7 @@ body,.top,.top.open nav,.lang ul,.dark,footer,.skip{background:#0b0b0c}
 .top{box-shadow:0 1px 0 #ffffff24}
 .ticker{display:block;overflow:hidden;direction:ltr;background:var(--acid);color:#0b0b0c}
 .tk{width:max-content;display:flex;white-space:nowrap;font-size:13px;line-height:32px;font-weight:700;animation:tick 54s linear infinite}
-.tk span:before{content:'✳';padding:0 22px}
+.tk span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 22px;background:currentColor;vertical-align:middle}
 [dir=rtl] .tk span{direction:rtl}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.tk{animation:none}}
@@ -467,3 +467,10 @@ html .centered .hero .pitch p{min-height:3.6em}
 @media(max-width:480px){
 html .centered .hero .pitch p:not(:lang(zh)):not(:lang(ar)){min-height:5.4em}
 }
+
+[dir=rtl] .back svg{transform:scaleX(-1)}
+.add[aria-pressed=true]::after{content:"";display:inline-block;inline-size:.7em;block-size:.35em;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg);vertical-align:.2em;margin-inline-start:.6em}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.upload:focus-within{outline:2px solid var(--acid);outline-offset:3px}
+@container (max-width:420px){#q label[for=f-wa],#q label[for=f-qty]{grid-column:1/-1}}
+@container (max-width:248px){#q #f-wa{padding-inline:6px;font-family:system-ui,sans-serif}}
