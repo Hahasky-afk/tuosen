@@ -159,15 +159,6 @@ function loadPoster(video,path,priority){
   image.onload=()=>{if(image.naturalWidth && video.paused && !video.currentTime)video.poster=path};
   image.src=path;
 }
-if('IntersectionObserver' in window){
-  const posters=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting)){
-      posters.disconnect();
-      loadPoster(fv,'/img/building.jpg','high');
-    }
-  },{rootMargin:'650px'});
-  posters.observe(fv);
-}else loadPoster(fv,'/img/building.jpg','high');
 const updatePause=()=>{
   pause.innerHTML=hero.paused?'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>':'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M16 4v16"/></svg>';
   pause.setAttribute('aria-pressed',String(hero.paused));
