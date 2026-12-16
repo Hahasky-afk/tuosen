@@ -184,7 +184,7 @@ function playback(el, sources, failed){
       // A silent origin timeout warrants a different network; a 404 can try local lite first.
       if(attempt===0&&sources.length===3)attempt=1;
       advance();
-    },attempt===0?6500:16000);
+    },(attempt===0 || sources[attempt]===mirror+regular)?6500:16000);
     el.play().catch(e=>{
       if(el.getAttribute('src')!==src||e.name==='AbortError'||!wanted)return;
       if(e.name==='NotAllowedError'){clear();wanted=false;failed()}
@@ -196,8 +196,9 @@ function playback(el, sources, failed){
   return {start,stop(){wanted=false;clear();el.pause()}};
 }
 const lite='/video/loop-lite.mp4?v=30', tourLite='/video/tour-lite.mp4?v=30';
-const regular=matchMedia('(max-width:760px)').matches?'/video/hero-wide.mp4':(innerWidth>1600?'/video/hero.mp4':'/video/hero-1440.mp4?v=30');
-const loop=playback(hero,limited?[lite,mirror+lite]:[regular,lite,mirror+lite],updatePause);
+// Keep the original 1080p loop on high-density displays, including phones.
+const regular='/video/hero.mp4';
+const loop=playback(hero,limited?[lite,mirror+lite]:[regular,mirror+regular,lite,mirror+lite],updatePause);
 const tour=playback(fv,limited?[tourLite,mirror+tourLite]:['/film.mp4?v=6',tourLite,mirror+tourLite],()=>{fb.classList.remove('on');fv.controls=false});
 if(!limited&&!reduced.matches && !location.hash)loop.start();
 if(hero.paused||limited||reduced.matches||location.hash)loadPoster(hero,'/img/hero-poster.jpg','low');
