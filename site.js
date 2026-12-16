@@ -1,6 +1,12 @@
-const previews=JSON.parse(document.getElementById('product-previews').content.textContent);
+let previews={};
+const previewsReady=(()=>{
+ const tpl=document.getElementById('product-previews');
+ if(tpl){try{previews=JSON.parse(tpl.content.textContent);return Promise.resolve()}catch{}}
+ return fetch('/product-previews.json?v='+(document.documentElement.dataset.pv||'')).then(r=>r.ok?r.json():{}).then(d=>{if(d&&typeof d==='object')previews=d}).catch(()=>{});
+})();
 function conceptPhoto(code,label){
- return '<img class="concept" data-full="/selection/'+code+'.jpg" src="'+previews[code+'.jpg']+'" alt="'+label+'" width="640" height="800">';
+ const src=previews[code+'.jpg']||'/selection/'+code+'.jpg';
+ return '<img class="concept" data-full="/selection/'+code+'.jpg" src="'+src+'" alt="'+label+'" width="640" height="800" loading="lazy" decoding="async">';
 }
 (function(){
 const T=window.T||{};
@@ -51,7 +57,7 @@ async function catalogue(){
  }finally{clearTimeout(deadline)}
 }
 (function load(n){
- catalogue().then(d=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
+ Promise.all([catalogue(),previewsReady]).then(([d])=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
 const box=document.getElementById('picked'),cta=document.getElementById('top-cta'),ctaTxt=cta.firstChild.textContent.trim();
 function drawPicked(){
   try { sessionStorage.setItem('tuosen-styles',JSON.stringify([...picked])); } catch {}
@@ -81,7 +87,7 @@ grid.addEventListener('click',e=>{
   const item=sw.closest('.item'),vc=sw.dataset.code;
   const img=item.querySelector('img.concept');
   const title=TSN[vc]||vc;
-  if(img){img.src=previews[vc+'.jpg'];img.dataset.full='/selection/'+vc+'.jpg';img.alt=title}
+  if(img){img.src=previews[vc+'.jpg']||'/selection/'+vc+'.jpg';img.dataset.full='/selection/'+vc+'.jpg';img.alt=title}
   const bdi=item.querySelector('.row bdi:first-child');if(bdi)bdi.textContent=vc;
   const h3=item.querySelector('h3');if(h3)h3.textContent=title;
   const add=item.querySelector('.add');
