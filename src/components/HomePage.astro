@@ -73,7 +73,7 @@ const clientT = {
 
   <main id="main">
     <section class="hero">
-      <video muted loop playsinline preload="none" poster="/img/hero-poster-lq.webp" aria-hidden="true"></video>
+      <video muted loop playsinline preload="auto" poster="/img/hero-poster.jpg" aria-hidden="true"></video>
       <div class="w lead">
         <div class="pitch">
           <div class="eyebrow"><i></i>{t.hero.eyebrow}</div>
@@ -391,8 +391,8 @@ const clientT = {
 
   <Footer locale={locale} showCollections={true} />
 
-  <script defer src="/navigation.js?v=20261216hd39"></script>
-  <script is:inline set:html={`window.T=${JSON.stringify(clientT)};`} />
-  <template id="catalog-backup" set:html={JSON.stringify(rawCatalog)} />
-  <script defer src="/site.js?v=20261216c"></script>
+  <script is:inline defer src="/navigation.js?v=20261216hd39"></script>
+  <script is:inline set:html={`window.T=${JSON.stringify(clientT)};`}></script>
+  <template id="catalog-backup" set:html={JSON.stringify(rawCatalog)}></template>
+  <script is:inline defer src="/site.js?v=20261216d"></script>
 </BaseLayout>
