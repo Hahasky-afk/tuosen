@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import {
+  siteConfig,
+  getLocaleData,
+  localePath,
+  absoluteUrl,
+  organizationJsonLd,
+  type LocaleCode,
+} from '../lib/site';
+
+interface ProductItem {
+  code: string;
+  slug: string;
+  img: string;
+  cats: string[];
+  tags: string[];
+  size: string;
+  badge: string;
+  swatches: { hex: string; code: string }[];
+}
+
+interface Props {
+  locale: LocaleCode;
+  product: ProductItem;
+}
+
+const { locale, product } = Astro.props;
+const t = getLocaleData(locale);
+const homeHref = localePath(locale);
+const subpath = `styles/${product.slug}/`;
+const canonicalPath = localePath(locale, subpath);
+
+const tsMap = t.T.ts as Record<string, string>;
+const catMap = t.T.cats as Record<string, string>;
+const tagMap = t.T.tags as Record<string, string>;
+const featuredDescs = t.featuredDescs as Record<string, string>;
+
+const name = tsMap[product.code] || catMap[product.cats[0]] || product.code;
+const tagLabels = product.tags.map((x) => tagMap[x]).filter(Boolean);
+const desc =
+  featuredDescs[product.code] ||
+  `${name} (${product.code}) — ${tagLabels.length ? `${tagLabels.join(' · ')}. ` : ''}${t.catalog.note}`;
+
+const waText = encodeURIComponent(`${t.T.wa} ${product.code}`);
+const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${waText}`;
+const imageUrl = absoluteUrl(`/selection/${product.code}.jpg`);
+const webpThumb = `/selection/webp/${product.code}.webp`;
+const fullJpg = `/selection/${product.code}.jpg`;
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${name} (${product.code})`,
+  sku: product.code,
+  description: desc,
+  image: imageUrl,
+  url: absoluteUrl(canonicalPath),
+  brand: { '@type': 'Brand', name: siteConfig.brand },
+  manufacturer: {
+    '@type': 'Organization',
+    name: siteConfig.brand,
+    legalName: siteConfig.legalName,
+    url: `${siteConfig.siteUrl}/`,
+  },
+  offers: {
+    '@type': 'Offer',
+    url: absoluteUrl(canonicalPath),
+    availability: 'https://schema.org/InStock',
+    businessFunction: 'http://purl.org/goodrelations/v1#Sell',
+    eligibleQuantity: {
+      '@type': 'QuantitativeValue',
+      minValue: siteConfig.moq,
+      unitCode: 'C62',
+      unitText: 'pieces',
+    },
+    seller: { '@type': 'Organization', name: siteConfig.brand },
+  },
+};
+---
+<BaseLayout
+  locale={locale}
+  title={`${name} · ${product.code} | ${siteConfig.brand}`}
+  description={desc}
+  canonicalPath={canonicalPath}
+  hreflangSubpath={subpath}
+  ogImage={imageUrl}
+  jsonLd={[organizationJsonLd(), productSchema]}
+>
+  <Header locale={locale} subpath={subpath} ctaHref={`${homeHref}?style=${product.code}#contact`} />
+  <main id="main" class="w detail">
+    <a class="back" href={`${homeHref}#catalog`}>
+      <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7" /></svg>{' '}
+      {t.styleUi.back}
+    </a>
+    <div class="sheet">
+      <figure>
+        <picture>
+          <source srcset={webpThumb} type="image/webp" />
+          <img
+            class="concept"
+            data-full={fullJpg}
+            src={fullJpg}
+            width="560"
+            height="700"
+            alt={name}
+            decoding="async"
+          />
+        </picture>
+      </figure>
+      <article>
+        <div class="k">{product.code}　/　{t.styleUi.kickerSuffix}</div>
+        <h1>{name}</h1>
+        <p>{desc}</p>
+        <div class="actions">
+          <a class="btn" href={`${homeHref}?style=${product.code}#contact`}>
+            {t.styleUi.requestQuote}{' '}
+            <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+          <a class="wa" href={waHref} target="_blank" rel="noopener" data-track="whatsapp">
+            WhatsApp{' '}
+            <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+        </div>
+        <dl>
+          {t.styleUi.specs.map((spec) => (
+            <div>
+              <dt>{spec.dt}</dt>
+              <dd>{spec.dd}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href="/Tuosen-Company-Profile.pdf" class="doc" target="_blank" rel="noopener">
+          {t.styleUi.companyProfile}{' '}
+          <small>
+            {t.styleUi.companyProfileSub}{' '}
+            <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </small>
+        </a>
+      </article>
+    </div>
+  </main>
+  <Footer locale={locale} waHref={waHref} />
+  <script defer src="/navigation.js?v=20261216hd39"></script>
+</BaseLayout>

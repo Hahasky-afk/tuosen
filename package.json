@@ -1,0 +1,19 @@
+{
+  "name": "tuosen-apparel",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "build": "node scripts/optimize-images.mjs && astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.7.13"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.1"
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "meta": {
+    "title": "Tuosen Apparel | Vêtements en gros et marque propre",
+    "description": "Nous fabriquons des t-shirts, polos, sweats et pantalons pour les grossistes et importateurs, à partir de notre catalogue, de vos échantillons ou de vos dossiers techniques."
+  },
+  "skip": "Aller au contenu",
+  "nav": [
+    {
+      "href": "/fr/#catalog",
+      "label": "Catalogue"
+    },
+    {
+      "href": "/fr/#film",
+      "label": "Visiter l’atelier"
+    },
+    {
+      "href": "/fr/#record",
+      "label": "Services"
+    },
+    {
+      "href": "/fr/#quality",
+      "label": "Qualité"
+    },
+    {
+      "href": "/fr/#faq",
+      "label": "FAQ"
+    }
+  ],
+  "topCta": "Devis",
+  "hero": {
+    "eyebrow": "Tuosen · Guangdong, Chine",
+    "h1": "Confection pour<br><span>le marché mondial</span>",
+    "p": "Du choix des tissus à la livraison, nous fabriquons des vêtements pour les marques, importateurs et grossistes.",
+    "cta1": "Devis",
+    "cta2": "Notre usine",
+    "toggleAria": "Lire ou mettre en pause la vidéo"
+  },
+  "stats": [
+    {
+      "dt": "Minimum par modèle",
+      "dd": "500 pièces"
+    },
+    {
+      "dt": "Délai d’échantillonnage",
+      "dd": "3 à 5 jours ouvrés"
+    },
+    {
+      "dt": "Délai de réassort",
+      "dd": "7 à 14 jours ouvrés"
+    },
+    {
+      "dt": "Livraison en Chine",
+      "dd": "Transitaire"
+    }
+  ],
+  "film": {
+    "k": "Jieyang, Guangdong · Chine",
+    "h2": "À propos de Tuosen",
+    "p": "À Jieyang, dans le Guangdong, notre équipe fabrique depuis plus de dix ans des t-shirts, polos, sweats et pantalons décontractés en série.",
+    "legalLabel": "Raison sociale",
+    "licenseBtn": "Voir la licence commerciale",
+    "playAria": "Lire la vidéo de l'usine"
+  },
+  "services": {
+    "h2": "Nos services",
+    "items": [
+      {
+        "num": "01",
+        "title": "Vêtements vierges en gros",
+        "desc": "T-shirts et sweats sans marque pour la revente ou le marquage. Choisissez tissus, coloris et tailles par modèle."
+      },
+      {
+        "num": "02",
+        "title": "Confection complète ou à façon",
+        "desc": "Nous assurons la coupe, la couture et les finitions avec vos matières ou les tissus et fournitures que nous achetons."
+      },
+      {
+        "num": "03",
+        "title": "Prototypes et marque propre",
+        "desc": "À partir de votre modèle ou dossier technique, nous réalisons le patron et le prototype, puis personnalisons étiquettes et emballages."
+      }
+    ]
+  },
+  "catalog": {
+    "h2": "Catalogue",
+    "placeholder": "Nom ou référence",
+    "srchAria": "Nom ou référence",
+    "note": "Choisissez un modèle ou envoyez un échantillon. Minimum de 500 pièces par modèle, tailles et coloris assortis.",
+    "more": "Voir plus de modèles",
+    "filters": [
+      {
+        "key": "all",
+        "label": "Tout"
+      },
+      {
+        "key": "tees",
+        "label": "T-shirts"
+      },
+      {
+        "key": "tanks",
+        "label": "Débardeurs"
+      },
+      {
+        "key": "shorts",
+        "label": "Shorts"
+      },
+      {
+        "key": "polos",
+        "label": "Polos"
+      },
+      {
+        "key": "shirts",
+        "label": "Chemises"
+      },
+      {
+        "key": "sets",
+        "label": "Ensembles"
+      },
+      {
+        "key": "pants",
+        "label": "Pantalons"
+      },
+      {
+        "key": "sweats",
+        "label": "Sweats et hoodies"
+      },
+      {
+        "key": "jackets",
+        "label": "Vestes"
+      },
+      {
+        "key": "skirts",
+        "label": "Jupes-shorts"
+      },
+      {
+        "key": "women",
+        "label": "Femme"
+      },
+      {
+        "key": "development",
+        "label": "Modèles de référence"
+      }
+    ]
+  },
+  "process": {
+    "h2": "Votre commande étape par étape",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Demande de devis",
+        "desc": "Indiquez la référence ou joignez une photo, en précisant la quantité et les coloris."
+      },
+      {
+        "num": "02",
+        "title": "Tissu et spécifications",
+        "desc": "Nous convenons de la composition, du grammage, des mesures et des étiquettes."
+      },
+      {
+        "num": "03",
+        "title": "Échantillon",
+        "desc": "Vérifiez la coupe et les finitions, puis indiquez les retouches souhaitées."
+      },
+      {
+        "num": "04",
+        "title": "Production en série",
+        "desc": "Nous planifions la production après validation de l’échantillon."
+      },
+      {
+        "num": "05",
+        "title": "Contrôle qualité",
+        "desc": "Nous contrôlons les articles et pouvons fournir des photos ou une vidéo du lot avant expédition."
+      },
+      {
+        "num": "06",
+        "title": "Emballage et livraison",
+        "desc": "Nous vérifions la répartition par taille et coloris et le marquage des cartons avant la livraison à votre transitaire en Chine."
+      }
+    ]
+  },
+  "quality": {
+    "h2": "Nos contrôles qualité",
+    "aria": "TS-01 measurement guide. Chest width measured flat from underarm to underarm. Body length measured from high shoulder point to hem.",
+    "svgTitle": "Measurement guide",
+    "svgChest": "Chest width",
+    "svgBody": "Body length",
+    "items": [
+      {
+        "num": "01",
+        "text": "Nous vérifions les mesures clés à partir du tableau et de l’échantillon validés."
+      },
+      {
+        "num": "02",
+        "text": "Nous contrôlons les coutures, impressions, broderies et étiquettes selon le modèle."
+      },
+      {
+        "num": "03",
+        "text": "Nous vérifions les quantités, la répartition des tailles et le marquage des cartons."
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Questions fréquentes",
+    "sizesH3": "Tailles adaptées à votre marché",
+    "sizesP": "Envoyez votre tableau de mesures ou un vêtement de référence. Nous adaptons le patron et la gradation des tailles à votre marché.",
+    "sizesCta": "Devis",
+    "items": [
+      {
+        "q": "Quel est le minimum de commande ? Peut-on mélanger tailles et coloris ?",
+        "a": "Le minimum est de 500 pièces par modèle. Par exemple, vous pouvez commander 300 t-shirts noirs et 200 blancs du même modèle, en plusieurs tailles. Les ensembles font l’objet d’un devis séparé."
+      },
+      {
+        "q": "Puis-je obtenir une estimation à partir d’une photo ?",
+        "a": "Oui. Envoyez une photo ou une référence, les quantités par modèle, les coloris, les tailles et le lieu de livraison. Précisez vos besoins en impression, broderie ou conditionnement."
+      },
+      {
+        "q": "Combien coûte un échantillon ? Son prix est-il déductible de la commande ?",
+        "a": "Le tarif dépend du tissu, du patron et de la confection. Avant de réaliser l’échantillon, nous précisons son prix, les frais d’envoi et les conditions d’une éventuelle déduction sur la commande en série."
+      },
+      {
+        "q": "Quels sont les délais pour un échantillon, une première série ou un réassort ?",
+        "a": "Comptez en général 3 à 5 jours ouvrés pour un échantillon et 7 à 14 jours ouvrés pour un réassort. Pour un nouveau modèle, nous confirmons le délai selon la disponibilité du tissu, le volume et le planning de production. Ces délais excluent le transport."
+      },
+      {
+        "q": "Puis-je contrôler ma commande avant l’expédition ?",
+        "a": "Oui. Nous pouvons vous envoyer des photos ou des vidéos des articles finis et de leur conditionnement. Vous pouvez aussi mandater un organisme de contrôle indépendant à vos frais avant l’expédition."
+      },
+      {
+        "q": "Pouvez-vous préparer les cartons par taille et coloris et les livrer à mon transitaire en Chine ?",
+        "a": "Oui. Indiquez les quantités par taille et coloris dans chaque carton, le marquage souhaité et l’adresse de l’entrepôt de votre transitaire en Chine. Pour un devis FOB, précisez le port d’embarquement."
+      }
+    ]
+  },
+  "contact": {
+    "k": "TUOSEN　/　Jieyang, Guangdong · Chine",
+    "h2": "Contactez-nous",
+    "p": "Envoyez une référence ou une photo. Nous confirmerons les détails avant de vous adresser un devis.",
+    "office": [
+      {
+        "dt": "Service export",
+        "dd": "Yang"
+      },
+      {
+        "dt": "E-mail",
+        "dd": "yang@tuosenapparel.com"
+      },
+      {
+        "dt": "Adresse de l'usine",
+        "dd": "No. 14, Lane 4, Dalujiao, Dongwei, Jiedong District, Jieyang, Guangdong, China"
+      },
+      {
+        "dt": "Raison sociale",
+        "dd": "揭阳拓森服装有限公司"
+      }
+    ],
+    "waHref": "https://wa.me/8615549315379?text=Bonjour%20Yang%2C%20je%20souhaite%20un%20devis%20pour%20une%20commande%20en%20gros.",
+    "msgLabel": "Votre demande",
+    "msgPh": "Modèle, coloris et tailles",
+    "qtyLabel": "Quantité",
+    "waLabel": "Contact *",
+    "waPh": "E-mail / WhatsApp / WeChat",
+    "upload": "Joindre des fichiers",
+    "uploadOpt": "JPG / PNG / PDF · 5 fichiers · 10 MB",
+    "remove": "Retirer",
+    "submit": "Envoyer la demande",
+    "sent": "Merci pour votre demande. Yang vous répondra aux coordonnées indiquées.",
+    "fallbackPrefix": "Contact direct :"
+  },
+  "registry": {
+    "notice": "Document réservé à la vérification du fournisseur. Certaines informations sont masquées.",
+    "close": "Fermer"
+  },
+  "copyright": "© 2026 Tuosen Apparel · Jieyang, Guangdong · Chine",
+  "styleUi": {
+    "back": "Retour aux modèles",
+    "kickerSuffix": "Catalogue",
+    "requestQuote": "Demander un devis",
+    "companyProfile": "Présentation de l’entreprise",
+    "companyProfileSub": "PDF en anglais",
+    "specs": [
+      {
+        "dt": "Informations pour le devis",
+        "dd": "Indiquez les quantités, les coloris et les tailles. Si vous souhaitez un tissu précis, joignez sa composition et son grammage ou un échantillon."
+      },
+      {
+        "dt": "Minimum de commande",
+        "dd": "500 pièces par modèle. Vous pouvez combiner plusieurs coloris et tailles dans ce total."
+      },
+      {
+        "dt": "Délais de fabrication",
+        "dd": "Prévoyez 3 à 5 jours ouvrés pour un échantillon et 7 à 14 pour un réassort courant. Pour les nouveaux modèles, le délai dépend du tissu et du volume. Ces délais ne comprennent pas le temps de transport."
+      },
+      {
+        "dt": "Avant expédition",
+        "dd": "Des photos ou une vidéo du lot sont disponibles avant expédition. Vous pouvez organiser une inspection indépendante à vos frais."
+      }
+    ]
+  },
+  "featuredDescs": {
+    "TS-01": "Épaules tombantes et coupe ample. Précisez la largeur de poitrine, la longueur et le bord-côte du col.",
+    "TS-11": "Sweat à capuche avec poche avant. Pour la broderie, indiquez les dimensions et l’emplacement du logo.",
+    "TS-02": "Pantalon en maille à jambe large. Indiquez le tour de taille au repos, l’entrejambe, le bas de jambe et la finition de ceinture.",
+    "TS-08": "Coupe droite, passants de ceinture et poches avant en biais. Précisez le tour de taille, la longueur d’entrejambe et les finitions des poches.",
+    "TS-09": "Coutures plates. Précisez leur emplacement, la longueur des manches, les poignets et l’élasticité du tissu."
+  },
+  "T": {
+    "add": "Ajouter à la demande",
+    "added": "Ajouté",
+    "picked": "Modèles sélectionnés",
+    "none": "Joignez une photo, un tableau de mesures ou un dossier technique si disponible.",
+    "cats": {
+      "all": "Tout",
+      "basics": "Basiques unis",
+      "tees": "T-shirts",
+      "polos": "Polos",
+      "sets": "Ensembles",
+      "pants": "Pantalons",
+      "shorts": "Shorts",
+      "sweats": "Sweats et hoodies",
+      "knit": "Maille",
+      "shirts": "Chemises",
+      "jackets": "Vestes",
+      "women": "Femme",
+      "tanks": "Débardeurs",
+      "development": "Modèles de référence",
+      "skirts": "Jupes-shorts"
+    },
+    "tags": {
+      "waffle": "Gaufré",
+      "heavy": "Grammage élevé",
+      "knit": "Maille",
+      "air": "Maille air-layer",
+      "cord": "Velours côtelé",
+      "washed": "Délavé",
+      "thermal": "Thermique",
+      "pique": "Piqué",
+      "cargo": "Cargo",
+      "wide": "Jambe large",
+      "barrel": "Coupe tonneau",
+      "zip": "Zip",
+      "embroid": "Brodé",
+      "jacquard": "Jacquard",
+      "gradient": "Dégradé",
+      "layered": "Effet superposé",
+      "plain": "Uni",
+      "print": "Imprimé",
+      "specDV-01": "Manches raglan",
+      "specDV-02": "Encolure gansée",
+      "specDV-03": "Cordon · Poches latérales",
+      "specDV-04": "Patte à deux boutons",
+      "specDV-05": "T-shirt et short",
+      "specDV-06": "Bas côtelé",
+      "specDV-07": "Poches à rabat",
+      "specDV-08": "Coutures contrastées",
+      "specDV-09": "Poches devant",
+      "specDV-10": "Ourlet arrondi"
+    },
+    "search": "Nom ou référence",
+    "more": "Voir plus",
+    "count": "{n} modèles",
+    "ts": {
+      "TS-01": "T-shirt oversize",
+      "TS-12": "Débardeur à larges bretelles",
+      "TS-08": "Bermuda chino",
+      "TS-11": "Sweat à capuche",
+      "TS-09": "T-shirt à manches longues à coutures plates",
+      "TS-02": "Pantalon large en maille",
+      "TS-06": "Pull demi-zip",
+      "TS-10": "Débardeur ajusté",
+      "TS-07": "Pantalon cargo coupe tonneau",
+      "TS-03": "Pantalon large à pinces",
+      "DV-01": "T-shirt de sport en maille filet",
+      "DV-02": "Débardeur de sport",
+      "DV-03": "Short de sport en maille filet",
+      "DV-04": "Polo en piqué",
+      "DV-06": "Jogging fuselé",
+      "DV-07": "Short cargo",
+      "DV-08": "Haut de sport ajusté à manches longues",
+      "DV-09": "Sweat zippé à capuche",
+      "DV-10": "Short de course",
+      "DV-11": "Polo zippé",
+      "DV-12": "T-shirt raglan bicolore",
+      "DV-13": "Sweat à capuche à double curseur",
+      "DV-14": "Polo à manches longues",
+      "DV-15": "Polo ajusté",
+      "DV-16": "T-shirt cintré femme",
+      "DV-17": "Polo à patte cachée",
+      "DV-18": "Polo femme à col ouvert",
+      "DV-19": "Maillot cycliste bicolore",
+      "DV-20": "T-shirt de sport à empiècements en mesh",
+      "DV-21": "Débardeur court côtelé à col montant",
+      "DV-22": "Legging taille haute",
+      "DV-23": "Jupe-short de tennis plissée",
+      "DV-24": "Sweat court à capuche",
+      "DV-25": "Sweat à capuche effet superposé",
+      "DV-26": "Sweat à poche sur la manche",
+      "DV-27": "Sweat vintage à épaules tombantes",
+      "DV-28": "Veste bicolore à capuche",
+      "DV-29": "Pantalon de sport fuselé",
+      "DV-30": "Pantalon de golf droit",
+      "DV-31": "Bermuda sans pinces",
+      "DV-32": "Cuissard à poche latérale",
+      "TS-16": "Veste de travail en toile",
+      "TS-17": "Veste coach en nylon",
+      "TS-18": "Sweat à capuche double zip",
+      "TS-19": "Sweat à capuche épais sans cordon",
+      "TS-20": "T-shirt épais délavé",
+      "TS-21": "Short en mesh double couche",
+      "TS-22": "Sweat col rond classique",
+      "TS-23": "T-shirt manches longues col rond",
+      "TS-24": "Sweat à capuche effet usé",
+      "TS-25": "Sweat zippé femme passepoil contrasté",
+      "TS-26": "T-shirt sport femme coutures courbes",
+      "TS-27": "T-shirt raglan surpiqûres contrastées",
+      "TS-28": "Polo golf rayures aux manches",
+      "TS-29": "Chemise Oxford manches longues",
+      "TS-30": "T-shirt technique demi-zip",
+      "TS-31": "T-shirt femme uni classique",
+      "TS-32": "Veste polaire col montant",
+      "TS-33": "Sweat à capuche minimaliste sans poche",
+      "TS-34": "Sweat zippé patch étoile",
+      "TS-35": "T-shirt raglan bicolore",
+      "TS-36": "T-shirt tricolore empiècements courbes",
+      "TS-37": "T-shirt épaules tombantes vert lime",
+      "TS-38": "T-shirt blanc raglan passepoilé",
+      "TS-39": "T-shirt raglan marine et gris",
+      "TS-40": "Sweat épais coutures plates visibles",
+      "TS-41": "Sweat zippé intégral à cordon",
+      "TS-42": "T-shirt ample coutures courbes",
+      "TS-43": "T-shirt sport empiècement épaules",
+      "TS-44": "Polo golf finition contrastée manche",
+      "TS-45": "Haut golf col montant manches longues",
+      "TS-46": "T-shirt femme jaune beurre",
+      "TS-47": "T-shirt sport femme coutures plates",
+      "TS-48": "T-shirt boxy bordure manche jaune",
+      "TS-49": "T-shirt boxy bordure manche bordeaux",
+      "TS-50": "T-shirt boxy épais col rond",
+      "TS-51": "Sweat à capuche gris sans cordon",
+      "TS-52": "Sweat à capuche noir épais oversize",
+      "TS-53": "Sweat à capuche doublure contrastée quart-zip",
+      "TS-54": "Sweat à capuche surpiqûre contrastée",
+      "TS-55": "Chemise décontractée manches longues",
+      "TS-56": "T-shirt femme imprimé graphique lignes",
+      "TS-57": "T-shirt coton col épais double piqûre",
+      "TS-58": "Sweat épais points d'arrêt orange aux épaules",
+      "TS-59": "Sweat zippé ourlet rayé effet superposé",
+      "TS-60": "Sweat col polo contrasté",
+      "TS-61": "Sweat à capuche jaune contrastée",
+      "TS-62": "Sweat épaules tombantes points d'arrêt",
+      "TS-63": "T-shirt basique épais épaules tombantes",
+      "TS-64": "T-shirt épais marron cacao",
+      "TS-65": "Sweat molleton gratté épais",
+      "TS-66": "Sweat col rond épais bords-côtes",
+      "TS-67": "Polo piqué bleu marine",
+      "TS-68": "Polo piqué sable",
+      "TS-69": "Polo bleu glacier col structuré",
+      "TS-70": "T-shirt sport noir coutures vert lime",
+      "TS-71": "T-shirt crème empiècements vert forêt",
+      "TS-72": "T-shirt raglan bordeaux et crème",
+      "TS-73": "T-shirt sport femme bleu ardoise passepoilé",
+      "TS-74": "Polo golf noir passepoil doré",
+      "TS-75": "Polo piqué marine bande diagonale",
+      "TS-76": "Sweat vert forêt surpiqûres crème",
+      "TS-77": "Sweat zippé anthracite passepoil orange",
+      "TS-78": "Sweat quart-zip empiècement épaules marine",
+      "TS-79": "Coupe-vent technique kaki et noir",
+      "TS-80": "Ensemble sport noir passepoil vert lime",
+      "TS-81": "Ensemble sport gris et marine"
+    },
+    "refSize": "Réf.",
+    "formMessages": {
+      "tooMany": "Sélectionnez 5 fichiers au maximum.",
+      "tooLarge": "La taille totale ne doit pas dépasser 10 Mo.",
+      "badType": "Utilisez des fichiers JPG, PNG ou PDF.",
+      "needContact": "Veuillez indiquer votre WhatsApp, WeChat ou e-mail pour recevoir notre réponse.",
+      "badWa": "Veuillez saisir un contact WhatsApp, WeChat ou e-mail valide.",
+      "failed": "L’envoi n’a pas pu être confirmé. Le formulaire conserve vos données. Réessayez ou contactez-nous directement."
+    },
+    "root": "/fr/",
+    "featured": [
+      "TS-01",
+      "TS-11",
+      "TS-02",
+      "TS-08",
+      "TS-09"
+    ],
+    "details": "Voir la fiche",
+    "empty": "Aucun résultat. Essayez un autre nom ou code.",
+    "selected": "Modèles choisis",
+    "wa": "Bonjour Yang, je souhaite un devis et un délai de production pour le modèle",
+    "sketch": "Croquis"
+  }
+}

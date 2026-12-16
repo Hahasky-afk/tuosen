@@ -1,0 +1,95 @@
+{
+  "brand": "Tuosen Apparel",
+  "brandShort": "TUOSEN",
+  "brandSub": "APPAREL FACTORY",
+  "legalName": "揭阳拓森服装有限公司",
+  "siteUrl": "https://www.tuosenapparel.com",
+  "mediaBaseUrl": "",
+  "cdnMirror": "https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@dd23a71e30c8d5c5762897da3b5f592fa4331367",
+  "email": "yang@tuosenapparel.com",
+  "salesContact": "Yang",
+  "phone": "+86 155 4931 5379",
+  "whatsappNumber": "8615549315379",
+  "address": {
+    "street": "No. 14, Lane 4, Dalujiao, Dongwei, Jiedong District",
+    "city": "Jieyang",
+    "region": "Guangdong",
+    "country": "CN"
+  },
+  "moq": 500,
+  "featuredStyles": [
+    "TS-01",
+    "TS-11",
+    "TS-02",
+    "TS-08",
+    "TS-09"
+  ],
+  "turnstileSiteKey": "",
+  "gaMeasurementId": "",
+  "cfBeaconToken": "",
+  "locales": [
+    {
+      "code": "en",
+      "hreflang": "en",
+      "htmlLang": "en",
+      "dir": "ltr",
+      "prefix": "",
+      "label": "English",
+      "short": "EN"
+    },
+    {
+      "code": "es",
+      "hreflang": "es",
+      "htmlLang": "es",
+      "dir": "ltr",
+      "prefix": "/es",
+      "label": "Español",
+      "short": "ES"
+    },
+    {
+      "code": "pt",
+      "hreflang": "pt",
+      "htmlLang": "pt",
+      "dir": "ltr",
+      "prefix": "/pt",
+      "label": "Português",
+      "short": "PT"
+    },
+    {
+      "code": "fr",
+      "hreflang": "fr",
+      "htmlLang": "fr",
+      "dir": "ltr",
+      "prefix": "/fr",
+      "label": "Français",
+      "short": "FR"
+    },
+    {
+      "code": "ar",
+      "hreflang": "ar",
+      "htmlLang": "ar",
+      "dir": "rtl",
+      "prefix": "/ar",
+      "label": "العربية",
+      "short": "AR"
+    },
+    {
+      "code": "zh-cn",
+      "hreflang": "zh-CN",
+      "htmlLang": "zh-Hans",
+      "dir": "ltr",
+      "prefix": "/zh-cn",
+      "label": "简体中文",
+      "short": "简"
+    },
+    {
+      "code": "zh-tw",
+      "hreflang": "zh-TW",
+      "htmlLang": "zh-Hant",
+      "dir": "ltr",
+      "prefix": "/zh-tw",
+      "label": "繁體中文",
+      "short": "繁"
+    }
+  ]
+}

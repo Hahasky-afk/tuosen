@@ -1,0 +1,17 @@
+---
+import StylePage from '../../../components/StylePage.astro';
+import { siteConfig, allProducts, type LocaleCode } from '../../../lib/site';
+
+export function getStaticPaths() {
+  const nonEn = siteConfig.locales.filter((l) => l.code !== 'en');
+  return nonEn.flatMap((loc) =>
+    allProducts.map((product) => ({
+      params: { lang: loc.code, slug: product.slug },
+      props: { locale: loc.code as LocaleCode, product },
+    }))
+  );
+}
+
+const { locale, product } = Astro.props;
+---
+<StylePage locale={locale} product={product} />

@@ -1,0 +1,14 @@
+---
+import StylePage from '../../components/StylePage.astro';
+import { allProducts } from '../../lib/site';
+
+export function getStaticPaths() {
+  return allProducts.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+<StylePage locale="en" product={product} />

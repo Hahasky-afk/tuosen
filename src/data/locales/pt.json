@@ -1,0 +1,492 @@
+{
+  "meta": {
+    "title": "Tuosen Apparel | Roupas no atacado e marca própria",
+    "description": "Fabricamos camisetas, polos, moletons e calças para atacadistas e importadores. Produzimos modelos do catálogo e peças com base em amostras ou fichas técnicas."
+  },
+  "skip": "Ir para o conteúdo",
+  "nav": [
+    {
+      "href": "/pt/#catalog",
+      "label": "Catálogo de produtos"
+    },
+    {
+      "href": "/pt/#film",
+      "label": "Conheça a fábrica"
+    },
+    {
+      "href": "/pt/#record",
+      "label": "Serviços"
+    },
+    {
+      "href": "/pt/#quality",
+      "label": "Qualidade"
+    },
+    {
+      "href": "/pt/#faq",
+      "label": "FAQ"
+    }
+  ],
+  "topCta": "Orçamento",
+  "hero": {
+    "eyebrow": "Tuosen · Guangdong, China",
+    "h1": "Confecção para<br><span>o mercado global</span>",
+    "p": "Do tecido à entrega, produzimos roupas para marcas, importadores e atacadistas.",
+    "cta1": "Pedir orçamento",
+    "cta2": "Saiba mais",
+    "toggleAria": "Reproduzir ou pausar o vídeo"
+  },
+  "stats": [
+    {
+      "dt": "Mínimo por modelo",
+      "dd": "500 peças"
+    },
+    {
+      "dt": "Prazo da amostra",
+      "dd": "3–5 dias úteis"
+    },
+    {
+      "dt": "Prazo de reposição",
+      "dd": "7–14 dias úteis"
+    },
+    {
+      "dt": "Entrega na China",
+      "dd": "Agente de cargas"
+    }
+  ],
+  "film": {
+    "k": "Jieyang, Guangdong · China",
+    "h2": "Sobre a Tuosen",
+    "p": "Nossa fábrica fica em Jieyang, Guangdong. Há mais de dez anos, nossa equipe produz camisetas, polos, moletons e calças casuais em escala.",
+    "legalLabel": "Razão social",
+    "licenseBtn": "Ver licença comercial",
+    "playAria": "Reproduzir vídeo da fábrica"
+  },
+  "services": {
+    "h2": "Nossos serviços",
+    "items": [
+      {
+        "num": "01",
+        "title": "Peças lisas no atacado",
+        "desc": "Camisetas e moletons sem marca para revenda ou estamparia. Escolha tecido, cores e tamanhos por modelo."
+      },
+      {
+        "num": "02",
+        "title": "Produção completa / Facção",
+        "desc": "Fornecemos tecidos e aviamentos ou usamos os seus. Cuidamos do corte, da costura e do acabamento."
+      },
+      {
+        "num": "03",
+        "title": "Amostras e marca própria",
+        "desc": "Criamos moldes e amostras com base na sua peça ou ficha técnica. Personalizamos etiquetas e embalagens."
+      }
+    ]
+  },
+  "catalog": {
+    "h2": "Catálogo de produtos",
+    "placeholder": "Nome ou código",
+    "srchAria": "Buscar por nome ou código",
+    "note": "Escolha um modelo ou envie uma amostra. O mínimo é de 500 peças por modelo, com cores e tamanhos variados.",
+    "more": "Ver mais modelos",
+    "filters": [
+      {
+        "key": "all",
+        "label": "Todos"
+      },
+      {
+        "key": "tees",
+        "label": "Camisetas"
+      },
+      {
+        "key": "tanks",
+        "label": "Regatas"
+      },
+      {
+        "key": "shorts",
+        "label": "Bermudas"
+      },
+      {
+        "key": "polos",
+        "label": "Polos"
+      },
+      {
+        "key": "shirts",
+        "label": "Camisas"
+      },
+      {
+        "key": "sets",
+        "label": "Conjuntos"
+      },
+      {
+        "key": "pants",
+        "label": "Calças"
+      },
+      {
+        "key": "sweats",
+        "label": "Moletons"
+      },
+      {
+        "key": "jackets",
+        "label": "Jaquetas"
+      },
+      {
+        "key": "skirts",
+        "label": "Shorts-saia"
+      },
+      {
+        "key": "women",
+        "label": "Feminino"
+      },
+      {
+        "key": "development",
+        "label": "Modelos de referência"
+      }
+    ]
+  },
+  "process": {
+    "h2": "Como atendemos seu pedido",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Consulta e orçamento",
+        "desc": "Envie uma foto ou código, a quantidade aproximada e as cores."
+      },
+      {
+        "num": "02",
+        "title": "Tecido e especificações",
+        "desc": "Confirmamos a composição e a gramatura do tecido, as medidas e as etiquetas."
+      },
+      {
+        "num": "03",
+        "title": "Aprovação da amostra",
+        "desc": "Confira o caimento e o acabamento e indique os ajustes necessários."
+      },
+      {
+        "num": "04",
+        "title": "Produção em lote",
+        "desc": "Agendamos a produção após a aprovação da amostra."
+      },
+      {
+        "num": "05",
+        "title": "Controle de qualidade",
+        "desc": "Conferimos as peças e podemos enviar fotos ou um vídeo do lote antes do embarque."
+      },
+      {
+        "num": "06",
+        "title": "Embalagem e entrega",
+        "desc": "Embalamos por cor e tamanho, conferimos a identificação das caixas e entregamos no armazém do seu agente de cargas na China."
+      }
+    ]
+  },
+  "quality": {
+    "h2": "Como verificamos a qualidade",
+    "aria": "TS-01 measurement guide. Chest width measured flat from underarm to underarm. Body length measured from high shoulder point to hem.",
+    "svgTitle": "Measurement guide",
+    "svgChest": "Chest width",
+    "svgBody": "Body length",
+    "items": [
+      {
+        "num": "01",
+        "text": "Conferimos as medidas principais com a tabela e a amostra aprovadas."
+      },
+      {
+        "num": "02",
+        "text": "Verificamos costuras, estampas, bordados e etiquetas conforme o modelo."
+      },
+      {
+        "num": "03",
+        "text": "Conferimos quantidades, grade e identificação das caixas."
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Perguntas frequentes",
+    "sizesH3": "Grade de tamanhos",
+    "sizesP": "Envie a tabela de medidas da peça ou uma amostra. Adaptamos a modelagem e a grade de tamanhos ao seu mercado.",
+    "sizesCta": "Orçamento",
+    "items": [
+      {
+        "q": "Qual é o pedido mínimo? Posso combinar cores e tamanhos?",
+        "a": "O mínimo é de 500 peças por modelo. Por exemplo, você pode pedir 300 camisetas pretas e 200 brancas do mesmo modelo em tamanhos variados. Para conjuntos, solicite um orçamento à parte."
+      },
+      {
+        "q": "Posso pedir uma estimativa de preço com uma foto?",
+        "a": "Sim. Envie uma foto ou o código do modelo, a quantidade por modelo, as cores, a grade de tamanhos e o local de entrega. Informe se precisa de estampa, bordado ou embalagem especial."
+      },
+      {
+        "q": "Quanto custa a amostra? O valor pode ser abatido do pedido?",
+        "a": "O preço depende do tecido, da modelagem e da confecção. Antes de produzir a amostra, confirmamos o valor, o frete e se é possível abater o custo da amostra do pedido, informando as condições."
+      },
+      {
+        "q": "Quais são os prazos para amostras, primeiros pedidos e reposições?",
+        "a": "Em geral, uma amostra leva de 3 a 5 dias úteis e uma reposição, de 7 a 14 dias úteis. Para modelos novos, confirmamos o prazo conforme a disponibilidade do tecido, a quantidade e o cronograma de produção. Os prazos não incluem o transporte."
+      },
+      {
+        "q": "Posso conferir o pedido antes do envio?",
+        "a": "Sim. Podemos enviar fotos ou vídeos das peças prontas e da embalagem. Você também pode contratar uma inspeção independente por sua conta antes do embarque."
+      },
+      {
+        "q": "Vocês embalam por cor e tamanho e entregam ao meu agente de cargas na China?",
+        "a": "Sim. Envie a distribuição de cores e tamanhos por caixa, as instruções de identificação das caixas e o endereço do armazém do seu agente na China. Para uma cotação FOB, informe o porto de embarque."
+      }
+    ]
+  },
+  "contact": {
+    "k": "TUOSEN　/　Jieyang, Guangdong · China",
+    "h2": "Fale conosco",
+    "p": "Envie o código ou uma foto de referência. Vamos confirmar os detalhes e preparar o orçamento.",
+    "office": [
+      {
+        "dt": "Vendas internacionais",
+        "dd": "Yang"
+      },
+      {
+        "dt": "E-mail",
+        "dd": "yang@tuosenapparel.com"
+      },
+      {
+        "dt": "Endereço da fábrica",
+        "dd": "No. 14, Lane 4, Dalujiao, Dongwei, Jiedong District, Jieyang, Guangdong, China"
+      },
+      {
+        "dt": "Razão social",
+        "dd": "揭阳拓森服装有限公司"
+      }
+    ],
+    "waHref": "https://wa.me/8615549315379?text=Ol%C3%A1%20Yang%2C%20gostaria%20de%20um%20or%C3%A7amento%20no%20atacado.",
+    "msgLabel": "Detalhes do pedido",
+    "msgPh": "Modelo, cor e tamanhos",
+    "qtyLabel": "Quantidade",
+    "waLabel": "Contato *",
+    "waPh": "E-mail / WhatsApp / WeChat",
+    "upload": "Anexar arquivos",
+    "uploadOpt": "JPG / PNG / PDF · 5 arquivos · 10 MB",
+    "remove": "Remover",
+    "submit": "Enviar consulta",
+    "sent": "Agradecemos a consulta. Yang responderá pelo contato informado.",
+    "fallbackPrefix": "Fale diretamente:"
+  },
+  "registry": {
+    "notice": "Apenas para verificação do fornecedor. Alguns dados foram ocultados.",
+    "close": "Fechar"
+  },
+  "copyright": "© 2026 Tuosen Apparel · Jieyang, Guangdong · China",
+  "styleUi": {
+    "back": "Voltar aos modelos",
+    "kickerSuffix": "Catálogo de produtos",
+    "requestQuote": "Solicitar orçamento",
+    "companyProfile": "Perfil da empresa",
+    "companyProfileSub": "PDF em inglês",
+    "specs": [
+      {
+        "dt": "Dados para o orçamento",
+        "dd": "Informe a quantidade, as cores e os tamanhos. Para um tecido específico, envie a composição e a gramatura ou uma amostra."
+      },
+      {
+        "dt": "Pedido mínimo",
+        "dd": "500 peças por modelo. É possível combinar cores e tamanhos nesse total."
+      },
+      {
+        "dt": "Prazos de produção",
+        "dd": "As amostras costumam levar de 3 a 5 dias úteis e as reposições de 7 a 14. Para novos modelos, confirmamos o prazo após avaliar tecido e quantidade. Os prazos não incluem o tempo de transporte."
+      },
+      {
+        "dt": "Antes do envio",
+        "dd": "Podemos enviar fotos ou um vídeo do lote antes do embarque. O comprador pode contratar uma inspeção independente por conta própria."
+      }
+    ]
+  },
+  "featuredDescs": {
+    "TS-01": "Ombros caídos e corte amplo. Confirme largura do peito, comprimento e ribana da gola.",
+    "TS-11": "Moletom com capuz e bolso frontal. Para bordado, envie o tamanho e a posição do logo para avaliarmos o espaço.",
+    "TS-02": "Calça de malha com perna ampla. Indique cintura sem esticar, entreperna, largura da barra e acabamento do cós.",
+    "TS-08": "Bermuda reta com passantes e bolsos frontais inclinados. Informe cintura, comprimento interno da perna e detalhes dos bolsos.",
+    "TS-09": "Costuras planas. Marque as posições e informe comprimento da manga, acabamento dos punhos e elasticidade."
+  },
+  "T": {
+    "add": "Incluir na cotação",
+    "added": "Incluído",
+    "picked": "Modelos selecionados",
+    "none": "É possível anexar fotos, tabela de medidas ou ficha técnica.",
+    "cats": {
+      "all": "Todos",
+      "basics": "Básicos lisos",
+      "tees": "Camisetas",
+      "polos": "Polos",
+      "sets": "Conjuntos",
+      "pants": "Calças",
+      "shorts": "Bermudas",
+      "sweats": "Moletons",
+      "knit": "Tricô",
+      "shirts": "Camisas",
+      "jackets": "Jaquetas",
+      "women": "Feminino",
+      "tanks": "Regatas",
+      "development": "Modelos de referência",
+      "skirts": "Shorts-saia"
+    },
+    "tags": {
+      "waffle": "Waffle",
+      "heavy": "Gramatura alta",
+      "knit": "Malha",
+      "air": "Malha air-layer",
+      "cord": "Veludo cotelê",
+      "washed": "Lavado",
+      "thermal": "Térmico",
+      "pique": "Piquet",
+      "cargo": "Cargo",
+      "wide": "Pantalona",
+      "barrel": "Corte curvo",
+      "zip": "Zíper",
+      "embroid": "Bordado",
+      "jacquard": "Jacquard",
+      "gradient": "Degradê",
+      "layered": "Efeito sobreposto",
+      "plain": "Liso",
+      "print": "Estampado",
+      "specDV-01": "Manga raglã",
+      "specDV-02": "Gola com debrum",
+      "specDV-03": "Cordão · Bolsos laterais",
+      "specDV-04": "Dois botões",
+      "specDV-05": "Camiseta e short",
+      "specDV-06": "Barra canelada",
+      "specDV-07": "Bolsos com aba",
+      "specDV-08": "Costuras contrastantes",
+      "specDV-09": "Bolsos frontais",
+      "specDV-10": "Barra curva"
+    },
+    "search": "Buscar por nome ou código",
+    "more": "Ver mais",
+    "count": "{n} modelos",
+    "ts": {
+      "TS-01": "Camiseta oversized",
+      "TS-12": "Regata cavada",
+      "TS-08": "Bermuda chino",
+      "TS-11": "Moletom com capuz",
+      "TS-09": "Camiseta de manga longa com costura plana",
+      "TS-02": "Calça de malha com pernas largas",
+      "TS-06": "Blusão com meio zíper",
+      "TS-10": "Regata justa",
+      "TS-07": "Calça cargo de corte curvo",
+      "TS-03": "Calça pantalona com pregas",
+      "DV-01": "Camiseta de treino em mesh",
+      "DV-02": "Regata de treino",
+      "DV-03": "Short de treino em mesh",
+      "DV-04": "Polo em piquê",
+      "DV-06": "Calça jogger",
+      "DV-07": "Bermuda cargo",
+      "DV-08": "Camiseta esportiva justa de manga longa",
+      "DV-09": "Moletom com zíper",
+      "DV-10": "Short de corrida",
+      "DV-11": "Polo com zíper",
+      "DV-12": "Camiseta raglan bicolor",
+      "DV-13": "Moletom com zíper de dois sentidos",
+      "DV-14": "Polo de manga longa",
+      "DV-15": "Polo slim",
+      "DV-16": "Camiseta feminina ajustada",
+      "DV-17": "Polo com botões ocultos",
+      "DV-18": "Polo feminina de gola aberta",
+      "DV-19": "Camisa de ciclismo bicolor",
+      "DV-20": "Camiseta com painéis de tela",
+      "DV-21": "Top canelado de gola alta",
+      "DV-22": "Legging de cintura alta",
+      "DV-23": "Short-saia plissado de tênis",
+      "DV-24": "Moletom cropped com capuz",
+      "DV-25": "Moletom com barra dupla",
+      "DV-26": "Moletom com bolso na manga",
+      "DV-27": "Moletom vintage com ombros caídos",
+      "DV-28": "Jaqueta bicolor com capuz",
+      "DV-29": "Calça de treino afunilada",
+      "DV-30": "Calça reta de golfe",
+      "DV-31": "Bermuda sem pregas",
+      "DV-32": "Bermuda de ciclismo com bolso",
+      "TS-16": "Jaqueta de trabalho em lona",
+      "TS-17": "Jaqueta coach de nylon",
+      "TS-18": "Moletom com zíper duplo",
+      "TS-19": "Moletom pesado sem cordão",
+      "TS-20": "Camiseta pesada estonada",
+      "TS-21": "Shorts de malha dupla",
+      "TS-22": "Moletom careca clássico",
+      "TS-23": "Camiseta manga longa careca",
+      "TS-24": "Moletom com detalhes desgastados",
+      "TS-25": "Moletom feminino com zíper e vivo",
+      "TS-26": "Camiseta esportiva feminina costuras curvas",
+      "TS-27": "Camiseta raglan pesponto contrastante",
+      "TS-28": "Polo golfe com listras na manga",
+      "TS-29": "Camisa Oxford manga longa",
+      "TS-30": "Camiseta técnica meio zíper",
+      "TS-31": "Camiseta básica feminina lisa",
+      "TS-32": "Jaqueta fleece gola alta",
+      "TS-33": "Moletom minimalista sem bolso",
+      "TS-34": "Moletom com zíper e patch estrela",
+      "TS-35": "Camiseta raglan bicolor",
+      "TS-36": "Camiseta tricolor recortes curvos",
+      "TS-37": "Camiseta ombro caído verde-lima",
+      "TS-38": "Camiseta branca raglan com vivo",
+      "TS-39": "Camiseta raglan marinho e cinza",
+      "TS-40": "Moletom pesado costuras aparentes",
+      "TS-41": "Moletom zíper inteiro com cordão",
+      "TS-42": "Camiseta ampla costuras curvas",
+      "TS-43": "Camiseta esportiva recorte nos ombros",
+      "TS-44": "Polo golfe com detalhe no punho",
+      "TS-45": "Blusa golfe gola alta manga longa",
+      "TS-46": "Camiseta feminina amarelo-manteiga",
+      "TS-47": "Camiseta esportiva feminina pesponto",
+      "TS-48": "Camiseta boxy punho amarelo",
+      "TS-49": "Camiseta boxy punho vinho",
+      "TS-50": "Camiseta boxy pesada careca",
+      "TS-51": "Moletom cinza clássico sem cordão",
+      "TS-52": "Moletom preto pesado oversized",
+      "TS-53": "Moletom capuz contrastante meio zíper",
+      "TS-54": "Moletom acabamento ponto caseado",
+      "TS-55": "Camisa casual manga longa",
+      "TS-56": "Camiseta feminina estampa linhas",
+      "TS-57": "Camiseta algodão gola grossa",
+      "TS-58": "Moletom pesado travete laranja nos ombros",
+      "TS-59": "Moletom zíper barra listrada sobreposta",
+      "TS-60": "Moletom gola polo contrastante",
+      "TS-61": "Moletom capuz amarelo contrastante",
+      "TS-62": "Moletom ombro caído com travete",
+      "TS-63": "Camiseta básica pesada ombro caído",
+      "TS-64": "Camiseta pesada marrom cacau",
+      "TS-65": "Moletom peluciado pesado",
+      "TS-66": "Moletom careca pesado punho canelado",
+      "TS-67": "Polo piquet azul-marinho",
+      "TS-68": "Polo piquet areia",
+      "TS-69": "Polo azul-gelo gola estruturada",
+      "TS-70": "Camiseta esportiva preta costuras lima",
+      "TS-71": "Camiseta creme recortes verde-escuro",
+      "TS-72": "Camiseta raglan vinho e creme",
+      "TS-73": "Camiseta esportiva feminina azul-ardósia",
+      "TS-74": "Polo golfe preto vivo dourado",
+      "TS-75": "Polo piquet marinho faixa diagonal",
+      "TS-76": "Moletom verde-floresta costuras creme",
+      "TS-77": "Moletom zíper chumbo vivo laranja",
+      "TS-78": "Moletom meio zíper recorte marinho",
+      "TS-79": "Corta-vento técnico oliva e preto",
+      "TS-80": "Conjunto esportivo preto vivo lima",
+      "TS-81": "Conjunto esportivo cinza e marinho"
+    },
+    "refSize": "Ref.",
+    "formMessages": {
+      "tooMany": "Selecione no máximo 5 arquivos.",
+      "tooLarge": "O tamanho total deve ser de até 10 MB.",
+      "badType": "Use arquivos JPG, PNG ou PDF.",
+      "needContact": "Informe seu WhatsApp, WeChat ou e-mail para retornarmos.",
+      "badWa": "Informe um WhatsApp, WeChat ou e-mail válido.",
+      "failed": "Não foi possível confirmar o envio. Os dados foram mantidos no formulário. Tente novamente ou entre em contato conosco."
+    },
+    "root": "/pt/",
+    "featured": [
+      "TS-01",
+      "TS-11",
+      "TS-02",
+      "TS-08",
+      "TS-09"
+    ],
+    "details": "Ver detalhes",
+    "empty": "Nenhum resultado. Tente outro nome ou código.",
+    "selected": "Modelos escolhidos",
+    "wa": "Olá Yang, gostaria de um orçamento e do prazo de produção para o modelo",
+    "sketch": "Desenho técnico"
+  }
+}

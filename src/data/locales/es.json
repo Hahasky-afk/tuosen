@@ -1,0 +1,492 @@
+{
+  "meta": {
+    "title": "Tuosen Apparel | Ropa al por mayor y marca propia",
+    "description": "Fabricamos camisetas, polos, sudaderas y pantalones para mayoristas e importadores. Producimos modelos del catálogo y prendas a partir de una muestra o ficha técnica."
+  },
+  "skip": "Ir al contenido",
+  "nav": [
+    {
+      "href": "/es/#catalog",
+      "label": "Catálogo de productos"
+    },
+    {
+      "href": "/es/#film",
+      "label": "Ver la fábrica"
+    },
+    {
+      "href": "/es/#record",
+      "label": "Servicios"
+    },
+    {
+      "href": "/es/#quality",
+      "label": "Calidad"
+    },
+    {
+      "href": "/es/#faq",
+      "label": "Preguntas"
+    }
+  ],
+  "topCta": "Cotizar",
+  "hero": {
+    "eyebrow": "Tuosen · Guangdong, China",
+    "h1": "Fabricamos ropa<br><span>para el mercado global</span>",
+    "p": "Fabricamos prendas para marcas, importadores y mayoristas, desde la compra de telas hasta la entrega.",
+    "cta1": "Cotizar",
+    "cta2": "La fábrica",
+    "toggleAria": "Reproducir o pausar el video"
+  },
+  "stats": [
+    {
+      "dt": "Mínimo por modelo",
+      "dd": "500 prendas"
+    },
+    {
+      "dt": "Plazo de la muestra",
+      "dd": "3–5 días hábiles"
+    },
+    {
+      "dt": "Plazo de reposición",
+      "dd": "7–14 días hábiles"
+    },
+    {
+      "dt": "Entrega en China",
+      "dd": "Agente de carga"
+    }
+  ],
+  "film": {
+    "k": "Jieyang, Guangdong · China",
+    "h2": "Sobre Tuosen",
+    "p": "Nuestra fábrica está en Jieyang, Guangdong. Llevamos más de diez años fabricando camisetas, polos, sudaderas y pantalones informales al por mayor.",
+    "legalLabel": "Razón social",
+    "licenseBtn": "Ver licencia comercial",
+    "playAria": "Reproducir video de fábrica"
+  },
+  "services": {
+    "h2": "Nuestros servicios",
+    "items": [
+      {
+        "num": "01",
+        "title": "Prendas lisas al por mayor",
+        "desc": "Camisetas y sudaderas sin marca para reventa o estampación. Elige tela, colores y tallas por modelo."
+      },
+      {
+        "num": "02",
+        "title": "Confección integral / Maquila",
+        "desc": "Compramos las telas y los accesorios o trabajamos con los tuyos. Nos ocupamos del corte, la costura y los acabados."
+      },
+      {
+        "num": "03",
+        "title": "Muestras y marca propia",
+        "desc": "Hacemos patrones y muestras a partir de tu prenda o ficha técnica. Personalizamos etiquetas y embalajes."
+      }
+    ]
+  },
+  "catalog": {
+    "h2": "Catálogo de productos",
+    "placeholder": "Modelo o código",
+    "srchAria": "Buscar por modelo o código",
+    "note": "Elige un modelo o envíanos una muestra. El mínimo es de 500 prendas por modelo, con colores y tallas combinables.",
+    "more": "Ver más modelos",
+    "filters": [
+      {
+        "key": "all",
+        "label": "Todo"
+      },
+      {
+        "key": "tees",
+        "label": "Camisetas"
+      },
+      {
+        "key": "tanks",
+        "label": "Camisetas sin mangas"
+      },
+      {
+        "key": "shorts",
+        "label": "Shorts"
+      },
+      {
+        "key": "polos",
+        "label": "Polos"
+      },
+      {
+        "key": "shirts",
+        "label": "Camisas"
+      },
+      {
+        "key": "sets",
+        "label": "Conjuntos"
+      },
+      {
+        "key": "pants",
+        "label": "Pantalones"
+      },
+      {
+        "key": "sweats",
+        "label": "Sudaderas y hoodies"
+      },
+      {
+        "key": "jackets",
+        "label": "Chaquetas"
+      },
+      {
+        "key": "skirts",
+        "label": "Faldas pantalón"
+      },
+      {
+        "key": "women",
+        "label": "Mujer"
+      },
+      {
+        "key": "development",
+        "label": "Diseños de referencia"
+      }
+    ]
+  },
+  "process": {
+    "h2": "Cómo gestionamos tu pedido",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Consulta y cotización",
+        "desc": "Indica el código del modelo o adjunta una foto, junto con la cantidad y los colores."
+      },
+      {
+        "num": "02",
+        "title": "Tela y especificaciones",
+        "desc": "Confirmamos la composición, el gramaje de la tela, las medidas y el etiquetado."
+      },
+      {
+        "num": "03",
+        "title": "Aprobación de la muestra",
+        "desc": "Revisa el corte y los acabados e indica los cambios que necesites."
+      },
+      {
+        "num": "04",
+        "title": "Producción en serie",
+        "desc": "Programamos la producción cuando apruebes la muestra."
+      },
+      {
+        "num": "05",
+        "title": "Control de calidad",
+        "desc": "Revisamos las prendas y podemos enviar fotos o un video del lote antes del envío."
+      },
+      {
+        "num": "06",
+        "title": "Empaque y entrega",
+        "desc": "Empacamos por color y talla, verificamos el marcado de las cajas y entregamos en el almacén de tu agente de carga en China."
+      }
+    ]
+  },
+  "quality": {
+    "h2": "Cómo verificamos la calidad",
+    "aria": "TS-01 measurement guide. Chest width measured flat from underarm to underarm. Body length measured from high shoulder point to hem.",
+    "svgTitle": "Measurement guide",
+    "svgChest": "Chest width",
+    "svgBody": "Body length",
+    "items": [
+      {
+        "num": "01",
+        "text": "Comparamos las medidas clave con la tabla y la muestra aprobadas."
+      },
+      {
+        "num": "02",
+        "text": "Revisamos costuras, estampados, bordados y etiquetas según el modelo."
+      },
+      {
+        "num": "03",
+        "text": "Verificamos cantidades, distribución de tallas y marcas de las cajas."
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Preguntas frecuentes",
+    "sizesH3": "Tallas para tu mercado",
+    "sizesP": "Envíanos tu tabla de medidas o una prenda de referencia. Adaptamos el patrón y las tallas a tu mercado.",
+    "sizesCta": "Cotizar",
+    "items": [
+      {
+        "q": "¿Cuál es el pedido mínimo? ¿Puedo combinar colores y tallas?",
+        "a": "El mínimo es de 500 prendas por modelo. Por ejemplo, puedes pedir 300 camisetas negras y 200 blancas del mismo modelo en distintas tallas. Los conjuntos se cotizan por separado."
+      },
+      {
+        "q": "¿Puedo obtener un precio estimado con una foto?",
+        "a": "Sí. Envíanos una foto o el código del modelo, la cantidad por modelo, los colores, las tallas y el lugar de entrega. Indica si necesitas estampado, bordado o empaque especial."
+      },
+      {
+        "q": "¿Cuánto cuesta la muestra? ¿Se descuenta del pedido?",
+        "a": "El precio depende de la tela, el patrón y la confección. Antes de preparar la muestra, te confirmamos el costo, los gastos de envío y si podemos descontar el importe de la muestra del pedido y en qué condiciones."
+      },
+      {
+        "q": "¿Cuánto tardan las muestras, el primer pedido y las reposiciones?",
+        "a": "Una muestra suele tardar de 3 a 5 días hábiles y una reposición, de 7 a 14 días hábiles. Para modelos nuevos, confirmamos el plazo según la disponibilidad de la tela, la cantidad y el calendario de producción. Estos plazos no incluyen el transporte."
+      },
+      {
+        "q": "¿Puedo revisar mi pedido antes del envío?",
+        "a": "Sí. Podemos enviarte fotos o videos de las prendas terminadas y del empaque. También puedes contratar una inspección independiente por tu cuenta antes del envío."
+      },
+      {
+        "q": "¿Pueden empacar por color y talla y entregar a mi agente de carga en China?",
+        "a": "Sí. Indica las cantidades por color y talla en cada caja, el marcado de las cajas y la dirección del almacén de tu agente en China. Para una cotización FOB, indica el puerto de embarque."
+      }
+    ]
+  },
+  "contact": {
+    "k": "TUOSEN　/　Jieyang, Guangdong · China",
+    "h2": "Contacto",
+    "p": "Envíanos un código o una foto de referencia para confirmar los detalles y preparar tu cotización.",
+    "office": [
+      {
+        "dt": "Ventas de exportación",
+        "dd": "Yang"
+      },
+      {
+        "dt": "Correo",
+        "dd": "yang@tuosenapparel.com"
+      },
+      {
+        "dt": "Dirección de fábrica",
+        "dd": "No. 14, Lane 4, Dalujiao, Dongwei, Jiedong District, Jieyang, Guangdong, China"
+      },
+      {
+        "dt": "Razón social",
+        "dd": "揭阳拓森服装有限公司"
+      }
+    ],
+    "waHref": "https://wa.me/8615549315379?text=Hola%20Yang%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20al%20por%20mayor.",
+    "msgLabel": "Detalles del pedido",
+    "msgPh": "Modelo, color y tallas",
+    "qtyLabel": "Cantidad",
+    "waLabel": "Contacto *",
+    "waPh": "Email / WhatsApp / WeChat",
+    "upload": "Adjuntar archivos",
+    "uploadOpt": "JPG / PNG / PDF · 5 archivos · 10 MB",
+    "remove": "Quitar",
+    "submit": "Enviar consulta",
+    "sent": "Gracias por tu consulta. Yang te responderá por el medio que indicaste.",
+    "fallbackPrefix": "Contáctenos directamente:"
+  },
+  "registry": {
+    "notice": "Solo para verificar al proveedor. Algunos datos se han ocultado.",
+    "close": "Cerrar"
+  },
+  "copyright": "© 2026 Tuosen Apparel · Jieyang, Guangdong · China",
+  "styleUi": {
+    "back": "Volver a modelos",
+    "kickerSuffix": "Catálogo de productos",
+    "requestQuote": "Solicitar cotización",
+    "companyProfile": "Perfil de la empresa",
+    "companyProfileSub": "PDF en inglés",
+    "specs": [
+      {
+        "dt": "Datos para cotizar",
+        "dd": "Indica la cantidad, los colores y las tallas. Si necesitas una tela específica, envía su composición y gramaje o una muestra."
+      },
+      {
+        "dt": "Pedido mínimo",
+        "dd": "500 prendas por modelo. Puedes combinar colores y tallas dentro de esa cantidad."
+      },
+      {
+        "dt": "Plazos de producción",
+        "dd": "Las muestras suelen tardar de 3 a 5 días hábiles y las reposiciones habituales de 7 a 14. Para modelos nuevos confirmamos el plazo según la tela y la cantidad. Los plazos no incluyen el tiempo de transporte."
+      },
+      {
+        "dt": "Antes del envío",
+        "dd": "Podemos enviar fotos o un video del lote antes del envío. El comprador puede contratar una inspección independiente por su cuenta."
+      }
+    ]
+  },
+  "featuredDescs": {
+    "TS-01": "Hombros caídos y corte amplio. Confirma el ancho de pecho, el largo y el canalé del cuello.",
+    "TS-11": "Sudadera con capucha y bolsillo delantero. Para bordado, indica tamaño y posición del logo para comprobar el espacio disponible.",
+    "TS-02": "Pantalón de punto y pierna ancha. Indica cintura en reposo, entrepierna, ancho del bajo y acabado de la cintura.",
+    "TS-08": "Bermuda de corte recto con trabillas y bolsillos delanteros oblicuos. Indica cintura, largo de entrepierna y detalles de los bolsillos.",
+    "TS-09": "Costuras planas. Marca su ubicación e indica el largo de manga, el acabado del puño y la elasticidad de la tela."
+  },
+  "T": {
+    "add": "Añadir a la consulta",
+    "added": "Añadido",
+    "picked": "Modelos seleccionados",
+    "none": "Puedes adjuntar una foto de referencia, tabla de medidas o ficha técnica.",
+    "cats": {
+      "all": "Todo",
+      "basics": "Básicos lisos",
+      "tees": "Camisetas",
+      "polos": "Polos",
+      "sets": "Conjuntos",
+      "pants": "Pantalones",
+      "shorts": "Shorts",
+      "sweats": "Sudaderas y hoodies",
+      "knit": "Punto",
+      "shirts": "Camisas",
+      "jackets": "Chaquetas",
+      "women": "Mujer",
+      "tanks": "Camisetas sin mangas",
+      "development": "Diseños de referencia",
+      "skirts": "Faldas pantalón"
+    },
+    "tags": {
+      "waffle": "Punto waffle",
+      "heavy": "Gramaje alto",
+      "knit": "Tejido de punto",
+      "air": "Punto de doble capa",
+      "cord": "Pana",
+      "washed": "Lavado",
+      "thermal": "Térmico",
+      "pique": "Piqué",
+      "cargo": "Cargo",
+      "wide": "Pierna ancha",
+      "barrel": "Corte curvo",
+      "zip": "Cremallera",
+      "embroid": "Bordado",
+      "jacquard": "Jacquard",
+      "gradient": "Degradado",
+      "layered": "Efecto dos piezas",
+      "plain": "Liso",
+      "print": "Estampado",
+      "specDV-01": "Manga raglán",
+      "specDV-02": "Cuello ribeteado",
+      "specDV-03": "Cordón · Bolsillos laterales",
+      "specDV-04": "Dos botones",
+      "specDV-05": "Camiseta y short",
+      "specDV-06": "Puños acanalados",
+      "specDV-07": "Bolsillos con solapa",
+      "specDV-08": "Costuras en contraste",
+      "specDV-09": "Bolsillos frontales",
+      "specDV-10": "Bajo curvo"
+    },
+    "search": "Buscar por modelo o código",
+    "more": "Ver más",
+    "count": "{n} modelos",
+    "ts": {
+      "TS-01": "Camiseta oversize",
+      "TS-12": "Camiseta sin mangas",
+      "TS-08": "Bermuda tipo chino",
+      "TS-11": "Sudadera con capucha",
+      "TS-09": "Camiseta de manga larga con costuras planas",
+      "TS-02": "Pantalón de punto de pierna ancha",
+      "TS-06": "Sudadera de media cremallera",
+      "TS-10": "Camiseta sin mangas ajustada",
+      "TS-07": "Pantalón cargo de corte curvo",
+      "TS-03": "Pantalón ancho con pinzas",
+      "DV-01": "Camiseta deportiva de malla",
+      "DV-02": "Camiseta de entrenamiento sin mangas",
+      "DV-03": "Short de malla",
+      "DV-04": "Polo de piqué",
+      "DV-06": "Joggers con puños",
+      "DV-07": "Short cargo",
+      "DV-08": "Camiseta deportiva ajustada de manga larga",
+      "DV-09": "Sudadera con cremallera",
+      "DV-10": "Short de running",
+      "DV-11": "Polo con cremallera",
+      "DV-12": "Camiseta raglán bicolor",
+      "DV-13": "Sudadera con cierre de doble sentido",
+      "DV-14": "Polo de manga larga",
+      "DV-15": "Polo entallado",
+      "DV-16": "Camiseta entallada de mujer",
+      "DV-17": "Polo con botones ocultos",
+      "DV-18": "Polo de mujer con cuello abierto",
+      "DV-19": "Maillot bicolor con bolsillo",
+      "DV-20": "Camiseta con paneles de malla",
+      "DV-21": "Top corto de canalé y cuello alto",
+      "DV-22": "Leggings de cintura alta",
+      "DV-23": "Falda pantalón de tenis plisada",
+      "DV-24": "Sudadera corta con capucha",
+      "DV-25": "Sudadera con bajo doble",
+      "DV-26": "Sudadera con bolsillo en la manga",
+      "DV-27": "Sudadera vintage de hombros caídos",
+      "DV-28": "Chaqueta bicolor con capucha",
+      "DV-29": "Pantalón deportivo de corte ajustado al tobillo",
+      "DV-30": "Pantalón recto de golf",
+      "DV-31": "Bermudas sin pinzas",
+      "DV-32": "Pantalón corto ciclista con bolsillo",
+      "TS-16": "Chaqueta de trabajo de lona",
+      "TS-17": "Chaqueta coach de nailon",
+      "TS-18": "Sudadera con cremallera bidireccional",
+      "TS-19": "Sudadera pesada sin cordón",
+      "TS-20": "Camiseta pesada lavada",
+      "TS-21": "Pantalón corto de malla doble",
+      "TS-22": "Sudadera clásica cuello redondo",
+      "TS-23": "Camiseta manga larga cuello redondo",
+      "TS-24": "Sudadera con detalles desgastados",
+      "TS-25": "Sudadera mujer con ribete en contraste",
+      "TS-26": "Camiseta deportiva mujer costuras curvas",
+      "TS-27": "Camiseta raglán pespunte en contraste",
+      "TS-28": "Polo golf con rayas en manga",
+      "TS-29": "Camisa Oxford manga larga",
+      "TS-30": "Camiseta técnica media cremallera",
+      "TS-31": "Camiseta básica mujer lisa",
+      "TS-32": "Chaqueta polar cuello alto",
+      "TS-33": "Sudadera minimalista sin bolsillo",
+      "TS-34": "Sudadera cremallera parche estrella",
+      "TS-35": "Camiseta raglán bicolor",
+      "TS-36": "Camiseta tricolor paneles curvos",
+      "TS-37": "Camiseta hombro caído lima",
+      "TS-38": "Camiseta blanca raglán con ribete",
+      "TS-39": "Camiseta raglán azul marino y gris",
+      "TS-40": "Sudadera pesada costuras vistas",
+      "TS-41": "Sudadera cremallera completa con cordón",
+      "TS-42": "Camiseta holgada costuras curvas",
+      "TS-43": "Camiseta deportiva panel en hombros",
+      "TS-44": "Polo golf con detalle en puño",
+      "TS-45": "Camiseta golf cuello alto manga larga",
+      "TS-46": "Camiseta mujer amarillo mantequilla",
+      "TS-47": "Camiseta deportiva mujer costuras planas",
+      "TS-48": "Camiseta boxy puño amarillo",
+      "TS-49": "Camiseta boxy puño burdeos",
+      "TS-50": "Camiseta boxy cuello redondo pesada",
+      "TS-51": "Sudadera gris clásica sin cordón",
+      "TS-52": "Sudadera negra pesada oversize",
+      "TS-53": "Sudadera capucha contraste cuarto de cremallera",
+      "TS-54": "Sudadera pespunte decorativo contraste",
+      "TS-55": "Camisa casual manga larga",
+      "TS-56": "Camiseta mujer estampado líneas",
+      "TS-57": "Camiseta algodón cuello grueso",
+      "TS-58": "Sudadera pesada remates naranjas en hombros",
+      "TS-59": "Sudadera cremallera bajo rayado efecto doble",
+      "TS-60": "Sudadera cuello polo en contraste",
+      "TS-61": "Sudadera capucha amarilla en contraste",
+      "TS-62": "Sudadera hombro caído con remates",
+      "TS-63": "Camiseta básica pesada hombro caído",
+      "TS-64": "Camiseta pesada marrón cacao",
+      "TS-65": "Sudadera felpa perchada pesada",
+      "TS-66": "Sudadera pesada puños canalé",
+      "TS-67": "Polo piqué azul marino",
+      "TS-68": "Polo piqué arena",
+      "TS-69": "Polo azul hielo cuello estructurado",
+      "TS-70": "Camiseta deportiva negra costuras lima",
+      "TS-71": "Camiseta crema paneles verde bosque",
+      "TS-72": "Camiseta raglán burdeos y crema",
+      "TS-73": "Camiseta deportiva mujer azul pizarra con ribete",
+      "TS-74": "Polo golf negro ribete dorado",
+      "TS-75": "Polo piqué marino franja diagonal",
+      "TS-76": "Sudadera verde bosque costuras crema",
+      "TS-77": "Sudadera gris carbón ribete naranja",
+      "TS-78": "Sudadera media cremallera canesú marino",
+      "TS-79": "Cortavientos técnico oliva y negro",
+      "TS-80": "Conjunto deportivo negro ribete lima",
+      "TS-81": "Conjunto deportivo gris y marino"
+    },
+    "refSize": "Ref.",
+    "formMessages": {
+      "tooMany": "Selecciona un máximo de 5 archivos.",
+      "tooLarge": "El tamaño total no puede superar 10 MB.",
+      "badType": "Usa archivos JPG, PNG o PDF.",
+      "needContact": "Indica tu WhatsApp, WeChat o correo para que podamos responder.",
+      "badWa": "Indica un WhatsApp, WeChat o correo válido.",
+      "failed": "No hemos podido confirmar el envío. Tus datos siguen aquí. Inténtalo de nuevo o escríbenos directamente."
+    },
+    "root": "/es/",
+    "featured": [
+      "TS-01",
+      "TS-11",
+      "TS-02",
+      "TS-08",
+      "TS-09"
+    ],
+    "details": "Ver detalles",
+    "empty": "No hay resultados. Prueba otro nombre o código.",
+    "selected": "Modelos elegidos",
+    "wa": "Hola Yang, solicito una cotización y el plazo de producción del modelo",
+    "sketch": "Boceto"
+  }
+}

@@ -1,0 +1,13 @@
+---
+import HomePage from '../../components/HomePage.astro';
+import { siteConfig, type LocaleCode } from '../../lib/site';
+
+export function getStaticPaths() {
+  return siteConfig.locales
+    .filter((l) => l.code !== 'en')
+    .map((l) => ({ params: { lang: l.code } }));
+}
+
+const { lang } = Astro.params as { lang: LocaleCode };
+---
+<HomePage locale={lang} />
