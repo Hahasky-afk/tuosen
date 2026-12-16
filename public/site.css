@@ -499,10 +499,10 @@ footer .copyright{font-size:14px}
   .tile h3,.item h3{font-size:17px}
 }
 
-/* Real factory floor gallery strip inside #film */
-.workshop{padding-bottom:clamp(52px,6.4vw,96px)}
-.ws-head{border-top:1px solid #262c28;padding-top:34px;margin-bottom:20px}
-.ws-head .k{margin-bottom:0}
+/* Standalone real factory floor gallery section (#facility) */
+.ws-head{max-width:740px;margin-bottom:34px}
+.ws-head .k{margin-bottom:12px}
+.ws-head p{margin-top:14px;font-size:17px;line-height:1.68;color:#c8cfc9}
 .ws-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .ws-card{margin:0;border-radius:8px;overflow:hidden;background:#171c19;border:1px solid #262c28;display:flex;flex-direction:column}
 .ws-card picture{display:block;overflow:hidden;aspect-ratio:4/3}
