@@ -149,7 +149,7 @@ form.addEventListener('submit',async e=>{
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmbox');
 const hero=document.querySelector('.hero video'),pause=document.querySelector('.pause');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const mirror='https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@f0fcac55971d540b6bda04e51c341cdc49c9d5fb';
+const mirror='https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@dd23a71e30c8d5c5762897da3b5f592fa4331367';
 const net=navigator.connection;
 const limited=net?.saveData || ['slow-2g','2g','3g'].includes(net?.effectiveType);
 // Keep the inline image until the full poster is ready, even on a stalled network.
@@ -195,8 +195,8 @@ function playback(el, sources, failed){
   el.addEventListener('error',()=>{if(el.error)advance()});
   return {start,stop(){wanted=false;clear();el.pause()}};
 }
-const lite='/video/loop-lite.mp4', tourLite='/video/tour-lite.mp4';
-const regular=matchMedia('(max-width:760px)').matches?'/video/hero-wide.mp4':(innerWidth>1600?'/video/hero.mp4':'/video/hero-1440.mp4');
+const lite='/video/loop-lite.mp4?v=30', tourLite='/video/tour-lite.mp4?v=30';
+const regular=matchMedia('(max-width:760px)').matches?'/video/hero-wide.mp4':(innerWidth>1600?'/video/hero.mp4':'/video/hero-1440.mp4?v=30');
 const loop=playback(hero,limited?[lite,mirror+lite]:[regular,lite,mirror+lite],updatePause);
 const tour=playback(fv,limited?[tourLite,mirror+tourLite]:['/film.mp4?v=6',tourLite,mirror+tourLite],()=>{fb.classList.remove('on');fv.controls=false});
 if(!limited&&!reduced.matches && !location.hash)loop.start();
