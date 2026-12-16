@@ -177,7 +177,6 @@ const fv=document.getElementById('filmv'),fb=document.getElementById('filmbox');
 const hero=document.querySelector('.hero video'),pause=document.querySelector('.hero-toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mediaBase=(T.mediaBase||'').replace(/\/+$/,'');
-const mirror=T.cdnMirror||'https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@dd23a71e30c8d5c5762897da3b5f592fa4331367';
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-track]');
  if(el)track(el.dataset.track+'_click',{href:el.getAttribute('href')||''});
@@ -196,8 +195,8 @@ const updatePause=()=>{
 };
 hero.muted=true;
 hero.onplay=hero.onpause=updatePause;updatePause();
-// Only switch sources before playback. Pause, autoplay denial and aborted play are not network failures.
-function playback(el, sources, failed){
+// Progressive local fallback without blocked third-party mirrors: try HD first, then step down cleanly on slow networks.
+function playback(el, sources, timeouts, failed){
   let attempt=0, timer, wanted=false;
   const clear=()=>clearTimeout(timer);
   function advance(){
@@ -211,11 +210,10 @@ function playback(el, sources, failed){
     const src=sources[attempt];
     if(el.getAttribute('src')!==src)el.src=src;
     clear();
-    if(!el.currentTime)timer=setTimeout(()=>{
-      // A silent origin timeout warrants a different network; a 404 can try local lite first.
-      if(attempt===0&&sources.length===3)attempt=1;
-      advance();
-    },(attempt===0 || sources[attempt]===mirror+regular)?6500:16000);
+    if(!el.currentTime){
+      const ms=timeouts[attempt]||18000;
+      timer=setTimeout(()=>advance(),ms);
+    }
     el.play().catch(e=>{
       if(el.getAttribute('src')!==src||e.name==='AbortError'||!wanted)return;
       if(e.name==='NotAllowedError'){clear();wanted=false;failed()}
@@ -226,14 +224,25 @@ function playback(el, sources, failed){
   el.addEventListener('error',()=>{if(el.error)advance()});
   return {start,stop(){wanted=false;clear();el.pause()}};
 }
-const lite=mediaBase+'/video/loop-lite.mp4?v=30', tourLite=mediaBase+'/video/tour-lite.mp4?v=30';
-// Keep the original 1080p loop on high-density displays, including phones.
 const regular=mediaBase+'/video/hero.mp4';
+const heroMid=mediaBase+'/video/hero-wide.mp4';
+const lite=mediaBase+'/video/loop-lite.mp4?v=30';
 const filmMain=mediaBase+'/film.mp4?v=6';
-const loop=playback(hero,limited?[lite,mirror+'/video/loop-lite.mp4?v=30']:[regular,mirror+'/video/hero.mp4',lite,mirror+'/video/loop-lite.mp4?v=30'],updatePause);
-const tour=playback(fv,limited?[tourLite,mirror+'/video/tour-lite.mp4?v=30']:[filmMain,tourLite,mirror+'/video/tour-lite.mp4?v=30'],()=>{fb.classList.remove('on');fv.controls=false});
-if(!limited&&!reduced.matches && !location.hash)loop.start();
-if(hero.paused||limited||reduced.matches||location.hash)loadPoster(hero,'/img/hero-poster.jpg','low');
+const tourLite=mediaBase+'/video/tour-lite.mp4?v=30';
+const loop=playback(
+  hero,
+  limited?[lite]:[regular,heroMid,lite],
+  limited?[18000]:[5500,8000,18000],
+  updatePause
+);
+const tour=playback(
+  fv,
+  limited?[tourLite]:[filmMain,tourLite],
+  limited?[25000]:[5500,25000],
+  ()=>{fb.classList.remove('on');fv.controls=false}
+);
+if(!limited&&!reduced.matches)loop.start();
+if(hero.paused||limited||reduced.matches)loadPoster(hero,'/img/hero-poster.jpg','low');
 else setTimeout(()=>{if(hero.readyState<2)loadPoster(hero,'/img/hero-poster.jpg','low')},900);
 let resumeLoop=false;
 function syncBackground(){
@@ -276,4 +285,37 @@ addEventListener('scroll',pin,{passive:true});pin();
    const box = panel.getBoundingClientRect();
    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) panel.close();
  });
+})();
+
+(() => {
+  const lb = document.getElementById('ws-lightbox');
+  const cards = [...document.querySelectorAll('#facility .ws-card[data-ws-src]')];
+  if (!lb || !lb.showModal || !cards.length) return;
+  const img = document.getElementById('ws-lb-img');
+  const cap = document.getElementById('ws-lb-cap');
+  const cnt = document.getElementById('ws-lb-cnt');
+  let cur = 0;
+  function show(idx) {
+    cur = (idx + cards.length) % cards.length;
+    const c = cards[cur];
+    img.src = c.dataset.wsSrc || '';
+    img.alt = c.dataset.wsCaption || '';
+    cap.textContent = c.dataset.wsCaption || '';
+    cnt.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  }
+  function openAt(idx) { show(idx); if (!lb.open) lb.showModal(); }
+  cards.forEach((c, i) => {
+    c.addEventListener('click', () => openAt(i));
+    c.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAt(i); }
+    });
+  });
+  lb.querySelector('.ws-lb-close').addEventListener('click', () => lb.close());
+  lb.querySelector('.ws-lb-prev').addEventListener('click', () => show(cur - 1));
+  lb.querySelector('.ws-lb-next').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
 })();
