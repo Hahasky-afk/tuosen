@@ -147,7 +147,7 @@ form.addEventListener('submit',async e=>{
   finally{clearTimeout(timeout);sending=false;controls.forEach(x=>x.disabled=false);f.removeAttribute('aria-busy')}
 });
 const fv=document.getElementById('filmv'),fb=document.getElementById('filmbox');
-const hero=document.querySelector('.hero video'),pause=document.querySelector('.pause');
+const hero=document.querySelector('.hero video'),pause=document.querySelector('.hero-toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mirror='https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@dd23a71e30c8d5c5762897da3b5f592fa4331367';
 const net=navigator.connection;
@@ -160,7 +160,6 @@ function loadPoster(video,path,priority){
   image.src=path;
 }
 const updatePause=()=>{
-  pause.innerHTML=hero.paused?'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>':'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M16 4v16"/></svg>';
   pause.setAttribute('aria-pressed',String(hero.paused));
 };
 hero.muted=true;
@@ -216,9 +215,6 @@ fv.onplay=()=>{resumeLoop=false;loop.stop()};
 fv.onplaying=()=>fb.classList.add('on');
 const playTour=()=>{loop.stop();fv.controls=true;tour.start()};
 document.getElementById('filmplay').addEventListener('click',playTour);
-document.querySelector('.cinema a').addEventListener('click',e=>{
-  if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)playTour();
-});
 const floating=document.querySelector('.float');
 const faqBlock=document.querySelector('#faq'),contactBlock=document.querySelector('#contact');
 const pin=()=>{
