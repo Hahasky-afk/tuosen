@@ -471,3 +471,29 @@ html .centered .hero .pitch p:not(:lang(zh)):not(:lang(ar)){min-height:5.4em}
 .hero .hero-toggle:focus-visible:after{content:attr(aria-label);position:absolute;bottom:8px;inset-inline-end:8px;padding:7px 12px;background:#090b0b}
 
 body{font-variant-emoji:text}
+
+/* Unified typography scale: consistent Space Grotesk family & slightly larger, more legible sizing */
+body{font-family:var(--sans);font-size:17px;line-height:1.62}
+html:not([lang^=zh]):not([dir=rtl]) :is(.hero h1,h2,.sheet h1){font-family:var(--sans);font-weight:700;text-transform:none;letter-spacing:-.035em}
+.top nav,.top .btn,.lang summary{font-size:15.5px}
+.eyebrow,.k{font-size:13.5px}
+.btn,.actions .wa,.film-link,.link,.doc{font-size:16px}
+.stats dt{font-size:15px}
+.stats dd{font-size:clamp(22px,1.9vw,30px)}
+.duo h2+p,.intro p,.sheet h1+p,.services p,.steps p,#sizes p,.faq details p{font-size:17px;line-height:1.68}
+.pnote,#cnt,.filters button,.picked button,.item .add{font-size:15px}
+.row,.item p{font-size:14px}
+.tile h3,.item h3{font-size:19px}
+.step h3{font-size:23px}
+.faq summary{font-size:18px}
+.office dl,.sheet dd{font-size:16px}
+#q label{font-size:15px}
+#q .opt-tag,#q .opt{font-size:14px}
+footer{font-size:15px}
+footer .copyright{font-size:14px}
+@media(max-width:700px){
+  body{font-size:16px}
+  .top .btn{font-size:14px}
+  .filters button{font-size:14px}
+  .tile h3,.item h3{font-size:17px}
+}
