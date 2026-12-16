@@ -1,4 +1,4 @@
-:root{--acid:#d7ff3b;--ink:#111512;--mut:#545b55;--line:#d9dcd6;--fog:#f3f5f1;--sans:'Space Grotesk',Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+:root{--acid:#d7ff3b;--ink:#111512;--mut:#545b55;--line:#d9dcd6;--fog:#f3f5f1;--sans:'Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
 *{box-sizing:border-box}body,h1,h2,h3,figure,dl,dt,dd,ul,p{margin:0}body{color:var(--ink);font:16px/1.55 var(--sans);background:white;-webkit-font-smoothing:antialiased}
 html{scroll-padding-top:82px;-webkit-text-size-adjust:100%}html[dir=rtl]{--sans:'Cairo',Tahoma,Arial,sans-serif}a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%;height:auto}button,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:0;background:none;padding:0}
@@ -472,9 +472,10 @@ html .centered .hero .pitch p:not(:lang(zh)):not(:lang(ar)){min-height:5.4em}
 
 body{font-variant-emoji:text}
 
-/* Unified typography scale: consistent Space Grotesk family & slightly larger, more legible sizing */
-body{font-family:var(--sans);font-size:17px;line-height:1.62}
-html:not([lang^=zh]):not([dir=rtl]) :is(.hero h1,h2,.sheet h1){font-family:var(--sans);font-weight:700;text-transform:none;letter-spacing:-.035em}
+/* Unified typography scale: calm Swiss Inter family & slightly larger, more legible sizing */
+body{font-family:var(--sans);font-size:17px;line-height:1.62;letter-spacing:-.01em;font-feature-settings:"cv02","cv03","cv04","cv11"}
+html:not([lang^=zh]):not([dir=rtl]) :is(.hero h1,h2,.sheet h1){font-family:var(--sans);font-weight:700;text-transform:none;letter-spacing:-.03em}
+h3{letter-spacing:-.022em}
 .top nav,.top .btn,.lang summary{font-size:15.5px}
 .eyebrow,.k{font-size:13.5px}
 .btn,.actions .wa,.film-link,.link,.doc{font-size:16px}
