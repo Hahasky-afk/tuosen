@@ -152,6 +152,22 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mirror='https://cdn.jsdelivr.net/gh/Hahasky-afk/tuosen@f0fcac55971d540b6bda04e51c341cdc49c9d5fb';
 const net=navigator.connection;
 const limited=net?.saveData || ['slow-2g','2g','3g'].includes(net?.effectiveType);
+// Keep the inline image until the full poster is ready, even on a stalled network.
+function loadPoster(video,path,priority){
+  const image=new Image();
+  image.fetchPriority=priority;
+  image.onload=()=>{if(image.naturalWidth && video.paused && !video.currentTime)video.poster=path};
+  image.src=path;
+}
+if('IntersectionObserver' in window){
+  const posters=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){
+      posters.disconnect();
+      loadPoster(fv,'/img/building.jpg','high');
+    }
+  },{rootMargin:'650px'});
+  posters.observe(fv);
+}else loadPoster(fv,'/img/building.jpg','high');
 const updatePause=()=>{
   pause.innerHTML=hero.paused?'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>':'<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M16 4v16"/></svg>';
   pause.setAttribute('aria-pressed',String(hero.paused));
@@ -189,12 +205,22 @@ function playback(el, sources, failed){
   return {start,stop(){wanted=false;clear();el.pause()}};
 }
 const lite='/video/loop-lite.mp4', tourLite='/video/tour-lite.mp4';
-const regular=matchMedia('(max-width:760px)').matches?'/video/hero-wide.mp4':'/video/hero.mp4';
+const regular=matchMedia('(max-width:760px)').matches?'/video/hero-wide.mp4':(innerWidth>1600?'/video/hero.mp4':'/video/hero-1440.mp4');
 const loop=playback(hero,limited?[lite,mirror+lite]:[regular,lite,mirror+lite],updatePause);
 const tour=playback(fv,limited?[tourLite,mirror+tourLite]:['/film.mp4?v=6',tourLite,mirror+tourLite],()=>{fb.classList.remove('on');fv.controls=false});
-if(!limited&&!reduced.matches)loop.start();
+if(!limited&&!reduced.matches && !location.hash)loop.start();
+if(hero.paused||limited||reduced.matches||location.hash)loadPoster(hero,'/img/hero-poster.jpg','low');
+else setTimeout(()=>{if(hero.readyState<2)loadPoster(hero,'/img/hero-poster.jpg','low')},900);
+let resumeLoop=false;
+function syncBackground(){
+  const visible=!document.hidden && hero.getBoundingClientRect().bottom>0;
+  if(!visible&&!hero.paused){resumeLoop=true;loop.stop()}
+  else if(visible&&resumeLoop&&fv.paused&&!reduced.matches){resumeLoop=false;loop.start()}
+}
+document.addEventListener('visibilitychange',syncBackground);
+if('IntersectionObserver' in window)new IntersectionObserver(syncBackground).observe(hero);
 pause.onclick=()=>{if(hero.paused){fv.pause();loop.start()}else loop.stop()};
-fv.onplay=()=>loop.stop();
+fv.onplay=()=>{resumeLoop=false;loop.stop()};
 fv.onplaying=()=>fb.classList.add('on');
 const playTour=()=>{loop.stop();fv.controls=true;tour.start()};
 document.getElementById('filmplay').addEventListener('click',playTour);

@@ -474,3 +474,8 @@ html .centered .hero .pitch p:not(:lang(zh)):not(:lang(ar)){min-height:5.4em}
 .upload:focus-within{outline:2px solid var(--acid);outline-offset:3px}
 @container (max-width:420px){#q label[for=f-wa],#q label[for=f-qty]{grid-column:1/-1}}
 @container (max-width:248px){#q #f-wa{padding-inline:6px;font-family:system-ui,sans-serif}}
+
+/* Keep the factory name legible above the play control. */
+#filmbox .fbtn{background:linear-gradient(transparent 56%,#04070945);align-items:end;padding-bottom:7%}
+#filmbox .fbtn span{width:clamp(44px,5vw,64px);height:clamp(44px,5vw,64px);box-shadow:0 3px 18px #0003}
+#filmbox video{display:block}
