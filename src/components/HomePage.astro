@@ -65,24 +65,28 @@ const workshopPhotos = [
   '03-spreading',
   '04-floor',
   '05-cutting',
+  '09-packing',
+  '10-warehouse',
   '06-bales',
   '07-loading',
   '08-forklift',
 ];
 const workshopLabels: Record<
   LocaleCode,
-  { kicker: string; heading: string; sub: string; items: [string, string, string, string, string, string, string, string] }
+  { kicker: string; heading: string; sub: string; items: string[] }
 > = {
   en: {
     kicker: 'Jieyang, Guangdong · Direct Factory',
     heading: 'Inside our facility',
-    sub: 'From bulk fabric stock and automated spreading to precision cutting, export packing, and 40ft container loading—every step runs in-house.',
+    sub: 'From bulk fabric stock and automated cutting to in-house finishing, finished-goods warehousing, and 40ft container loading—every step runs under one roof.',
     items: [
       'Jieyang factory complex',
       'Bulk fabric stock',
-      'Automated spreading',
+      'Automated cutting machine',
       'Cutting floor',
       'Precision pattern cutting',
+      'Finishing & packing floor',
+      'Finished goods warehouse',
       'Export bale staging',
       '40ft container loading',
       'Direct yard dispatch',
@@ -91,13 +95,15 @@ const workshopLabels: Record<
   es: {
     kicker: 'Jieyang, Guangdong · Fábrica directa',
     heading: 'Nuestras instalaciones',
-    sub: 'Desde el stock de telas y el extendido automático hasta el corte, embalaje de exportación y carga en contenedores de 40 pies, todo ocurre en fábrica.',
+    sub: 'Desde el stock de telas y el corte automático hasta el acabado, almacén de producto terminado y carga en contenedores de 40 pies, todo ocurre en fábrica.',
     items: [
       'Planta en Jieyang',
       'Almacén de telas',
-      'Extendido automático',
+      'Máquina de corte automática',
       'Nave de corte',
       'Corte por patrón',
+      'Área de acabado y empaque',
+      'Almacén de producto terminado',
       'Empaque de exportación',
       'Carga en contenedor de 40 pies',
       'Despacho directo en planta',
@@ -106,13 +112,15 @@ const workshopLabels: Record<
   pt: {
     kicker: 'Jieyang, Guangdong · Fábrica própria',
     heading: 'Nossas instalações',
-    sub: 'Do estoque de tecidos e enfesto automático ao corte de precisão, embalagem de exportação e carregamento em contêiner de 40 pés, tudo é feito internamente.',
+    sub: 'Do estoque de tecidos e corte automático ao acabamento, estoque de peças prontas e carregamento em contêiner de 40 pés, tudo é feito internamente.',
     items: [
       'Complexo fabril em Jieyang',
       'Estoque de tecidos',
-      'Enfesto automático',
+      'Máquina de corte automática',
       'Sala de corte',
       'Corte por molde',
+      'Área de acabamento e embalagem',
+      'Estoque de peças prontas',
       'Fardos para exportação',
       'Carregamento em contêiner 40 pés',
       'Expedição direta no pátio',
@@ -121,13 +129,15 @@ const workshopLabels: Record<
   fr: {
     kicker: 'Jieyang, Guangdong · Usine directe',
     heading: 'Nos installations',
-    sub: 'Du stock de tissus et du matelassage automatique jusqu’à la coupe, l’emballage export et le chargement en conteneur 40 pieds, tout est maîtrisé en interne.',
+    sub: 'Du stock de tissus et de la coupe automatique jusqu’aux finitions, au stockage des produits finis et au chargement en conteneur 40 pieds, tout est maîtrisé en interne.',
     items: [
       'Site de production à Jieyang',
       'Stock de tissus en gros',
-      'Matelassage automatique',
+      'Machine de coupe automatique',
       'Atelier de coupe',
       'Coupe sur patron',
+      'Atelier finition et emballage',
+      'Entrepôt de produits finis',
       'Colis prêts à l’export',
       'Chargement conteneur 40 pieds',
       'Expédition directe usine',
@@ -136,13 +146,15 @@ const workshopLabels: Record<
   ar: {
     kicker: 'جيه يانغ، غوانغدونغ · مصنع مباشر',
     heading: 'داخل مصنعنا',
-    sub: 'من مستودع الأقمشة والفرد الآلي حتى القص الدقيق والتعبئة وشحن الحاويات 40 قدماً، تتم جميع المراحل داخل مصنعنا.',
+    sub: 'من مستودع الأقمشة والقص الآلي حتى الفحص ومستودع الملابس الجاهزة وشحن الحاويات 40 قدماً، تتم جميع المراحل داخل مصنعنا.',
     items: [
       'مبنى المصنع في جيه يانغ',
       'مستودع الأقمشة بالجملة',
-      'فرد القماش الآلي',
+      'آلة القص الآلي',
       'صالة القص',
       'القص الدقيق وفق الباترون',
+      'صالة الفحص والتعبئة',
+      'مستودع الملابس الجاهزة',
       'تجهيز طرود التصدير',
       'تحميل حاوية 40 قدماً',
       'الشحن المباشر من الساحة',
@@ -151,13 +163,15 @@ const workshopLabels: Record<
   'zh-cn': {
     kicker: '广东揭阳 · 源头自营工厂',
     heading: '走进拓森车间',
-    sub: '从大货面料仓储、全自动拉布裁剪，到成衣打包与 40 尺海运整柜装运，全流程自有厂区直控。',
+    sub: '从大货面料仓储、全自动裁剪，到成品整理包装、成品仓库备货与 40 尺海运整柜装运，全流程自有厂区直控。',
     items: [
       '揭阳自有厂区实景',
       '大货面料仓储',
-      '全自动拉布铺料',
+      '全自动裁剪机器',
       '规模化裁剪车间',
       '纸样精准电剪',
+      '成品整理与包装车间',
+      '成品仓库',
       '出口大货打包区',
       '40尺海运整柜装货',
       '厂区叉车直装出运',
@@ -166,13 +180,15 @@ const workshopLabels: Record<
   'zh-tw': {
     kicker: '廣東揭陽 · 源頭自營工廠',
     heading: '走進拓森車間',
-    sub: '從大貨布料倉儲、全自動拉布裁剪，到成衣打包與 40 呎海運整櫃裝運，全流程自有廠區直控。',
+    sub: '從大貨布料倉儲、全自動裁剪，到成品整理包裝、成品倉庫備貨與 40 呎海運整櫃裝運，全流程自有廠區直控。',
     items: [
       '揭陽自有廠區實景',
       '大貨布料倉儲',
-      '全自動拉布鋪料',
+      '全自動裁剪機器',
       '規模化裁剪車間',
       '紙樣精準電剪',
+      '成品整理與包裝車間',
+      '成品倉庫',
       '出口大貨打包區',
       '40呎海運整櫃裝貨',
       '廠區堆高機直裝出運',
@@ -348,7 +364,15 @@ const ws = workshopLabels[locale] || workshopLabels.en;
         </div>
         <div class="ws-grid">
           {workshopPhotos.map((slug, idx) => (
-            <figure class={`ws-card ws-c${idx + 1}`}>
+            <figure
+              class={`ws-card ws-c${idx + 1}`}
+              role="button"
+              tabindex="0"
+              data-ws-idx={idx}
+              data-ws-src={`/img/workshop/${slug}.jpg`}
+              data-ws-caption={ws.items[idx]}
+              aria-label={ws.items[idx]}
+            >
               <picture>
                 <source srcset={`/img/workshop/${slug}.webp`} type="image/webp" />
                 <img
@@ -358,6 +382,9 @@ const ws = workshopLabels[locale] || workshopLabels.en;
                   decoding="async"
                 />
               </picture>
+              <span class="ws-zoom" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+              </span>
               <figcaption>{ws.items[idx]}</figcaption>
             </figure>
           ))}
@@ -534,6 +561,19 @@ const ws = workshopLabels[locale] || workshopLabels.en;
     <p id="registry-notice">{t.registry.notice}</p>
   </dialog>
 
+  <dialog id="ws-lightbox" class="ws-lb" aria-label={ws.heading}>
+    <button type="button" class="ws-lb-close" aria-label={t.registry.close}>×</button>
+    <button type="button" class="ws-lb-nav ws-lb-prev" aria-label="Previous">‹</button>
+    <figure class="ws-lb-fig">
+      <img id="ws-lb-img" src="" alt="" />
+      <figcaption>
+        <span id="ws-lb-cap"></span>
+        <bdi id="ws-lb-cnt"></bdi>
+      </figcaption>
+    </figure>
+    <button type="button" class="ws-lb-nav ws-lb-next" aria-label="Next">›</button>
+  </dialog>
+
   <a class="float" href={t.contact.waHref} target="_blank" rel="noopener" aria-label={`WhatsApp ${siteConfig.salesContact}`} data-track="whatsapp">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path><path d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" fill="currentColor"></path></svg>
     <span>WhatsApp</span>
@@ -544,5 +584,5 @@ const ws = workshopLabels[locale] || workshopLabels.en;
   <script is:inline defer src="/navigation.js?v=20261216e"></script>
   <script is:inline set:html={`window.T=${JSON.stringify(clientT)};`}></script>
   <template id="catalog-backup" set:html={JSON.stringify(rawCatalog)}></template>
-  <script is:inline defer src="/site.js?v=20261216d"></script>
+  <script is:inline defer src="/site.js?v=20261216e"></script>
 </BaseLayout>
