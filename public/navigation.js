@@ -79,6 +79,7 @@
  // Only swap the embedded preview once a full-size image has loaded.
  const jobs=new WeakMap();
  function upgrade(img){
+   if(img.parentElement && img.parentElement.tagName==='PICTURE' && img.parentElement.querySelector('source[type="image/webp"]'))return;
    const url=new URL(img.dataset.full,location.href);
    if(url.origin!==location.origin||!/^\/selection\/[\w-]+\.jpg$/.test(url.pathname))return;
    const job={};
