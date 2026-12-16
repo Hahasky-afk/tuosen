@@ -330,13 +330,6 @@ html:not(:lang(zh)) .catalogLink{font-size:13px;gap:5px}
 .hero:before{opacity:1;mask-image:none;background:linear-gradient(90deg,#060909ed 0%,#060909c7 21%,#06090980 43%,#06090906 62%),linear-gradient(0deg,#040606b8,transparent 34%),linear-gradient(180deg,#06090930,transparent 35%)}
 .lead{position:relative}
 .hero .pitch p{color:#f9f9f6;text-shadow:0 1px 7px #111}
-.cinema{display:flex;align-items:center;position:absolute;inset-inline-end:0;bottom:34px;gap:13px;pointer-events:auto}
-.cinema .film-link,.cinema .pause{position:static;background:#0c100ec7;backdrop-filter:blur(10px);border:1px solid #ffffff61;color:#fff;height:48px;min-height:0}
-.cinema .film-link{padding:0 19px 0 15px;border-radius:28px;gap:10px;font-size:15px;font-weight:600}
-.cinema .film-link span{border:none;color:var(--acid);background:transparent;width:18px;height:18px;font-size:15px}
-.cinema .film-link small{display:inline;font-size:13px;color:#d7dbd6;letter-spacing:.02em}
-.cinema .pause{width:48px;cursor:pointer}
-.cinema .film-link:hover,.cinema .pause:hover{border-color:var(--acid);color:var(--acid)}
 @media(max-width:960px) and (min-width:761px){.lead{grid-template-columns:56% 44%}.hero video{width:67%;object-position:50% center}}
 @media(max-width:760px){
 .hero{--scene:clamp(220px,64vw,380px)}
@@ -344,12 +337,6 @@ html:not(:lang(zh)) .catalogLink{font-size:13px;gap:5px}
 .hero:before{height:calc(var(--scene) + 1px);background:linear-gradient(180deg,transparent 44%,#080c0c30 60%,#080c0caa 83%,#080c0c)}
 .lead{padding-top:calc(var(--scene) - 9px)}
 .hero .pitch{padding:0 0 32px}
-.cinema{bottom:auto;top:calc(var(--scene) - 65px);gap:8px}
-.cinema .film-link,.cinema .pause{height:40px}
-.cinema .pause{width:40px}
-.cinema .film-link{font-size:13px;padding-inline:12px;gap:7px}
-.cinema .film-link span{width:14px;height:14px;font-size:12px}
-.cinema .film-link small{font-size:12px}
 .hero .pitch h1:lang(zh){font-size:min(11.25vw,66px)}
 }
 .registry-link{display:inline-flex;align-items:center;gap:8px;color:var(--acid);font-size:14px;font-weight:600;min-height:44px}
@@ -381,7 +368,6 @@ html:has(#registry[open]){overflow:hidden}
 .centered .hero .catalogLink{height:52px;padding-inline:24px;border:1px solid #ffffffb0;border-radius:2px;background:#05070529}
 .centered .hero .actions{gap:16px}
 .centered .hero .catalogLink:hover{border-color:var(--acid)}
-.centered .cinema{top:auto;bottom:22px}
 .centered #film .reasons{display:grid;gap:16px;margin:24px 0 0}
 .centered #film .reasons dt{font-size:17px;color:white;font-weight:650;display:flex;gap:10px;align-items:center}
 .centered #film .reasons dt:before{content:"";width:4px;height:15px;background:var(--acid)}
@@ -392,7 +378,6 @@ html:has(#registry[open]){overflow:hidden}
 .centered .hero .pitch p:lang(zh){font-size:clamp(13px,3.74vw,16px);letter-spacing:0;line-height:1.8}
 .centered .hero .actions{gap:12px}
 .centered .hero .catalogLink,.centered .hero .btn{height:46px;min-height:46px;padding-inline:15px}
-.centered .cinema{inset-inline-start:0;inset-inline-end:auto;bottom:21px}
 .centered .hero:before{background:linear-gradient(#06090847,#060908a6 42%,#06090888 90%)}
 .centered .hero video{object-position:center}
 }
@@ -479,3 +464,8 @@ html .centered .hero .pitch p:not(:lang(zh)):not(:lang(ar)){min-height:5.4em}
 #filmbox .fbtn{background:linear-gradient(transparent 56%,#04070945);place-items:center;padding:0}
 #filmbox .fbtn span{width:clamp(44px,5vw,64px);height:clamp(44px,5vw,64px);box-shadow:0 3px 18px #0003}
 #filmbox video{display:block}
+
+/* A quiet background control, with a visible label for keyboard navigation. */
+.hero .hero-toggle{position:absolute;inset:0;z-index:1;background:transparent;border:0;padding:0;color:white;cursor:pointer}
+.hero .hero-toggle:focus-visible{outline:2px solid var(--acid);outline-offset:-3px}
+.hero .hero-toggle:focus-visible:after{content:attr(aria-label);position:absolute;bottom:8px;inset-inline-end:8px;padding:7px 12px;background:#090b0b}
