@@ -1,0 +1,1322 @@
+[
+  {
+    "code": "TS-01",
+    "slug": "ts-01",
+    "img": "b-ts-01",
+    "cats": [
+      "basics",
+      "tees"
+    ],
+    "tags": [
+      "milk",
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-12",
+    "slug": "ts-12",
+    "img": "b-ts-12",
+    "cats": [
+      "basics",
+      "tanks"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-08",
+    "slug": "ts-08",
+    "img": "b-ts-08",
+    "cats": [
+      "basics",
+      "shorts"
+    ],
+    "tags": [
+      "cargo"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-11",
+    "slug": "ts-11",
+    "img": "b-ts-11",
+    "cats": [
+      "basics",
+      "sweats"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-09",
+    "slug": "ts-09",
+    "img": "b-ts-09",
+    "cats": [
+      "basics",
+      "tees"
+    ],
+    "tags": [
+      "sorona"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "DV-01",
+    "slug": "dv-01",
+    "img": "draft/DV-01",
+    "cats": [
+      "tees",
+      "development"
+    ],
+    "tags": [
+      "specDV-01"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-02",
+    "slug": "dv-02",
+    "img": "draft/DV-02",
+    "cats": [
+      "tanks",
+      "development"
+    ],
+    "tags": [
+      "specDV-02"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-03",
+    "slug": "dv-03",
+    "img": "draft/DV-03",
+    "cats": [
+      "shorts",
+      "development"
+    ],
+    "tags": [
+      "specDV-03"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-04",
+    "slug": "dv-04",
+    "img": "draft/DV-04",
+    "cats": [
+      "polos",
+      "development"
+    ],
+    "tags": [
+      "specDV-04"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "TS-02",
+    "slug": "ts-02",
+    "img": "b-ts-02",
+    "cats": [
+      "basics",
+      "pants"
+    ],
+    "tags": [
+      "knit",
+      "wide"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-06",
+    "slug": "ts-06",
+    "img": "b-ts-06",
+    "cats": [
+      "basics",
+      "sweats"
+    ],
+    "tags": [
+      "fleece",
+      "zip"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#2B2D2F",
+        "code": "TS-06"
+      },
+      {
+        "hex": "#C6C4BC",
+        "code": "TS-78"
+      }
+    ]
+  },
+  {
+    "code": "TS-10",
+    "slug": "ts-10",
+    "img": "b-ts-10",
+    "cats": [
+      "basics",
+      "tanks"
+    ],
+    "tags": [
+      "milk"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-07",
+    "slug": "ts-07",
+    "img": "b-ts-07",
+    "cats": [
+      "basics",
+      "pants"
+    ],
+    "tags": [
+      "knit",
+      "barrel",
+      "cargo"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-03",
+    "slug": "ts-03",
+    "img": "b-ts-03",
+    "cats": [
+      "basics",
+      "pants"
+    ],
+    "tags": [
+      "knit",
+      "wide"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "DV-06",
+    "slug": "dv-06",
+    "img": "draft/DV-06",
+    "cats": [
+      "pants",
+      "development"
+    ],
+    "tags": [
+      "specDV-06"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-07",
+    "slug": "dv-07",
+    "img": "draft/DV-07",
+    "cats": [
+      "shorts",
+      "development"
+    ],
+    "tags": [
+      "specDV-07"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-08",
+    "slug": "dv-08",
+    "img": "draft/DV-08",
+    "cats": [
+      "tees",
+      "development"
+    ],
+    "tags": [
+      "specDV-08"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-09",
+    "slug": "dv-09",
+    "img": "draft/DV-09",
+    "cats": [
+      "sweats",
+      "development"
+    ],
+    "tags": [
+      "specDV-09"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-10",
+    "slug": "dv-10",
+    "img": "draft/DV-10",
+    "cats": [
+      "shorts",
+      "development"
+    ],
+    "tags": [
+      "specDV-10"
+    ],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-11",
+    "slug": "dv-11",
+    "img": "draft/DV-11",
+    "cats": [
+      "polos",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-12",
+    "slug": "dv-12",
+    "img": "draft/DV-12",
+    "cats": [
+      "tees",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-13",
+    "slug": "dv-13",
+    "img": "draft/DV-13",
+    "cats": [
+      "sweats",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-14",
+    "slug": "dv-14",
+    "img": "draft/DV-14",
+    "cats": [
+      "polos",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-15",
+    "slug": "dv-15",
+    "img": "draft/DV-15",
+    "cats": [
+      "polos",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-16",
+    "slug": "dv-16",
+    "img": "draft/DV-16",
+    "cats": [
+      "tees",
+      "development",
+      "women"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-17",
+    "slug": "dv-17",
+    "img": "draft/DV-17",
+    "cats": [
+      "polos",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-18",
+    "slug": "dv-18",
+    "img": "draft/DV-18",
+    "cats": [
+      "polos",
+      "development",
+      "women"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-19",
+    "slug": "dv-19",
+    "img": "draft/DV-19",
+    "cats": [
+      "polos",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-20",
+    "slug": "dv-20",
+    "img": "draft/DV-20",
+    "cats": [
+      "tees",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-21",
+    "slug": "dv-21",
+    "img": "draft/DV-21",
+    "cats": [
+      "tanks",
+      "development",
+      "women"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-22",
+    "slug": "dv-22",
+    "img": "draft/DV-22",
+    "cats": [
+      "pants",
+      "development",
+      "women"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-23",
+    "slug": "dv-23",
+    "img": "draft/DV-23",
+    "cats": [
+      "skirts",
+      "development",
+      "women"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-24",
+    "slug": "dv-24",
+    "img": "draft/DV-24",
+    "cats": [
+      "sweats",
+      "development",
+      "women"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-25",
+    "slug": "dv-25",
+    "img": "draft/DV-25",
+    "cats": [
+      "sweats",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-26",
+    "slug": "dv-26",
+    "img": "draft/DV-26",
+    "cats": [
+      "sweats",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-27",
+    "slug": "dv-27",
+    "img": "draft/DV-27",
+    "cats": [
+      "sweats",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-28",
+    "slug": "dv-28",
+    "img": "draft/DV-28",
+    "cats": [
+      "jackets",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-29",
+    "slug": "dv-29",
+    "img": "draft/DV-29",
+    "cats": [
+      "pants",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-30",
+    "slug": "dv-30",
+    "img": "draft/DV-30",
+    "cats": [
+      "pants",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-31",
+    "slug": "dv-31",
+    "img": "draft/DV-31",
+    "cats": [
+      "shorts",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "DV-32",
+    "slug": "dv-32",
+    "img": "draft/DV-32",
+    "cats": [
+      "shorts",
+      "development"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "draft",
+    "swatches": []
+  },
+  {
+    "code": "TS-16",
+    "slug": "ts-16",
+    "img": "b-ts-16",
+    "cats": [
+      "jackets"
+    ],
+    "tags": [
+      "washed",
+      "cord"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-17",
+    "slug": "ts-17",
+    "img": "b-ts-17",
+    "cats": [
+      "jackets"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-20",
+    "slug": "ts-20",
+    "img": "b-ts-20",
+    "cats": [
+      "tees"
+    ],
+    "tags": [
+      "washed",
+      "heavy"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-21",
+    "slug": "ts-21",
+    "img": "b-ts-21",
+    "cats": [
+      "shorts"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-22",
+    "slug": "ts-22",
+    "img": "b-ts-22",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-23",
+    "slug": "ts-23",
+    "img": "b-ts-23",
+    "cats": [
+      "tees"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-24",
+    "slug": "ts-24",
+    "img": "b-ts-24",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "washed"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-25",
+    "slug": "ts-25",
+    "img": "b-ts-25",
+    "cats": [
+      "sweats",
+      "women"
+    ],
+    "tags": [
+      "zip"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-26",
+    "slug": "ts-26",
+    "img": "b-ts-26",
+    "cats": [
+      "tees",
+      "women"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#5E6469",
+        "code": "TS-26"
+      },
+      {
+        "hex": "#B7C47B",
+        "code": "TS-47"
+      },
+      {
+        "hex": "#5C7694",
+        "code": "TS-73"
+      }
+    ]
+  },
+  {
+    "code": "TS-27",
+    "slug": "ts-27",
+    "img": "b-ts-27",
+    "cats": [
+      "tees"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#9EA2A6",
+        "code": "TS-27"
+      },
+      {
+        "hex": "#1A1A1C",
+        "code": "TS-70"
+      },
+      {
+        "hex": "#ECEAE4",
+        "code": "TS-71"
+      },
+      {
+        "hex": "#661926",
+        "code": "TS-72"
+      }
+    ]
+  },
+  {
+    "code": "TS-28",
+    "slug": "ts-28",
+    "img": "b-ts-28",
+    "cats": [
+      "polos"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#0D5B2F",
+        "code": "TS-28"
+      },
+      {
+        "hex": "#1E1F21",
+        "code": "TS-74"
+      },
+      {
+        "hex": "#192746",
+        "code": "TS-75"
+      }
+    ]
+  },
+  {
+    "code": "TS-29",
+    "slug": "ts-29",
+    "img": "b-ts-29",
+    "cats": [
+      "shirts"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-30",
+    "slug": "ts-30",
+    "img": "b-ts-30",
+    "cats": [
+      "tees"
+    ],
+    "tags": [
+      "zip"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-31",
+    "slug": "ts-31",
+    "img": "b-ts-31",
+    "cats": [
+      "tees",
+      "women"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-32",
+    "slug": "ts-32",
+    "img": "b-ts-32",
+    "cats": [
+      "jackets"
+    ],
+    "tags": [
+      "zip"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#1A1B1D",
+        "code": "TS-32"
+      },
+      {
+        "hex": "#49543B",
+        "code": "TS-79"
+      }
+    ]
+  },
+  {
+    "code": "TS-33",
+    "slug": "ts-33",
+    "img": "b-ts-33",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-34",
+    "slug": "ts-34",
+    "img": "b-ts-34",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "zip",
+      "embroid"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-35",
+    "slug": "ts-35",
+    "img": "b-ts-35",
+    "cats": [
+      "tees"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#C2C6CA",
+        "code": "TS-35"
+      },
+      {
+        "hex": "#1A2540",
+        "code": "TS-39"
+      },
+      {
+        "hex": "#EFECE6",
+        "code": "TS-38"
+      }
+    ]
+  },
+  {
+    "code": "TS-36",
+    "slug": "ts-36",
+    "img": "b-ts-36",
+    "cats": [
+      "tees"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-37",
+    "slug": "ts-37",
+    "img": "b-ts-37",
+    "cats": [
+      "tees"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-40",
+    "slug": "ts-40",
+    "img": "b-ts-40",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "heavy"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-41",
+    "slug": "ts-41",
+    "img": "b-ts-41",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "zip",
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#886D7D",
+        "code": "TS-41"
+      },
+      {
+        "hex": "#4B392F",
+        "code": "TS-18"
+      },
+      {
+        "hex": "#343638",
+        "code": "TS-77"
+      }
+    ]
+  },
+  {
+    "code": "TS-42",
+    "slug": "ts-42",
+    "img": "b-ts-42",
+    "cats": [
+      "tees"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-43",
+    "slug": "ts-43",
+    "img": "b-ts-43",
+    "cats": [
+      "tees"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-44",
+    "slug": "ts-44",
+    "img": "b-ts-44",
+    "cats": [
+      "polos"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-45",
+    "slug": "ts-45",
+    "img": "b-ts-45",
+    "cats": [
+      "polos"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-46",
+    "slug": "ts-46",
+    "img": "b-ts-46",
+    "cats": [
+      "tees",
+      "women"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-48",
+    "slug": "ts-48",
+    "img": "b-ts-48",
+    "cats": [
+      "tees"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#E7E36B",
+        "code": "TS-48"
+      },
+      {
+        "hex": "#6E1826",
+        "code": "TS-49"
+      }
+    ]
+  },
+  {
+    "code": "TS-50",
+    "slug": "ts-50",
+    "img": "b-ts-50",
+    "cats": [
+      "tees"
+    ],
+    "tags": [
+      "heavy"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#7C6F65",
+        "code": "TS-50"
+      },
+      {
+        "hex": "#B8BABC",
+        "code": "TS-63"
+      },
+      {
+        "hex": "#563729",
+        "code": "TS-64"
+      },
+      {
+        "hex": "#F1E29B",
+        "code": "TS-57"
+      }
+    ]
+  },
+  {
+    "code": "TS-51",
+    "slug": "ts-51",
+    "img": "b-ts-51",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "heavy",
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#8D9094",
+        "code": "TS-51"
+      },
+      {
+        "hex": "#161618",
+        "code": "TS-52"
+      },
+      {
+        "hex": "#EAE3D5",
+        "code": "TS-19"
+      },
+      {
+        "hex": "#1D422B",
+        "code": "TS-76"
+      }
+    ]
+  },
+  {
+    "code": "TS-53",
+    "slug": "ts-53",
+    "img": "b-ts-53",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "zip"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-54",
+    "slug": "ts-54",
+    "img": "b-ts-54",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "heavy"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-55",
+    "slug": "ts-55",
+    "img": "b-ts-55",
+    "cats": [
+      "shirts"
+    ],
+    "tags": [
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-56",
+    "slug": "ts-56",
+    "img": "b-ts-56",
+    "cats": [
+      "tees",
+      "women"
+    ],
+    "tags": [
+      "print"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-58",
+    "slug": "ts-58",
+    "img": "b-ts-58",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "heavy",
+      "embroid"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#18181A",
+        "code": "TS-58"
+      },
+      {
+        "hex": "#2E3033",
+        "code": "TS-62"
+      }
+    ]
+  },
+  {
+    "code": "TS-59",
+    "slug": "ts-59",
+    "img": "b-ts-59",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "zip",
+      "layered"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-60",
+    "slug": "ts-60",
+    "img": "b-ts-60",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-61",
+    "slug": "ts-61",
+    "img": "b-ts-61",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "heavy"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-65",
+    "slug": "ts-65",
+    "img": "b-ts-65",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "heavy"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-66",
+    "slug": "ts-66",
+    "img": "b-ts-66",
+    "cats": [
+      "sweats"
+    ],
+    "tags": [
+      "heavy",
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": []
+  },
+  {
+    "code": "TS-67",
+    "slug": "ts-67",
+    "img": "b-ts-67",
+    "cats": [
+      "polos"
+    ],
+    "tags": [
+      "pique",
+      "plain"
+    ],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#18253E",
+        "code": "TS-67"
+      },
+      {
+        "hex": "#C9BDA7",
+        "code": "TS-68"
+      },
+      {
+        "hex": "#A6C4DD",
+        "code": "TS-69"
+      }
+    ]
+  },
+  {
+    "code": "TS-80",
+    "slug": "ts-80",
+    "img": "b-ts-80",
+    "cats": [
+      "sets"
+    ],
+    "tags": [],
+    "size": "",
+    "badge": "",
+    "swatches": [
+      {
+        "hex": "#1B1C1E",
+        "code": "TS-80"
+      },
+      {
+        "hex": "#B2B6BA",
+        "code": "TS-81"
+      }
+    ]
+  }
+]

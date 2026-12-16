@@ -1,0 +1,14 @@
+---
+import CollectionPage from '../../components/CollectionPage.astro';
+import { allCollections } from '../../lib/site';
+
+export function getStaticPaths() {
+  return allCollections.map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+const { collection } = Astro.props;
+---
+<CollectionPage collection={collection} />

@@ -1,0 +1,492 @@
+{
+  "meta": {
+    "title": "Tuosen Apparel | Wholesale Clothing and Private Label Manufacturing",
+    "description": "Tuosen manufactures T-shirts, polos, hoodies and pants for wholesalers and importers. Select a catalog style or submit a reference garment for custom production."
+  },
+  "skip": "Skip to content",
+  "nav": [
+    {
+      "href": "/#catalog",
+      "label": "Product catalog"
+    },
+    {
+      "href": "/#film",
+      "label": "Factory tour"
+    },
+    {
+      "href": "/#record",
+      "label": "Services"
+    },
+    {
+      "href": "/#quality",
+      "label": "Quality"
+    },
+    {
+      "href": "/#faq",
+      "label": "FAQ"
+    }
+  ],
+  "topCta": "Get a quote",
+  "hero": {
+    "eyebrow": "Tuosen Apparel · Guangdong, China",
+    "h1": "Custom Apparel<br><span>For Global Markets</span>",
+    "p": "We source fabrics, make samples and produce garments in bulk for brands, importers and wholesalers.",
+    "cta1": "Get a quote",
+    "cta2": "Our factory",
+    "toggleAria": "Play or pause background video"
+  },
+  "stats": [
+    {
+      "dt": "Minimum per style",
+      "dd": "500 pieces"
+    },
+    {
+      "dt": "Sample lead time",
+      "dd": "3–5 business days"
+    },
+    {
+      "dt": "Reorder lead time",
+      "dd": "7–14 business days"
+    },
+    {
+      "dt": "Delivery in China",
+      "dd": "Forwarder’s warehouse"
+    }
+  ],
+  "film": {
+    "k": "Jieyang, Guangdong · China",
+    "h2": "About Tuosen",
+    "p": "Based in Jieyang, Guangdong, our team has over a decade of experience producing T-shirts, polos, hoodies and casual pants in bulk.",
+    "legalLabel": "Registered company name",
+    "licenseBtn": "View business license",
+    "playAria": "Play the factory video"
+  },
+  "services": {
+    "h2": "Our services",
+    "items": [
+      {
+        "num": "01",
+        "title": "Wholesale blanks",
+        "desc": "Choose plain T-shirts and hoodies for resale or printing. Select the fabric, colors and sizes by style code."
+      },
+      {
+        "num": "02",
+        "title": "Full-package production or CMT",
+        "desc": "We can source fabrics and trims for you or cut, sew and finish garments using materials you supply."
+      },
+      {
+        "num": "03",
+        "title": "Private label manufacturing",
+        "desc": "Send a sample or tech pack. We make patterns and samples, then produce garments with your labels, hangtags and packaging."
+      }
+    ]
+  },
+  "catalog": {
+    "h2": "Product catalog",
+    "placeholder": "Style or name",
+    "srchAria": "Search by style or name",
+    "note": "Choose a style or send us a sample. Order from 500 pieces per style. Mix colors and sizes within each style.",
+    "more": "Show more styles",
+    "filters": [
+      {
+        "key": "all",
+        "label": "All"
+      },
+      {
+        "key": "tees",
+        "label": "T-shirts"
+      },
+      {
+        "key": "tanks",
+        "label": "Tank tops"
+      },
+      {
+        "key": "shorts",
+        "label": "Shorts"
+      },
+      {
+        "key": "polos",
+        "label": "Polos"
+      },
+      {
+        "key": "shirts",
+        "label": "Shirts"
+      },
+      {
+        "key": "sets",
+        "label": "Sets"
+      },
+      {
+        "key": "pants",
+        "label": "Pants"
+      },
+      {
+        "key": "sweats",
+        "label": "Sweatshirts & hoodies"
+      },
+      {
+        "key": "jackets",
+        "label": "Jackets"
+      },
+      {
+        "key": "skirts",
+        "label": "Skorts"
+      },
+      {
+        "key": "women",
+        "label": "Womenswear"
+      },
+      {
+        "key": "development",
+        "label": "Design concepts"
+      }
+    ]
+  },
+  "process": {
+    "h2": "From quote to delivery",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Request a quote",
+        "desc": "Provide a style code or reference photo, estimated quantity and colors."
+      },
+      {
+        "num": "02",
+        "title": "Confirm specifications",
+        "desc": "We confirm fabric composition, weight, garment measurements and labeling requirements."
+      },
+      {
+        "num": "03",
+        "title": "Review the sample",
+        "desc": "Check the fit, fabric and workmanship of the sample and specify any revisions."
+      },
+      {
+        "num": "04",
+        "title": "Bulk production",
+        "desc": "We schedule production once you approve the sample."
+      },
+      {
+        "num": "05",
+        "title": "Quality checks",
+        "desc": "We inspect the finished garments and can provide photos or video of the batch."
+      },
+      {
+        "num": "06",
+        "title": "Packing and delivery",
+        "desc": "We pack by color and size, check carton markings and deliver to your designated warehouse in China."
+      }
+    ]
+  },
+  "quality": {
+    "h2": "Quality control",
+    "aria": "TS-01 measurement guide. Chest width measured flat from underarm to underarm. Body length measured from high shoulder point to hem.",
+    "svgTitle": "Measurement guide",
+    "svgChest": "Chest width",
+    "svgBody": "Body length",
+    "items": [
+      {
+        "num": "01",
+        "text": "We verify key measurements against the approved sample and size chart."
+      },
+      {
+        "num": "02",
+        "text": "We inspect seams, prints, embroidery and labels against the agreed specifications."
+      },
+      {
+        "num": "03",
+        "text": "We verify quantities, size ratios and carton markings against the packing instructions."
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Frequently asked questions",
+    "sizesH3": "Custom sizing available",
+    "sizesP": "Sizes vary by market. Send your garment measurements or a sample so we can adapt the pattern and size range to your customers.",
+    "sizesCta": "Get a quote",
+    "items": [
+      {
+        "q": "What’s the minimum order? Can I mix colors and sizes?",
+        "a": "The minimum is 500 pieces per style, across all colors and sizes. For example, 300 black and 200 white T-shirts of the same style meet the minimum. Contact us for a quote on sets."
+      },
+      {
+        "q": "Can I get a price estimate from a photo?",
+        "a": "Yes. Send a reference photo or style code, the quantity per style, colors, size range and delivery location. Please include any printing, embroidery or packaging requirements."
+      },
+      {
+        "q": "What does a sample cost? Can I apply the fee to my order?",
+        "a": "The fee depends on the fabric, pattern and construction. Before we make the sample, we’ll confirm the fee, shipping cost and whether any of the fee can be credited toward your bulk order."
+      },
+      {
+        "q": "How long do samples, first orders and reorders take?",
+        "a": "Samples typically take 3–5 business days and standard reorders take 7–14 business days. For a new style, we confirm the production schedule after checking fabric availability, order quantity and factory capacity. These estimates exclude transit time."
+      },
+      {
+        "q": "Can I inspect my order before it ships?",
+        "a": "Yes. We can send photos or video of your finished garments and packaging. You can also arrange a third-party inspection at your expense before shipment."
+      },
+      {
+        "q": "Can you pack by color and size and deliver to my forwarder in China?",
+        "a": "Yes. Send the quantity of each color and size per carton, the carton markings and your freight forwarder’s warehouse address in China. For an FOB quote, please specify the port of loading."
+      }
+    ]
+  },
+  "contact": {
+    "k": "TUOSEN　/　Jieyang, Guangdong · China",
+    "h2": "Contact us",
+    "p": "Send a style code or a reference photo. We’ll confirm the details and prepare a quote.",
+    "office": [
+      {
+        "dt": "Export sales contact",
+        "dd": "Yang"
+      },
+      {
+        "dt": "Email",
+        "dd": "yang@tuosenapparel.com"
+      },
+      {
+        "dt": "Factory address",
+        "dd": "No. 14, Lane 4, Dalujiao, Dongwei, Jiedong District, Jieyang, Guangdong, China"
+      },
+      {
+        "dt": "Registered company name",
+        "dd": "揭阳拓森服装有限公司"
+      }
+    ],
+    "waHref": "https://wa.me/8615549315379?text=Hello%20Yang%2C%20I%20would%20like%20to%20request%20a%20wholesale%20quote.",
+    "msgLabel": "Order details",
+    "msgPh": "Style, color and sizes",
+    "qtyLabel": "Quantity",
+    "waLabel": "Contact *",
+    "waPh": "Email / WhatsApp / WeChat",
+    "upload": "Attach files",
+    "uploadOpt": "JPG / PNG / PDF · 5 files · 10 MB",
+    "remove": "Remove",
+    "submit": "Send inquiry",
+    "sent": "Thank you. Yang will contact you about your inquiry.",
+    "fallbackPrefix": "Contact us directly:"
+  },
+  "registry": {
+    "notice": "For supplier verification only. Some details are redacted.",
+    "close": "Close"
+  },
+  "copyright": "© 2026 Tuosen Apparel · Jieyang, Guangdong · China",
+  "styleUi": {
+    "back": "Back to styles",
+    "kickerSuffix": "Product catalog",
+    "requestQuote": "Request a quote",
+    "companyProfile": "Company profile",
+    "companyProfileSub": "English PDF",
+    "specs": [
+      {
+        "dt": "What we need for a quote",
+        "dd": "Specify the quantity, colors and size range. For a fabric match, include the fiber composition and fabric weight if available."
+      },
+      {
+        "dt": "Minimum order",
+        "dd": "500 pieces per style. You can mix colors and sizes within that quantity."
+      },
+      {
+        "dt": "Production times",
+        "dd": "Samples typically take 3–5 business days. Allow 7–14 business days for standard reorders. For new styles, we confirm lead times based on fabric availability, order quantity and production capacity. These estimates exclude transit time."
+      },
+      {
+        "dt": "Before shipment",
+        "dd": "You can review photos or video of your batch before shipment or arrange an independent inspection at your expense."
+      }
+    ]
+  },
+  "featuredDescs": {
+    "TS-01": "Relaxed fit with dropped shoulders. For sampling, specify chest width measured flat, body length and neck rib dimensions.",
+    "TS-11": "Pullover hoodie with a front pocket. For embroidery, include the artwork dimensions and placement.",
+    "TS-02": "Wide-leg knit pants. Specify the relaxed waist measurement, inseam and leg opening width.",
+    "TS-08": "Straight-leg shorts with belt loops and slanted front pockets. Let us know the inseam, waist measurements and pocket details you need.",
+    "TS-09": "Long sleeves with flatlock seams. Specify sleeve length, cuff finish and fabric stretch requirements."
+  },
+  "T": {
+    "add": "Add to inquiry",
+    "added": "Selected",
+    "picked": "Selected styles",
+    "none": "Reference photos, size charts and tech packs can be attached below.",
+    "cats": {
+      "all": "All",
+      "basics": "Blanks",
+      "tees": "T-shirts",
+      "polos": "Polos",
+      "sets": "Sets",
+      "pants": "Pants",
+      "shorts": "Shorts",
+      "sweats": "Sweatshirts & hoodies",
+      "knit": "Knitwear",
+      "shirts": "Shirts",
+      "jackets": "Jackets",
+      "women": "Womenswear",
+      "tanks": "Tank tops",
+      "development": "Design concepts",
+      "skirts": "Skorts"
+    },
+    "tags": {
+      "waffle": "Waffle knit",
+      "heavy": "Heavyweight",
+      "knit": "Knit",
+      "air": "Air-layer knit",
+      "cord": "Corduroy",
+      "washed": "Washed",
+      "thermal": "Thermal",
+      "pique": "Piqué",
+      "cargo": "Cargo",
+      "wide": "Wide leg",
+      "barrel": "Barrel leg",
+      "zip": "Zip",
+      "embroid": "Embroidered",
+      "jacquard": "Jacquard",
+      "gradient": "Gradient",
+      "layered": "Layered look",
+      "plain": "Plain",
+      "print": "Printed",
+      "specDV-01": "Raglan sleeves",
+      "specDV-02": "Bound neckline",
+      "specDV-03": "Drawcord · Side pockets",
+      "specDV-04": "Two-button placket",
+      "specDV-05": "T-shirt + shorts",
+      "specDV-06": "Ribbed cuffs",
+      "specDV-07": "Flap pockets",
+      "specDV-08": "Contrast seams",
+      "specDV-09": "Split pouch pocket",
+      "specDV-10": "Curved hem"
+    },
+    "search": "Search by style or name",
+    "more": "Show more",
+    "count": "{n} styles",
+    "ts": {
+      "TS-01": "Oversized T-shirt",
+      "TS-12": "Wide-shoulder tank top",
+      "TS-08": "Chino shorts",
+      "TS-11": "Pullover hoodie",
+      "TS-09": "Long-sleeve T-shirt with flatlock seams",
+      "TS-02": "Wide-leg knit sweatpants",
+      "TS-06": "Half-zip pullover",
+      "TS-10": "Fitted tank top",
+      "TS-07": "Barrel-leg knit cargo pants",
+      "TS-03": "Pleated wide-leg sweatpants",
+      "DV-01": "Mesh training T-shirt",
+      "DV-02": "Training tank top",
+      "DV-03": "Mesh gym shorts",
+      "DV-04": "Piqué polo shirt",
+      "DV-06": "Tapered joggers",
+      "DV-07": "Cargo shorts",
+      "DV-08": "Long-sleeve training top",
+      "DV-09": "Full-zip hoodie",
+      "DV-10": "Running shorts",
+      "DV-11": "Zip-neck polo",
+      "DV-12": "Contrast raglan T-shirt",
+      "DV-13": "Two-way zip hoodie",
+      "DV-14": "Long-sleeve polo",
+      "DV-15": "Slim-fit polo",
+      "DV-16": "Women's fitted T-shirt",
+      "DV-17": "Concealed-placket polo",
+      "DV-18": "Women's open-collar polo",
+      "DV-19": "Color-block cycling jersey",
+      "DV-20": "Mesh-panel training tee",
+      "DV-21": "Ribbed high-neck crop top",
+      "DV-22": "High-rise leggings",
+      "DV-23": "Pleated tennis skort",
+      "DV-24": "Cropped hoodie",
+      "DV-25": "Layered-hem hoodie",
+      "DV-26": "Crewneck with sleeve pocket",
+      "DV-27": "Vintage drop-shoulder hoodie",
+      "DV-28": "Color-block hooded jacket",
+      "DV-29": "Tapered training pants",
+      "DV-30": "Straight-leg golf pants",
+      "DV-31": "Flat-front shorts",
+      "DV-32": "Cycling shorts with side pocket",
+      "TS-16": "Canvas work jacket",
+      "TS-17": "Nylon coach jacket",
+      "TS-18": "Two-way zip hoodie",
+      "TS-19": "Heavyweight no-drawcord hoodie",
+      "TS-20": "Washed heavyweight T-shirt",
+      "TS-21": "Double-layer mesh shorts",
+      "TS-22": "Classic crewneck sweatshirt",
+      "TS-23": "Long-sleeve crewneck T-shirt",
+      "TS-24": "Distressed pullover hoodie",
+      "TS-25": "Women's contrast-piping zip hoodie",
+      "TS-26": "Women's curved-seam athletic tee",
+      "TS-27": "Contrast-stitch raglan tee",
+      "TS-28": "Striped-sleeve golf polo",
+      "TS-29": "Oxford long-sleeve shirt",
+      "TS-30": "Half-zip pocket tech tee",
+      "TS-31": "Women's classic solid tee",
+      "TS-32": "Stand-collar fleece zip jacket",
+      "TS-33": "Minimalist pocketless hoodie",
+      "TS-34": "Star-patch full-zip hoodie",
+      "TS-35": "Two-tone raglan T-shirt",
+      "TS-36": "Tri-color curved-panel tee",
+      "TS-37": "Lime drop-shoulder T-shirt",
+      "TS-38": "Piped raglan white T-shirt",
+      "TS-39": "Navy & grey raglan T-shirt",
+      "TS-40": "Flatlock-seam heavyweight crewneck",
+      "TS-41": "Full-zip drawcord hoodie",
+      "TS-42": "Curved-seam relaxed tee",
+      "TS-43": "Shoulder-panel athletic tee",
+      "TS-44": "Cuff-trim golf polo",
+      "TS-45": "Mock-neck long-sleeve golf top",
+      "TS-46": "Women's butter-yellow crewneck tee",
+      "TS-47": "Women's flatlock sport tee",
+      "TS-48": "Yellow-cuff boxy T-shirt",
+      "TS-49": "Burgundy-cuff boxy T-shirt",
+      "TS-50": "Heavyweight boxy crewneck tee",
+      "TS-51": "Classic no-drawcord grey hoodie",
+      "TS-52": "Oversized heavyweight black hoodie",
+      "TS-53": "Contrast-hood quarter-zip hoodie",
+      "TS-54": "Blanket-stitch trim hoodie",
+      "TS-55": "Casual long-sleeve button-down shirt",
+      "TS-56": "Women's line-art graphic tee",
+      "TS-57": "Thick-collar heavyweight cotton tee",
+      "TS-58": "Shoulder bar-tack heavyweight hoodie",
+      "TS-59": "Striped-hem layered zip hoodie",
+      "TS-60": "Contrast-collar polo sweatshirt",
+      "TS-61": "Contrast yellow-hood hoodie",
+      "TS-62": "Drop-shoulder tack-stitch hoodie",
+      "TS-63": "Oversized drop-shoulder blank tee",
+      "TS-64": "Cocoa heavyweight drop-shoulder tee",
+      "TS-65": "Heavyweight brushed-fleece hoodie",
+      "TS-66": "Heavyweight ribbed crewneck sweatshirt",
+      "TS-67": "Navy piqué business polo",
+      "TS-68": "Sand cotton piqué polo",
+      "TS-69": "Ice-blue tailored polo",
+      "TS-70": "Black lime-seam athletic tee",
+      "TS-71": "Cream & forest-green panel tee",
+      "TS-72": "Burgundy & cream piped raglan tee",
+      "TS-73": "Women's slate-blue contour-piping tee",
+      "TS-74": "Black gold-piping golf polo",
+      "TS-75": "Navy diagonal-stripe piqué polo",
+      "TS-76": "Forest-green contrast-stitch hoodie",
+      "TS-77": "Charcoal orange-piping zip hoodie",
+      "TS-78": "Oatmeal & navy yoke quarter-zip",
+      "TS-79": "Olive & black piped windbreaker",
+      "TS-80": "Black lime-piping training set",
+      "TS-81": "Grey & navy athletic training set"
+    },
+    "refSize": "Ref.",
+    "formMessages": {
+      "tooMany": "Please select no more than 5 files.",
+      "tooLarge": "The total file size must be 10 MB or less.",
+      "badType": "Please use JPG, PNG or PDF files.",
+      "needContact": "Enter your WhatsApp number, WeChat ID or email so we can reply.",
+      "badWa": "Check your WhatsApp number, WeChat ID or email address.",
+      "failed": "We could not confirm that your inquiry was sent. Your details are still here. Try again or contact us directly."
+    },
+    "root": "/",
+    "featured": [
+      "TS-01",
+      "TS-11",
+      "TS-02",
+      "TS-08",
+      "TS-09"
+    ],
+    "details": "Style details",
+    "empty": "No matching styles. Try another name or code.",
+    "selected": "Selected styles",
+    "wa": "Hi Yang, could you provide a quote and lead time for",
+    "sketch": "Design sketch"
+  }
+}

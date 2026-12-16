@@ -1,0 +1,86 @@
+---
+import {
+  siteConfig,
+  getLocaleMeta,
+  absoluteUrl,
+  buildHreflangs,
+  type LocaleCode,
+} from '../lib/site';
+
+interface Props {
+  locale?: LocaleCode;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogImage?: string;
+  bodyClass?: string;
+  hreflangSubpath?: string;
+  includeHreflang?: boolean;
+  preloadHero?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  locale = 'en',
+  title,
+  description,
+  canonicalPath,
+  ogImage = `${siteConfig.siteUrl}/img/hero-poster.jpg`,
+  bodyClass = 'transit',
+  hreflangSubpath = '',
+  includeHreflang = true,
+  preloadHero = false,
+  jsonLd = [],
+} = Astro.props;
+
+const meta = getLocaleMeta(locale);
+const canonical = absoluteUrl(canonicalPath);
+const hreflangs = includeHreflang ? buildHreflangs(hreflangSubpath) : [];
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || siteConfig.turnstileSiteKey || '';
+const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || siteConfig.cfBeaconToken || '';
+const gaId = import.meta.env.PUBLIC_GA_ID || siteConfig.gaMeasurementId || '';
+---
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir} data-pv="astro2">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {hreflangs.map((item) => (
+    <link rel="alternate" hreflang={item.hreflang} href={item.href} />
+  ))}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%230B0B0C'/%3E%3Cpath%20d='M12%2012h40v11H37.5v20L26.5%2054V23H12z'%20fill='%23D7FF3B'/%3E%3C/svg%3E" />
+  {preloadHero && (
+    <link rel="preload" as="image" href="/img/hero-poster-lq.webp" fetchpriority="high" />
+  )}
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/space-grotesk-400.woff2" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=37" />
+  <link rel="stylesheet" href="/site.css?v=20261216a" />
+  {turnstileKey && (
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  )}
+  {gaId && (
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+  )}
+  {jsonLd.map((block) => (
+    <script type="application/ld+json" set:html={JSON.stringify(block)} />
+  ))}
+</head>
+<body class={bodyClass}>
+  <slot />
+  {cfBeacon && (
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: cfBeacon })}
+    ></script>
+  )}
+</body>
+</html>

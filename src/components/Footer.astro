@@ -1,0 +1,54 @@
+---
+import {
+  siteConfig,
+  getLocaleData,
+  localePath,
+  type LocaleCode,
+} from '../lib/site';
+
+interface Props {
+  locale: LocaleCode;
+  showCollections?: boolean;
+  waHref?: string;
+}
+
+const { locale, showCollections = false, waHref } = Astro.props;
+const t = getLocaleData(locale);
+const homeHref = localePath(locale);
+const resolvedWa = waHref || t.contact.waHref;
+---
+<footer>
+  <div class="w">
+    <div>
+      <a class="logo" href={homeHref} aria-label={siteConfig.brand}>
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#D7FF3B"></rect>
+          <path d="M12 12h40v11H37.5v20L26.5 54V23H12z" fill="#0B0B0C"></path>
+        </svg>
+        <span><b>{siteConfig.brandShort}</b><small>{siteConfig.brandSub}</small></span>
+      </a>
+      <p>{siteConfig.legalName}</p>
+    </div>
+    <div>
+      <a href="/img/tuosen-registration-public.png" target="_blank" rel="noopener">
+        {t.film.licenseBtn}{' '}
+        <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+      </a>
+      <a href={`${homeHref}#film`}>{t.nav[1]?.label || 'Factory tour'}</a>
+    </div>
+    {showCollections && (
+      <div>
+        <a href="/collections/heavyweight-hoodies/">Heavyweight Hoodies</a>
+        <a href="/collections/heavyweight-tshirts/">Heavyweight T-Shirts</a>
+        <a href="/collections/golf-polo-shirts/">Golf &amp; Piqué Polos</a>
+        <a href="/collections/work-jackets/">Work &amp; Coach Jackets</a>
+        <a href="/collections/activewear-sets/">Activewear Sets</a>
+      </div>
+    )}
+    <div>
+      <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      <a href={resolvedWa} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a>
+    </div>
+  </div>
+  <div class="w copyright">{t.copyright}</div>
+</footer>

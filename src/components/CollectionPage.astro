@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import {
+  siteConfig,
+  allCollections,
+  absoluteUrl,
+  organizationJsonLd,
+} from '../lib/site';
+
+interface Props {
+  collection: (typeof allCollections)[number];
+}
+
+const { collection } = Astro.props;
+const canonicalPath = `/collections/${collection.slug}/`;
+const otherCollections = allCollections.filter((c) => c.slug !== collection.slug);
+
+const graphJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationJsonLd(),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteConfig.siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Catalog', item: `${siteConfig.siteUrl}/#catalog` },
+        { '@type': 'ListItem', position: 3, name: collection.h1, item: absoluteUrl(canonicalPath) },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: collection.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout
+  locale="en"
+  title={collection.title}
+  description={collection.description}
+  canonicalPath={canonicalPath}
+  ogImage={collection.ogImage}
+  includeHreflang={false}
+  jsonLd={[graphJsonLd]}
+>
+  <Header locale="en" showLangSwitcher={false} />
+  <main id="main" class="w detail">
+    <a class="back" href="/#catalog">
+      <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7" /></svg>{' '}
+      Back to full 83-style catalog
+    </a>
+    <div style="margin:18px 0 32px;max-width:860px">
+      <div class="k">{collection.kicker}</div>
+      <h1 style="font-size:clamp(34px,4.5vw,58px);margin:10px 0 14px">{collection.h1}</h1>
+      <p style="color:#c8cec9;font-size:16px;line-height:1.65">{collection.intro}</p>
+      <div class="actions" style="margin-top:22px">
+        <a class="btn" href="/#contact">
+          Request wholesale quote{' '}
+          <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+        </a>
+        <a class="wa" href={collection.waHref} target="_blank" rel="noopener" data-track="whatsapp">
+          WhatsApp {siteConfig.salesContact}{' '}
+          <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+        </a>
+      </div>
+    </div>
+
+    <section id="grid" class="grid" style="margin:32px 0 48px">
+      {collection.items.map((item) => (
+        <article class="item">
+          <a class="ph" href={`/styles/${item.code.toLowerCase()}/`} aria-label={`Style details ${item.code}`}>
+            <picture>
+              <source srcset={`/selection/webp/${item.code}.webp`} type="image/webp" />
+              <img
+                class="concept"
+                data-full={`/selection/${item.code}.jpg`}
+                src={`/selection/${item.code}.jpg`}
+                alt={`${item.name} — ${item.code}`}
+                loading="lazy"
+                decoding="async"
+                width="640"
+                height="800"
+              />
+            </picture>
+            <span>
+              <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+            </span>
+          </a>
+          <div class="tx">
+            <div class="row"><bdi>{item.code}</bdi><bdi>MOQ {siteConfig.moq}</bdi></div>
+            <h3>{item.name}</h3>
+            <a class="add" href={`/?style=${item.code}#contact`}>Request quote</a>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="block" style="padding:36px 0;border-top:1px solid #262c28">
+      <h2>Production Specifications</h2>
+      <dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px">
+        {collection.specs.map((s) => (
+          <div><dt>{s.dt}</dt><dd>{s.dd}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="block faqg" style="padding:36px 0;border-top:1px solid #262c28">
+      <div>
+        <h2>FAQ</h2>
+        <p style="color:#a4aba5;margin-top:10px">Direct OEM &amp; wholesale support from Jieyang, Guangdong, China.</p>
+      </div>
+      <div class="faq">
+        {collection.faqs.map((f, idx) => (
+          <details open={idx === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </section>
+
+    <section style="padding:28px 0 16px;border-top:1px solid #262c28">
+      <div class="k" style="margin-bottom:12px">Other OEM Collections</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px 24px">
+        {otherCollections.map((other) => (
+          <a class="link" href={`/collections/${other.slug}/`}>
+            {other.h1}{' '}
+            <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer locale="en" waHref={collection.waHref} />
+  <script defer src="/navigation.js?v=20261216hd39"></script>
+</BaseLayout>
