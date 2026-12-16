@@ -58,6 +58,39 @@ const clientT = {
   email: siteConfig.email,
   turnstileSiteKey: turnstileKey,
 };
+
+const workshopPhotos = ['01-fabric', '02-spreading', '03-floor', '04-cutting', '05-loading'];
+const workshopLabels: Record<LocaleCode, { heading: string; items: [string, string, string, string, string] }> = {
+  en: {
+    heading: 'Inside our Jieyang facility',
+    items: ['Bulk fabric storage', 'Automated spreading', 'Cutting floor', 'Pattern cutting', 'Container loading'],
+  },
+  es: {
+    heading: 'Dentro de nuestra fábrica en Jieyang',
+    items: ['Almacén de telas', 'Extendido automático', 'Nave de corte', 'Corte por patrón', 'Carga de contenedores'],
+  },
+  pt: {
+    heading: 'Por dentro da fábrica em Jieyang',
+    items: ['Estoque de tecidos', 'Enfesto automático', 'Sala de corte', 'Corte por molde', 'Carregamento em contêiner'],
+  },
+  fr: {
+    heading: 'Dans notre atelier de Jieyang',
+    items: ['Stock de tissus', 'Matelassage automatique', 'Atelier de coupe', 'Coupe sur patron', 'Chargement conteneur'],
+  },
+  ar: {
+    heading: 'داخل مصنعنا في جيه يانغ',
+    items: ['مستودع الأقمشة', 'فرد القماش الآلي', 'صالة القص', 'القص وفق الباترون', 'شحن الحاويات'],
+  },
+  'zh-cn': {
+    heading: '揭阳工厂车间实拍',
+    items: ['大货面料仓储', '全自动拉布铺料', '规模化裁剪车间', '纸样精准电剪', '40尺整柜装货出运'],
+  },
+  'zh-tw': {
+    heading: '揭陽工廠車間實拍',
+    items: ['大貨布料倉儲', '全自動拉布鋪料', '規模化裁剪車間', '紙樣精準電剪', '40呎整櫃裝貨出運'],
+  },
+};
+const ws = workshopLabels[locale] || workshopLabels.en;
 ---
 <BaseLayout
   locale={locale}
@@ -139,6 +172,32 @@ const clientT = {
           <button class="fbtn" type="button" id="filmplay" aria-label={t.film.playAria}>
             <span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#0B0B0C"></path></svg></span>
           </button>
+        </div>
+      </div>
+      <div class="w workshop" aria-label={ws.heading}>
+        <div class="ws-head">
+          <span class="k">{ws.heading}</span>
+        </div>
+        <div class="ws-grid">
+          {workshopPhotos.map((slug, idx) => (
+            <figure class="ws-card">
+              <picture>
+                <source srcset={`/img/workshop/${slug}.webp`} type="image/webp" />
+                <img
+                  src={`/img/workshop/${slug}.jpg`}
+                  alt={ws.items[idx]}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>
+                <i>{String(idx + 1).padStart(2, '0')}</i>
+                <span>{ws.items[idx]}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
