@@ -59,49 +59,124 @@ const clientT = {
   turnstileSiteKey: turnstileKey,
 };
 
-const workshopPhotos = ['01-fabric', '02-spreading', '03-floor', '04-cutting', '05-loading'];
-const workshopLabels: Record<LocaleCode, { kicker: string; heading: string; sub: string; items: [string, string, string, string, string] }> = {
+const workshopPhotos = [
+  '01-building',
+  '02-fabric',
+  '03-spreading',
+  '04-floor',
+  '05-cutting',
+  '06-bales',
+  '07-loading',
+  '08-forklift',
+];
+const workshopLabels: Record<
+  LocaleCode,
+  { kicker: string; heading: string; sub: string; items: [string, string, string, string, string, string, string, string] }
+> = {
   en: {
     kicker: 'Jieyang, Guangdong · Direct Factory',
     heading: 'Inside our facility',
-    sub: 'From bulk fabric stock and automated spreading to cutting and container loading—every step is handled in-house.',
-    items: ['Bulk fabric storage', 'Automated spreading', 'Cutting floor', 'Pattern cutting', 'Container loading'],
+    sub: 'From bulk fabric stock and automated spreading to precision cutting, export packing, and 40ft container loading—every step runs in-house.',
+    items: [
+      'Jieyang factory complex',
+      'Bulk fabric stock',
+      'Automated spreading',
+      'Cutting floor',
+      'Precision pattern cutting',
+      'Export bale staging',
+      '40ft container loading',
+      'Direct yard dispatch',
+    ],
   },
   es: {
     kicker: 'Jieyang, Guangdong · Fábrica directa',
     heading: 'Nuestras instalaciones',
-    sub: 'Desde el almacén de telas y el extendido automático hasta el corte y la carga de contenedores, todo se gestiona en fábrica.',
-    items: ['Almacén de telas', 'Extendido automático', 'Nave de corte', 'Corte por patrón', 'Carga de contenedores'],
+    sub: 'Desde el stock de telas y el extendido automático hasta el corte, embalaje de exportación y carga en contenedores de 40 pies, todo ocurre en fábrica.',
+    items: [
+      'Planta en Jieyang',
+      'Almacén de telas',
+      'Extendido automático',
+      'Nave de corte',
+      'Corte por patrón',
+      'Empaque de exportación',
+      'Carga en contenedor de 40 pies',
+      'Despacho directo en planta',
+    ],
   },
   pt: {
     kicker: 'Jieyang, Guangdong · Fábrica própria',
     heading: 'Nossas instalações',
-    sub: 'Do estoque de tecidos e enfesto automático ao corte e carregamento em contêiner, cada etapa acontece dentro da nossa fábrica.',
-    items: ['Estoque de tecidos', 'Enfesto automático', 'Sala de corte', 'Corte por molde', 'Carregamento em contêiner'],
+    sub: 'Do estoque de tecidos e enfesto automático ao corte de precisão, embalagem de exportação e carregamento em contêiner de 40 pés, tudo é feito internamente.',
+    items: [
+      'Complexo fabril em Jieyang',
+      'Estoque de tecidos',
+      'Enfesto automático',
+      'Sala de corte',
+      'Corte por molde',
+      'Fardos para exportação',
+      'Carregamento em contêiner 40 pés',
+      'Expedição direta no pátio',
+    ],
   },
   fr: {
     kicker: 'Jieyang, Guangdong · Usine directe',
     heading: 'Nos installations',
-    sub: 'Du stock de tissus et du matelassage automatique jusqu’à la coupe et au chargement conteneur, tout est maîtrisé en interne.',
-    items: ['Stock de tissus', 'Matelassage automatique', 'Atelier de coupe', 'Coupe sur patron', 'Chargement conteneur'],
+    sub: 'Du stock de tissus et du matelassage automatique jusqu’à la coupe, l’emballage export et le chargement en conteneur 40 pieds, tout est maîtrisé en interne.',
+    items: [
+      'Site de production à Jieyang',
+      'Stock de tissus en gros',
+      'Matelassage automatique',
+      'Atelier de coupe',
+      'Coupe sur patron',
+      'Colis prêts à l’export',
+      'Chargement conteneur 40 pieds',
+      'Expédition directe usine',
+    ],
   },
   ar: {
     kicker: 'جيه يانغ، غوانغدونغ · مصنع مباشر',
     heading: 'داخل مصنعنا',
-    sub: 'من مستودع الأقمشة وفرد القماش الآلي حتى القص وشحن الحاويات، تتم جميع المراحل داخل مصنعنا.',
-    items: ['مستودع الأقمشة', 'فرد القماش الآلي', 'صالة القص', 'القص وفق الباترون', 'شحن الحاويات'],
+    sub: 'من مستودع الأقمشة والفرد الآلي حتى القص الدقيق والتعبئة وشحن الحاويات 40 قدماً، تتم جميع المراحل داخل مصنعنا.',
+    items: [
+      'مبنى المصنع في جيه يانغ',
+      'مستودع الأقمشة بالجملة',
+      'فرد القماش الآلي',
+      'صالة القص',
+      'القص الدقيق وفق الباترون',
+      'تجهيز طرود التصدير',
+      'تحميل حاوية 40 قدماً',
+      'الشحن المباشر من الساحة',
+    ],
   },
   'zh-cn': {
-    kicker: '中国广东揭阳 · 源头自营工厂',
-    heading: '揭阳工厂车间实拍',
-    sub: '从大货面料仓储、全自动拉布裁剪到 40 尺整柜装货出运，全链路自有车间直控。',
-    items: ['大货面料仓储', '全自动拉布铺料', '规模化裁剪车间', '纸样精准电剪', '40尺整柜装货出运'],
+    kicker: '广东揭阳 · 源头自营工厂',
+    heading: '走进拓森车间',
+    sub: '从大货面料仓储、全自动拉布裁剪，到成衣打包与 40 尺海运整柜装运，全流程自有厂区直控。',
+    items: [
+      '揭阳自有厂区实景',
+      '大货面料仓储',
+      '全自动拉布铺料',
+      '规模化裁剪车间',
+      '纸样精准电剪',
+      '出口大货打包区',
+      '40尺海运整柜装货',
+      '厂区叉车直装出运',
+    ],
   },
   'zh-tw': {
-    kicker: '中國廣東揭陽 · 源頭自營工廠',
-    heading: '揭陽工廠車間實拍',
-    sub: '從大貨布料倉儲、全自動拉布裁剪到 40 呎整櫃裝貨出運，全鏈路自有車間直控。',
-    items: ['大貨布料倉儲', '全自動拉布鋪料', '規模化裁剪車間', '紙樣精準電剪', '40呎整櫃裝貨出運'],
+    kicker: '廣東揭陽 · 源頭自營工廠',
+    heading: '走進拓森車間',
+    sub: '從大貨布料倉儲、全自動拉布裁剪，到成衣打包與 40 呎海運整櫃裝運，全流程自有廠區直控。',
+    items: [
+      '揭陽自有廠區實景',
+      '大貨布料倉儲',
+      '全自動拉布鋪料',
+      '規模化裁剪車間',
+      '紙樣精準電剪',
+      '出口大貨打包區',
+      '40呎海運整櫃裝貨',
+      '廠區堆高機直裝出運',
+    ],
   },
 };
 const ws = workshopLabels[locale] || workshopLabels.en;
@@ -203,37 +278,6 @@ const ws = workshopLabels[locale] || workshopLabels.en;
       </div>
     </section>
 
-    <section id="facility" class="dark">
-      <div class="w block workshop" aria-label={ws.heading}>
-        <div class="ws-head">
-          <span class="k">{ws.kicker}</span>
-          <h2>{ws.heading}</h2>
-          <p>{ws.sub}</p>
-        </div>
-        <div class="ws-grid">
-          {workshopPhotos.map((slug, idx) => (
-            <figure class="ws-card">
-              <picture>
-                <source srcset={`/img/workshop/${slug}.webp`} type="image/webp" />
-                <img
-                  src={`/img/workshop/${slug}.jpg`}
-                  alt={ws.items[idx]}
-                  width="800"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-              <figcaption>
-                <i>{String(idx + 1).padStart(2, '0')}</i>
-                <span>{ws.items[idx]}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <section id="catalog" class="soft">
       <div class="w block">
         <div class="hd">
@@ -289,6 +333,34 @@ const ws = workshopLabels[locale] || workshopLabels.en;
         </div>
         <div class="more">
           <button type="button" class="btn o" id="more">{t.catalog.more}</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="facility" class="dark">
+      <div class="w block workshop" aria-label={ws.heading}>
+        <div class="ws-head">
+          <div>
+            <span class="k">{ws.kicker}</span>
+            <h2>{ws.heading}</h2>
+          </div>
+          <p>{ws.sub}</p>
+        </div>
+        <div class="ws-grid">
+          {workshopPhotos.map((slug, idx) => (
+            <figure class={`ws-card ws-c${idx + 1}`}>
+              <picture>
+                <source srcset={`/img/workshop/${slug}.webp`} type="image/webp" />
+                <img
+                  src={`/img/workshop/${slug}.jpg`}
+                  alt={ws.items[idx]}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption>{ws.items[idx]}</figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
