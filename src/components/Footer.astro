@@ -16,6 +16,17 @@ const { locale, showCollections = false, waHref } = Astro.props;
 const t = getLocaleData(locale);
 const homeHref = localePath(locale);
 const resolvedWa = waHref || t.contact.waHref;
+
+const collectionLabels: Record<LocaleCode, [string, string, string, string, string]> = {
+  en: ['Heavyweight Hoodies', 'Heavyweight T-Shirts', 'Golf & Piqué Polos', 'Work & Coach Jackets', 'Activewear Sets'],
+  es: ['Sudaderas gruesas', 'Camisetas de alto gramaje', 'Polos de golf y piqué', 'Chaquetas de trabajo', 'Conjuntos deportivos'],
+  pt: ['Moletons pesados', 'Camisetas encorpadas', 'Polos de golfe e piquê', 'Jaquetas e corta-ventos', 'Conjuntos esportivos'],
+  fr: ['Sweats à capuche épais', 'T-shirts épais', 'Polos golf & piqué', 'Vestes & coupe-vent', 'Ensembles de sport'],
+  ar: ['هوديز ثقيلة الوزن', 'تيشيرتات قطن ثقيل', 'قمصان بولو جولف وبيكيه', 'جاكيتات عمل وكوتش', 'أطقم رياضية'],
+  'zh-cn': ['重磅卫衣定制', '重磅 T 恤定制', '高尔夫与珠地 Polo 衫', '工装与教练夹克', '运动套装定制'],
+  'zh-tw': ['重磅連帽衛衣訂製', '重磅 T 恤訂製', '高爾夫與珠地 Polo 衫', '工裝與教練夾克', '運動套裝訂製'],
+};
+const colLabels = collectionLabels[locale] || collectionLabels.en;
 ---
 <footer>
   <div class="w">
@@ -38,11 +49,11 @@ const resolvedWa = waHref || t.contact.waHref;
     </div>
     {showCollections && (
       <div>
-        <a href="/collections/heavyweight-hoodies/">Heavyweight Hoodies</a>
-        <a href="/collections/heavyweight-tshirts/">Heavyweight T-Shirts</a>
-        <a href="/collections/golf-polo-shirts/">Golf &amp; Piqué Polos</a>
-        <a href="/collections/work-jackets/">Work &amp; Coach Jackets</a>
-        <a href="/collections/activewear-sets/">Activewear Sets</a>
+        <a href="/collections/heavyweight-hoodies/">{colLabels[0]}</a>
+        <a href="/collections/heavyweight-tshirts/">{colLabels[1]}</a>
+        <a href="/collections/golf-polo-shirts/">{colLabels[2]}</a>
+        <a href="/collections/work-jackets/">{colLabels[3]}</a>
+        <a href="/collections/activewear-sets/">{colLabels[4]}</a>
       </div>
     )}
     <div>
