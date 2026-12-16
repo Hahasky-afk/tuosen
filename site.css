@@ -469,3 +469,5 @@ html .centered .hero .pitch p:not(:lang(zh)):not(:lang(ar)){min-height:5.4em}
 .hero .hero-toggle{position:absolute;inset:0;z-index:1;background:transparent;border:0;padding:0;color:white;cursor:pointer}
 .hero .hero-toggle:focus-visible{outline:2px solid var(--acid);outline-offset:-3px}
 .hero .hero-toggle:focus-visible:after{content:attr(aria-label);position:absolute;bottom:8px;inset-inline-end:8px;padding:7px 12px;background:#090b0b}
+
+body{font-variant-emoji:text}
