@@ -60,33 +60,47 @@ const clientT = {
 };
 
 const workshopPhotos = ['01-fabric', '02-spreading', '03-floor', '04-cutting', '05-loading'];
-const workshopLabels: Record<LocaleCode, { heading: string; items: [string, string, string, string, string] }> = {
+const workshopLabels: Record<LocaleCode, { kicker: string; heading: string; sub: string; items: [string, string, string, string, string] }> = {
   en: {
-    heading: 'Inside our Jieyang facility',
+    kicker: 'Jieyang, Guangdong · Direct Factory',
+    heading: 'Inside our facility',
+    sub: 'From bulk fabric stock and automated spreading to cutting and container loading—every step is handled in-house.',
     items: ['Bulk fabric storage', 'Automated spreading', 'Cutting floor', 'Pattern cutting', 'Container loading'],
   },
   es: {
-    heading: 'Dentro de nuestra fábrica en Jieyang',
+    kicker: 'Jieyang, Guangdong · Fábrica directa',
+    heading: 'Nuestras instalaciones',
+    sub: 'Desde el almacén de telas y el extendido automático hasta el corte y la carga de contenedores, todo se gestiona en fábrica.',
     items: ['Almacén de telas', 'Extendido automático', 'Nave de corte', 'Corte por patrón', 'Carga de contenedores'],
   },
   pt: {
-    heading: 'Por dentro da fábrica em Jieyang',
+    kicker: 'Jieyang, Guangdong · Fábrica própria',
+    heading: 'Nossas instalações',
+    sub: 'Do estoque de tecidos e enfesto automático ao corte e carregamento em contêiner, cada etapa acontece dentro da nossa fábrica.',
     items: ['Estoque de tecidos', 'Enfesto automático', 'Sala de corte', 'Corte por molde', 'Carregamento em contêiner'],
   },
   fr: {
-    heading: 'Dans notre atelier de Jieyang',
+    kicker: 'Jieyang, Guangdong · Usine directe',
+    heading: 'Nos installations',
+    sub: 'Du stock de tissus et du matelassage automatique jusqu’à la coupe et au chargement conteneur, tout est maîtrisé en interne.',
     items: ['Stock de tissus', 'Matelassage automatique', 'Atelier de coupe', 'Coupe sur patron', 'Chargement conteneur'],
   },
   ar: {
-    heading: 'داخل مصنعنا في جيه يانغ',
+    kicker: 'جيه يانغ، غوانغدونغ · مصنع مباشر',
+    heading: 'داخل مصنعنا',
+    sub: 'من مستودع الأقمشة وفرد القماش الآلي حتى القص وشحن الحاويات، تتم جميع المراحل داخل مصنعنا.',
     items: ['مستودع الأقمشة', 'فرد القماش الآلي', 'صالة القص', 'القص وفق الباترون', 'شحن الحاويات'],
   },
   'zh-cn': {
+    kicker: '中国广东揭阳 · 源头自营工厂',
     heading: '揭阳工厂车间实拍',
+    sub: '从大货面料仓储、全自动拉布裁剪到 40 尺整柜装货出运，全链路自有车间直控。',
     items: ['大货面料仓储', '全自动拉布铺料', '规模化裁剪车间', '纸样精准电剪', '40尺整柜装货出运'],
   },
   'zh-tw': {
+    kicker: '中國廣東揭陽 · 源頭自營工廠',
     heading: '揭陽工廠車間實拍',
+    sub: '從大貨布料倉儲、全自動拉布裁剪到 40 呎整櫃裝貨出運，全鏈路自有車間直控。',
     items: ['大貨布料倉儲', '全自動拉布鋪料', '規模化裁剪車間', '紙樣精準電剪', '40呎整櫃裝貨出運'],
   },
 };
@@ -174,9 +188,27 @@ const ws = workshopLabels[locale] || workshopLabels.en;
           </button>
         </div>
       </div>
-      <div class="w workshop" aria-label={ws.heading}>
+    </section>
+
+    <section id="record" class="w block">
+      <h2>{t.services.h2}</h2>
+      <div class="services">
+        {t.services.items.map((svc) => (
+          <article>
+            <span class="k">{svc.num}</span>
+            <h3>{svc.title}</h3>
+            <p>{svc.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="facility" class="dark">
+      <div class="w block workshop" aria-label={ws.heading}>
         <div class="ws-head">
-          <span class="k">{ws.heading}</span>
+          <span class="k">{ws.kicker}</span>
+          <h2>{ws.heading}</h2>
+          <p>{ws.sub}</p>
         </div>
         <div class="ws-grid">
           {workshopPhotos.map((slug, idx) => (
@@ -199,19 +231,6 @@ const ws = workshopLabels[locale] || workshopLabels.en;
             </figure>
           ))}
         </div>
-      </div>
-    </section>
-
-    <section id="record" class="w block">
-      <h2>{t.services.h2}</h2>
-      <div class="services">
-        {t.services.items.map((svc) => (
-          <article>
-            <span class="k">{svc.num}</span>
-            <h3>{svc.title}</h3>
-            <p>{svc.desc}</p>
-          </article>
-        ))}
       </div>
     </section>
 
