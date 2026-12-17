@@ -224,8 +224,8 @@ function playback(el, sources, timeouts, failed){
 const regular=mediaBase+'/video/hero.mp4';
 const heroMid=mediaBase+'/video/hero-wide.mp4';
 const lite=mediaBase+'/video/loop-lite.mp4?v=30';
-const filmMain=mediaBase+'/film.mp4?v=6';
-const tourLite=mediaBase+'/video/tour-lite.mp4?v=30';
+const filmMain=mediaBase+'/film.mp4?v=7';
+const tourLite=mediaBase+'/video/tour-lite.mp4?v=31';
 const loop=playback(
   hero,
   limited?[lite]:[regular,heroMid,lite],
