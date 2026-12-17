@@ -86,3 +86,7 @@ for (const file of files) {
 }
 
 console.log(`[postbuild] Injected strict CSP hashes into ${files.length} HTML files.`);
+
+if (process.env.PUBLIC_STUDIO_PREVIEW === '1') {
+  await fs.cp('previews/studio', path.join(DIST_DIR, 'studio'), {recursive:true});
+}

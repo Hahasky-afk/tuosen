@@ -71,6 +71,10 @@ const ogLocales = {
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-700.woff2" />
   <link rel="stylesheet" href="/fonts/fonts.css?v=40" />
   <link rel="stylesheet" href="/site.css?v=20261217a" />
+  {import.meta.env.PUBLIC_STUDIO_PREVIEW === "1" && (<>
+    <link rel="stylesheet" href="/gallery.css" />
+    <script is:inline defer src="/gallery.js" data-codes="TS-01 TS-81"></script>
+  </>)}
   {turnstileKey && (
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   )}

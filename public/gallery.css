@@ -1,0 +1,21 @@
+.studio-frame {position:relative; overflow:hidden}
+.studio-frame:not(.active)>:not(.ph,picture),.studio-frame:not(.active) .studio-photo,
+.studio-frame.active picture {display:none}
+.studio-frame.active {aspect-ratio:3/4; touch-action:pan-y pinch-zoom; background:#d4c9be}
+.studio-frame.active .ph {display:block;width:100%;height:100%}
+#grid .studio-frame img.studio-photo,.sheet .studio-frame img.studio-photo {
+  position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-height:none;
+  object-fit:cover;object-position:center top;mix-blend-mode:normal;transform:scale(1);transition:transform .22s
+}
+#grid .studio-frame img[data-view="TS-81-02"],.sheet .studio-frame img[data-view="TS-81-02"] {
+  width:134%;height:134%;left:-14%;top:-.6%
+}
+.studio-frame button,.studio-frame output {position:absolute;direction:ltr;color:white;background:#121212ac;border:0}
+.studio-frame button {top:50%;transform:translateY(-50%);left:4px;padding:0;width:38px;height:44px;border-radius:22px;font:28px/1 Arial;cursor:pointer}
+.studio-frame button:last-child {left:auto;right:4px}
+.studio-frame button:is(:hover,:focus-visible) {background:#c1ff42;color:#111}
+.studio-frame output {bottom:10px;left:10px;font:11px monospace;padding:5px 8px;border-radius:3px}
+@media(hover:hover) and (pointer:fine) {
+  #grid .studio-frame.active:hover:not(:has(button:hover)) img.studio-photo,.sheet .studio-frame.active:hover:not(:has(button:hover)) img.studio-photo {transform:scale(1.55)}
+}
+@media(prefers-reduced-motion:reduce) { .studio-frame img.studio-photo {transition:none!important} }
