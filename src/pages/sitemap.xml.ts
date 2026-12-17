@@ -1,3 +1,4 @@
+import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 import {
   siteConfig,
@@ -23,7 +24,7 @@ function hreflangBlock(subpath: string) {
   return lines.join('');
 }
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
   const urls: string[] = [];
 
   for (const loc of siteConfig.locales) {
@@ -45,6 +46,11 @@ export const GET: APIRoute = () => {
     urls.push(
       `<url><loc>${absoluteUrl(`/collections/${col.slug}/`)}</loc></url>`
     );
+  }
+
+  urls.push(`<url><loc>${absoluteUrl('/blog/')}</loc></url>`);
+  for (const post of await getCollection('blog')) {
+    urls.push(`<url><loc>${absoluteUrl(`/blog/${post.id}/`)}</loc></url>`);
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join(

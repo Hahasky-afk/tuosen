@@ -9,8 +9,8 @@
 - **Node version**: 环境变量加 `NODE_VERSION = 22`（或保持 Cloudflare 默认 Node 20+）
 
 保存后，每次 `git push` 会自动执行：
-1. `scripts/optimize-images.mjs`：把 `public/selection/*.jpg` 批量转成 720w `.webp`；
-2. `astro build`：全量预渲染 7 语种首页 + **581 个款式详情页**（83 款 × 7 语种，全带 `Product` JSON-LD）+ 5 个专题页 + 自动生成 `sitemap.xml`；
+1. `scripts/optimize-images.mjs`：生成选款缩略图、工厂相册手机和桌面版 WebP 及首屏 WebP 封面；
+2. `astro build`：全量预渲染 7 语种首页 + **581 个款式详情页**（83 款 × 7 语种，全带 `Product` JSON-LD）+ 5 个专题页 + 英文博客列表与文章，自动生成 `sitemap.xml` 和 `robots.txt`；
 3. `scripts/postbuild.mjs`：自动计算并注入全站严格 `Content-Security-Policy` SHA-256 哈希；
 4. Cloudflare 自动部署 `functions/api/inquiry.js` 为 `/api/inquiry` 无服务器接口。
 
@@ -24,7 +24,7 @@
 | `INQUIRY_FROM_EMAIL` | Resend 验证过的发件人（如 `inquiry@tuosenapparel.com`） | 默认 `onboarding@resend.dev` |
 | `PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile 隐形防机器人验证（完全免费） | 默认关闭，仅启用蜜罐防垃圾 |
 | `PUBLIC_MEDIA_BASE_URL` | Cloudflare R2 视频加速域名（如 `https://media.tuosenapparel.com`） | 默认从本站 `/video/*` 与 `/film.mp4` 加载 |
-| `PUBLIC_CF_BEACON_TOKEN` / `PUBLIC_GA_ID` | Cloudflare Web Analytics / GA4 转化追踪 | 默认关闭 |
+| `PUBLIC_CF_BEACON_TOKEN` / `PUBLIC_GA_MEASUREMENT_ID` | Cloudflare Web Analytics / GA4 转化追踪 | 默认关闭 |
 
 ## 3. 复刻给新工厂客户（1 天交付）
 只需替换 `src/data/` 下的数据文件与 `public/selection/`、`public/img/` 素材：
@@ -32,3 +32,8 @@
 - `src/data/products.json`：产品款号、分类、色块
 - `src/data/locales/*.json`：多语种文案与 FAQ
 - `src/data/collections.json`：品类 SEO/GEO 专题页
+
+## 4. 博客与产品资料
+在 `src/content/blog/en/` 新建英文短横线文件名的 Markdown，参考示例文章。文件开头的两行 `---` 之间填写 `title`、`description` 和 `date`（YYYY-MM-DD）。正文用二、三级标题生成目录。构建后可访问 `/blog/文件名去掉扩展名/`。示例参与索引，正式发布前请确认保留或替换。
+
+`src/data/products.json` 每个主款可填数字 `moq` 覆盖全站起订量。仅确认有货的款式填写 `inStock: true`，光板外观标签不代表库存。修改公开环境变量后需要重新构建。

@@ -56,7 +56,7 @@
   "film": {
     "k": "Jieyang, Guangdong · China",
     "h2": "Sobre a Tuosen",
-    "p": "Nossa fábrica fica em Jieyang, Guangdong. Há mais de dez anos, nossa equipe oferece soluções profissionais de produção de vestuário.",
+    "p": "Nossa fábrica fica em Jieyang, Guangdong. Há mais de dez anos, nossa equipe oferece soluções profissionais de produção de vestuário. Já produzimos mais de 10 milhões de camisetas do modelo TS-01 em diferentes lotes.",
     "legalLabel": "Razão social",
     "licenseBtn": "Ver licença comercial",
     "playAria": "Reproduzir vídeo da fábrica"
@@ -85,7 +85,7 @@
     "h2": "Catálogo de produtos",
     "placeholder": "Nome ou código",
     "srchAria": "Buscar por nome ou código",
-    "note": "Escolha um modelo ou envie uma amostra. O mínimo é de 500 peças por modelo, com cores e tamanhos variados.",
+    "note": "Escolha um modelo ou envie uma amostra. O mínimo é de {moq} peças por modelo, com cores e tamanhos variados.",
     "more": "Ver mais modelos",
     "filters": [
       {
@@ -283,7 +283,7 @@
       },
       {
         "dt": "Pedido mínimo",
-        "dd": "500 peças por modelo. É possível combinar cores e tamanhos nesse total."
+        "dd": "{moq} peças por modelo. É possível combinar cores e tamanhos nesse total."
       },
       {
         "dt": "Prazos de produção",
@@ -296,13 +296,14 @@
     ]
   },
   "featuredDescs": {
-    "TS-01": "Ombros caídos e corte amplo. Confirme largura do peito, comprimento e ribana da gola.",
+    "TS-01": "Ombros caídos e corte amplo. Confirme largura do peito, comprimento e ribana da gola. Comece com um modelo. Combine cores e tamanhos no mesmo pedido.",
     "TS-11": "Moletom com capuz e bolso frontal. Para bordado, envie o tamanho e a posição do logo para avaliarmos o espaço.",
     "TS-02": "Calça de malha com perna ampla. Indique cintura sem esticar, entreperna, largura da barra e acabamento do cós.",
     "TS-08": "Bermuda reta com passantes e bolsos frontais inclinados. Informe cintura, comprimento interno da perna e detalhes dos bolsos.",
     "TS-09": "Costuras planas. Marque as posições e informe comprimento da manga, acabamento dos punhos e elasticidade."
   },
   "T": {
+    "flexible": "Combine cores e tamanhos",
     "add": "Incluir na cotação",
     "added": "Incluído",
     "picked": "Modelos selecionados",

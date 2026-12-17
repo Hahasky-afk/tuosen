@@ -22,7 +22,7 @@ const mediaOrigin = (() => {
 
 const hasTurnstile = Boolean(process.env.PUBLIC_TURNSTILE_SITE_KEY || siteCfg.turnstileSiteKey);
 const hasCfBeacon = Boolean(process.env.PUBLIC_CF_BEACON_TOKEN || siteCfg.cfBeaconToken);
-const hasGa = Boolean(process.env.PUBLIC_GA_ID || siteCfg.gaMeasurementId);
+const hasGa = Boolean(process.env.PUBLIC_GA_MEASUREMENT_ID || process.env.PUBLIC_GA_ID || siteCfg.gaMeasurementId);
 
 const scriptOrigins = ["'self'"];
 const frameOrigins = [];

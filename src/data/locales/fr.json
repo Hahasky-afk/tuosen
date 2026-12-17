@@ -56,7 +56,7 @@
   "film": {
     "k": "Jieyang, Guangdong · Chine",
     "h2": "À propos de Tuosen",
-    "p": "À Jieyang, dans le Guangdong, notre équipe propose depuis plus de dix ans des solutions professionnelles de fabrication textile.",
+    "p": "À Jieyang, dans le Guangdong, notre équipe propose depuis plus de dix ans des solutions professionnelles de fabrication textile. Nous avons fabriqué plus de 10 millions de t-shirts du modèle TS-01 en plusieurs séries.",
     "legalLabel": "Raison sociale",
     "licenseBtn": "Voir la licence commerciale",
     "playAria": "Lire la vidéo de l'usine"
@@ -85,7 +85,7 @@
     "h2": "Catalogue",
     "placeholder": "Nom ou référence",
     "srchAria": "Nom ou référence",
-    "note": "Choisissez un modèle ou envoyez un échantillon. Minimum de 500 pièces par modèle, tailles et coloris assortis.",
+    "note": "Choisissez un modèle ou envoyez un échantillon. Minimum de {moq} pièces par modèle, tailles et coloris assortis.",
     "more": "Voir plus de modèles",
     "filters": [
       {
@@ -283,7 +283,7 @@
       },
       {
         "dt": "Minimum de commande",
-        "dd": "500 pièces par modèle. Vous pouvez combiner plusieurs coloris et tailles dans ce total."
+        "dd": "{moq} pièces par modèle. Vous pouvez combiner plusieurs coloris et tailles dans ce total."
       },
       {
         "dt": "Délais de fabrication",
@@ -296,13 +296,14 @@
     ]
   },
   "featuredDescs": {
-    "TS-01": "Épaules tombantes et coupe ample. Précisez la largeur de poitrine, la longueur et le bord-côte du col.",
+    "TS-01": "Épaules tombantes et coupe ample. Précisez la largeur de poitrine, la longueur et le bord-côte du col. Commencez par un modèle. Combinez les coloris et les tailles dans votre commande.",
     "TS-11": "Sweat à capuche avec poche avant. Pour la broderie, indiquez les dimensions et l’emplacement du logo.",
     "TS-02": "Pantalon en maille à jambe large. Indiquez le tour de taille au repos, l’entrejambe, le bas de jambe et la finition de ceinture.",
     "TS-08": "Coupe droite, passants de ceinture et poches avant en biais. Précisez le tour de taille, la longueur d’entrejambe et les finitions des poches.",
     "TS-09": "Coutures plates. Précisez leur emplacement, la longueur des manches, les poignets et l’élasticité du tissu."
   },
   "T": {
+    "flexible": "Coloris et tailles au choix",
     "add": "Ajouter à la demande",
     "added": "Ajouté",
     "picked": "Modèles sélectionnés",

@@ -6,18 +6,18 @@
   function menu(open) {
     bar.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    if (open) language.open = false;
+    if (open && language) language.open = false;
   }
   toggle.onclick = () => menu(!bar.classList.contains('open'));
   document.addEventListener('click', event => {
     if (!event.target.closest('.hamb')) menu(false);
-    if (!language.contains(event.target)) language.open = false;
+    if (language && !language.contains(event.target)) language.open = false;
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       if (bar.classList.contains('open')) toggle.focus();
       menu(false);
-      language.open = false;
+      if (language) language.open = false;
     }
   });
   bar.querySelectorAll('.lang a').forEach(link => link.addEventListener('click', () => {

@@ -1,17 +1,13 @@
 let previews={};
-const previewsReady=(()=>{
+(()=>{
  const tpl=document.getElementById('product-previews');
  if(tpl){try{previews=JSON.parse(tpl.content.textContent);return Promise.resolve()}catch{}}
  return fetch('/product-previews.json?v='+(document.documentElement.dataset.pv||'')).then(r=>r.ok?r.json():{}).then(d=>{if(d&&typeof d==='object')previews=d}).catch(()=>{});
 })();
-function conceptPhoto(code,label){
- const src=previews[code+'.jpg']||'/selection/'+code+'.jpg';
- return '<picture><source srcset="/selection/webp/'+code+'.webp" type="image/webp"><img class="concept" data-full="/selection/'+code+'.jpg" src="'+src+'" alt="'+label+'" width="640" height="800" loading="lazy" decoding="async"></picture>';
-}
 function track(event,params){
  try{
   if(typeof window.gtag==='function')window.gtag('event',event,params||{});
-  if(Array.isArray(window.dataLayer))window.dataLayer.push({event,...(params||{})});
+  else if(Array.isArray(window.dataLayer))window.dataLayer.push({event,...(params||{})});
  }catch{}
 }
 (function(){
@@ -19,7 +15,8 @@ const T=window.T||{};
 const picked = new Set();
 const initial = new URL(location.href);
 const inquiryCode = initial.searchParams.get('style');
-if(T.featured.includes(inquiryCode)){
+if (inquiryCode && T.featured.includes(inquiryCode)) {
+  track("style_select", {style_code: inquiryCode});
   picked.add(inquiryCode);
   initial.searchParams.delete('style');
   history.replaceState(null,'',initial.href);
@@ -29,19 +26,15 @@ const grid=document.getElementById('grid'),moreBtn=document.getElementById('more
 let P=[],cat='all',q='',shown=0;const STEP=10;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function hasCode(code){return P.some(row=>row[0]===code||(Array.isArray(row[6])&&row[6].some(s=>s[1]===code)))}
-function card([code,img,k,t,z,b,sw]){
- const name=TSN[code]||C[k[0]]||code;
- const tags=t.map(x=>TG[x]).filter(Boolean).slice(0,2);
- const photo=conceptPhoto(code,esc(name));
- const href=T.root+'styles/'+code.toLowerCase()+'/';
- const image=T.featured.includes(code)?'<a class="ph" href="'+href+'" aria-label="'+esc(T.details+' '+code)+'">'+photo+'<span><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>':'<div class="ph">'+photo+'</div>';
- const dots=Array.isArray(sw)&&sw.length>1?'<div class="swatches" role="group" aria-label="'+({es:'Colores',fr:'Coloris',pt:'Cores',ar:'الألوان','zh-Hans':'颜色','zh-Hant':'顏色'}[document.documentElement.lang]||'Colors')+'">'+sw.map(([hex,vc],i)=>'<button type="button" class="sw" data-code="'+esc(vc)+'" style="background:'+esc(hex)+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(TSN[vc]||vc)+'" title="'+esc(TSN[vc]||vc)+'"></button>').join('')+'</div>':'';
- return '<article class="item">'+image+dots+'<div class="tx"><div class="row"><bdi>'+esc(code)+'</bdi><bdi>'+esc(z||'')+'</bdi></div><h3>'+esc(name)+'</h3>'+(tags.length?'<p>'+tags.map(esc).join(' · ')+'</p>':'')+'<button type="button" class="add" data-code="'+esc(code)+'" aria-pressed="'+picked.has(code)+'">'+esc(picked.has(code)?T.added:T.add)+'</button></div></article>';
-}
 function list(){const Q=q.trim().toLocaleLowerCase();return P.filter(([code,img,cats,tags,z,b,sw])=>(cat==='all'||cats.includes(cat))&&(!Q||[code,TSN[code],...cats.map(i=>C[i]),...tags.map(i=>TG[i]),...(Array.isArray(sw)?sw.flatMap(([,vc])=>[vc,TSN[vc]||""]):[])].join(' ').toLocaleLowerCase().includes(Q)))}
-function draw(reset){const L=list();if(reset){shown=0;grid.innerHTML=''}
- const next=L.slice(shown,shown+STEP);grid.insertAdjacentHTML('beforeend',next.map(card).join(''));shown+=next.length;
- cnt.textContent=!L.length?T.empty:(T.count||'{n}').replace('{n}',L.length);moreBtn.parentElement.hidden=shown>=L.length}
+function draw(reset) {
+  const matches = list();
+  shown = (reset ? 0 : shown) + STEP;
+  const visible = new Set(matches.slice(0, shown).map(row => row[0]));
+  for (const item of grid.children) item.hidden = !visible.has(item.dataset.style);
+  cnt.textContent = matches.length ? T.count.replace('{n}', matches.length) : T.empty;
+  moreBtn.parentElement.hidden = shown >= matches.length;
+}
 function setCat(c){cat=c;document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));if(P.length)draw(true)}
 moreBtn.addEventListener('click',()=>draw(false));
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>setCat(b.dataset.c)));
@@ -63,7 +56,7 @@ async function catalogue(){
  }finally{clearTimeout(deadline)}
 }
 (function load(n){
- Promise.all([catalogue(),previewsReady]).then(([d])=>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
+ catalogue().then(d =>{if(!Array.isArray(d))throw new Error('Invalid catalogue');P=d.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/.test(p[1])&&Array.isArray(p[2])&&Array.isArray(p[3]));picked.forEach(code=>{if(!hasCode(code))picked.delete(code)});draw(true);drawPicked()}).catch(()=>{if(n<3)setTimeout(()=>load(n+1),800*(n+1));else cnt.textContent=''})})(0);
 const box=document.getElementById('picked'),cta=document.getElementById('top-cta'),ctaTxt=cta.firstChild.textContent.trim();
 function drawPicked(){
   try { sessionStorage.setItem('tuosen-styles',JSON.stringify([...picked])); } catch {}
@@ -91,6 +84,14 @@ grid.addEventListener('click',e=>{
  const sw=e.target.closest('.sw');
  if(sw){
   const item=sw.closest('.item'),vc=sw.dataset.code;
+  const link = item.querySelector('a.ph');
+  if (link) {
+    const target = new URL(link.href);
+    if (target.pathname.endsWith('/' + vc.toLowerCase() + '/')) target.searchParams.delete('variant');
+    else target.searchParams.set('variant', vc);
+    link.href = target.href;
+    link.setAttribute('aria-label', T.details + ' ' + vc);
+  }
   const img=item.querySelector('img.concept');
   const picSrc=item.querySelector('picture source');
   const title=TSN[vc]||vc;
@@ -177,10 +178,6 @@ const fv=document.getElementById('filmv'),fb=document.getElementById('filmbox');
 const hero=document.querySelector('.hero video'),pause=document.querySelector('.hero-toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const mediaBase=(T.mediaBase||'').replace(/\/+$/,'');
-document.addEventListener('click',e=>{
- const el=e.target.closest('[data-track]');
- if(el)track(el.dataset.track+'_click',{href:el.getAttribute('href')||''});
-});
 const net=navigator.connection;
 const limited=net?.saveData || ['slow-2g','2g','3g'].includes(net?.effectiveType);
 // Keep the inline image until the full poster is ready, even on a stalled network.
@@ -242,8 +239,8 @@ const tour=playback(
   ()=>{fb.classList.remove('on');fv.controls=false}
 );
 if(!limited&&!reduced.matches)loop.start();
-if(hero.paused||limited||reduced.matches)loadPoster(hero,'/img/hero-poster.jpg','low');
-else setTimeout(()=>{if(hero.readyState<2)loadPoster(hero,'/img/hero-poster.jpg','low')},900);
+if(hero.paused||limited||reduced.matches)loadPoster(hero,'/img/hero-poster.webp','low');
+else setTimeout(()=>{if(hero.readyState<2)loadPoster(hero,'/img/hero-poster.webp','low')},900);
 let resumeLoop=false;
 function syncBackground(){
   const visible=!document.hidden && hero.getBoundingClientRect().bottom>0;

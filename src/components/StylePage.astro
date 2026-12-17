@@ -13,6 +13,8 @@ import {
 
 interface ProductItem {
   code: string;
+  inStock?: boolean;
+  moq?: number;
   slug: string;
   img: string;
   cats: string[];
@@ -40,16 +42,25 @@ const featuredDescs = t.featuredDescs as Record<string, string>;
 
 const name = tsMap[product.code] || catMap[product.cats[0]] || product.code;
 const tagLabels = product.tags.map((x) => tagMap[x]).filter(Boolean);
-const desc =
-  featuredDescs[product.code] ||
-  `${name} (${product.code}) — ${tagLabels.length ? `${tagLabels.join(' · ')}. ` : ''}${t.catalog.note}`;
+const moq = product.moq ?? siteConfig.moq;
+const specSummary = ` — ${tagLabels.length ? `${tagLabels.join(' · ')}. ` : ''}${t.catalog.note.replace('{moq}', String(moq))}`;
 
+const desc = featuredDescs[product.code] || `${name} (${product.code})${specSummary}`;
 const waText = encodeURIComponent(`${t.T.wa} ${product.code}`);
 const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${waText}`;
 const imageUrl = absoluteUrl(`/selection/${product.code}.jpg`);
 const webpThumb = `/selection/webp/${product.code}.webp`;
 const fullJpg = `/selection/${product.code}.jpg`;
 
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: siteConfig.brand, item: absoluteUrl(homeHref) },
+    { '@type': 'ListItem', position: 2, name: t.catalog.h2, item: absoluteUrl(homeHref + '#catalog') },
+    { '@type': 'ListItem', position: 3, name, item: absoluteUrl(canonicalPath) },
+  ],
+};
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -68,11 +79,12 @@ const productSchema = {
   offers: {
     '@type': 'Offer',
     url: absoluteUrl(canonicalPath),
-    availability: 'https://schema.org/InStock',
+    // A plain garment can still be made to order. Only publish confirmed inventory.
+    availability: product.inStock === true ? 'https://schema.org/InStock' : undefined,
     businessFunction: 'http://purl.org/goodrelations/v1#Sell',
     eligibleQuantity: {
       '@type': 'QuantitativeValue',
-      minValue: siteConfig.moq,
+      minValue: moq,
       unitCode: 'C62',
       unitText: 'pieces',
     },
@@ -87,7 +99,7 @@ const productSchema = {
   canonicalPath={canonicalPath}
   hreflangSubpath={subpath}
   ogImage={imageUrl}
-  jsonLd={[organizationJsonLd(), productSchema]}
+  jsonLd={[organizationJsonLd(), productSchema, breadcrumb]}
 >
   <Header locale={locale} subpath={subpath} ctaHref={`${homeHref}?style=${product.code}#contact`} />
   <main id="main" class="w detail">
@@ -95,7 +107,9 @@ const productSchema = {
       <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7" /></svg>{' '}
       {t.styleUi.back}
     </a>
-    <div class="sheet">
+    <div class="sheet" data-main-code={product.code} data-variants={JSON.stringify(
+      product.swatches.map(({ code }) => ({ code, name: tsMap[code] || name }))
+    )}>
       <figure>
         <picture>
           <source srcset={webpThumb} type="image/webp" />
@@ -111,9 +125,11 @@ const productSchema = {
         </picture>
       </figure>
       <article>
-        <div class="k">{product.code}　/　{t.styleUi.kickerSuffix}</div>
+        <div class="k"><bdi data-style-code>{product.code}</bdi>　/　{t.styleUi.kickerSuffix}</div>
         <h1>{name}</h1>
-        <p>{desc}</p>
+        <p>{featuredDescs[product.code] || (
+          <><span data-style-label>{name} ({product.code})</span>{specSummary}</>
+        )}</p>
         <div class="actions">
           <a class="btn" href={`${homeHref}?style=${product.code}#contact`}>
             {t.styleUi.requestQuote}{' '}
@@ -128,7 +144,7 @@ const productSchema = {
           {t.styleUi.specs.map((spec) => (
             <div>
               <dt>{spec.dt}</dt>
-              <dd>{spec.dd}</dd>
+              <dd>{spec.dd.replace('{moq}', String(moq))}</dd>
             </div>
           ))}
         </dl>
@@ -143,5 +159,34 @@ const productSchema = {
     </div>
   </main>
   <Footer locale={locale} waHref={waHref} />
-  <script is:inline defer src="/navigation.js?v=20261216hd39"></script>
+  <script>
+    const sheet = document.querySelector<HTMLElement>('[data-main-code]');
+    const variant = new URLSearchParams(location.search).get('variant');
+    if (sheet && variant) {
+      const variants: {code: string, name: string}[] = JSON.parse(sheet.dataset.variants || '[]');
+      const selected = variants.find(item => item.code === variant);
+      if (selected) {
+        const code = selected.code;
+        sheet.querySelector('[data-style-code]')!.textContent = code;
+        sheet.querySelector('h1')!.textContent = selected.name;
+        const label = sheet.querySelector('[data-style-label]');
+        if (label) label.textContent = selected.name + ' (' + code + ')';
+        const image = sheet.querySelector('img')!;
+        image.src = image.dataset.full = `/selection/${code}.jpg`;
+        image.alt = selected.name;
+        sheet.querySelector('source')!.srcset = `/selection/webp/${code}.webp`;
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+          const url = new URL(link.href);
+          if (link.hreflang) url.searchParams.set('variant', code);
+          else if (url.searchParams.get('style') === sheet.dataset.mainCode) url.searchParams.set('style', code);
+          else if (url.hostname === 'wa.me') {
+            const message = url.searchParams.get('text') || '';
+            url.searchParams.set('text', message.replace(sheet.dataset.mainCode!, code));
+          } else continue;
+          link.href = url.href;
+        }
+      }
+    }
+  </script>
+  <script is:inline defer src="/navigation.js?v=20261217a"></script>
 </BaseLayout>

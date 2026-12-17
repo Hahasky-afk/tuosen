@@ -56,7 +56,7 @@
   "film": {
     "k": "Jieyang, Guangdong · China",
     "h2": "Sobre Tuosen",
-    "p": "Nuestra fábrica está en Jieyang, Guangdong. Llevamos más de diez años ofreciendo soluciones profesionales de confección y producción textil.",
+    "p": "Nuestra fábrica está en Jieyang, Guangdong. Llevamos más de diez años ofreciendo soluciones profesionales de confección y producción textil. Hemos fabricado más de 10 millones de camisetas del modelo TS-01 en distintas tandas de producción.",
     "legalLabel": "Razón social",
     "licenseBtn": "Ver licencia comercial",
     "playAria": "Reproducir video de fábrica"
@@ -85,7 +85,7 @@
     "h2": "Catálogo de productos",
     "placeholder": "Modelo o código",
     "srchAria": "Buscar por modelo o código",
-    "note": "Elige un modelo o envíanos una muestra. El mínimo es de 500 prendas por modelo, con colores y tallas combinables.",
+    "note": "Elige un modelo o envíanos una muestra. El mínimo es de {moq} prendas por modelo, con colores y tallas combinables.",
     "more": "Ver más modelos",
     "filters": [
       {
@@ -283,7 +283,7 @@
       },
       {
         "dt": "Pedido mínimo",
-        "dd": "500 prendas por modelo. Puedes combinar colores y tallas dentro de esa cantidad."
+        "dd": "{moq} prendas por modelo. Puedes combinar colores y tallas dentro de esa cantidad."
       },
       {
         "dt": "Plazos de producción",
@@ -296,13 +296,14 @@
     ]
   },
   "featuredDescs": {
-    "TS-01": "Hombros caídos y corte amplio. Confirma el ancho de pecho, el largo y el canalé del cuello.",
+    "TS-01": "Hombros caídos y corte amplio. Confirma el ancho de pecho, el largo y el canalé del cuello. Empieza con un modelo. Combina colores y tallas en tu pedido.",
     "TS-11": "Sudadera con capucha y bolsillo delantero. Para bordado, indica tamaño y posición del logo para comprobar el espacio disponible.",
     "TS-02": "Pantalón de punto y pierna ancha. Indica cintura en reposo, entrepierna, ancho del bajo y acabado de la cintura.",
     "TS-08": "Bermuda de corte recto con trabillas y bolsillos delanteros oblicuos. Indica cintura, largo de entrepierna y detalles de los bolsillos.",
     "TS-09": "Costuras planas. Marca su ubicación e indica el largo de manga, el acabado del puño y la elasticidad de la tela."
   },
   "T": {
+    "flexible": "Combina colores y tallas",
     "add": "Añadir a la consulta",
     "added": "Añadido",
     "picked": "Modelos seleccionados",

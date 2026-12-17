@@ -26,7 +26,6 @@ const counts = getCategoryCounts();
 const tsMap = t.T.ts as Record<string, string>;
 const catMap = t.T.cats as Record<string, string>;
 const tagMap = t.T.tags as Record<string, string>;
-const initialProducts = allProducts.slice(0, 10);
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || siteConfig.turnstileSiteKey || '';
 const mediaBase = (import.meta.env.PUBLIC_MEDIA_BASE_URL || siteConfig.mediaBaseUrl || '').replace(/\/+$/, '');
 
@@ -52,13 +51,14 @@ const rawCatalog = allProducts.map((p) => {
 const clientT = {
   ...t.T,
   root: homeHref,
-  featured: allProducts.map((p) => p.code),
+  featured: allProducts.flatMap((p) => [p.code, ...p.swatches.map((s) => s.code)]),
   mediaBase,
   cdnMirror: siteConfig.cdnMirror,
   email: siteConfig.email,
   turnstileSiteKey: turnstileKey,
 };
 
+const colorsLabel = { en:'Colors', es:'Colores', fr:'Coloris', pt:'Cores', ar:'الألوان', 'zh-cn':'颜色', 'zh-tw':'顏色' };
 const workshopPhotos = [
   '01-building',
   '02-fabric',
@@ -211,7 +211,7 @@ const ws = workshopLabels[locale] || workshopLabels.en;
 
   <main id="main">
     <section class="hero">
-      <video muted loop playsinline preload="auto" poster="/img/hero-poster.jpg" aria-hidden="true"></video>
+      <video muted loop playsinline preload="auto" poster="/img/hero-poster.webp" aria-hidden="true"></video>
       <div class="w lead">
         <div class="pitch">
           <div class="eyebrow"><i></i>{t.hero.eyebrow}</div>
@@ -303,7 +303,7 @@ const ws = workshopLabels[locale] || workshopLabels.en;
             <input id="srch" type="search" placeholder={t.catalog.placeholder} aria-label={t.catalog.srchAria} />
           </label>
         </div>
-        <p class="pnote">{t.catalog.note}</p>
+        <p class="pnote">{t.catalog.note.replace('{moq}', String(siteConfig.moq))}</p>
         <div class="filters" role="group" aria-label={t.catalog.h2}>
           {t.catalog.filters.map((flt, idx) => (
             <button type="button" aria-pressed={idx === 0 ? 'true' : 'false'} data-c={flt.key}>
@@ -313,12 +313,12 @@ const ws = workshopLabels[locale] || workshopLabels.en;
         </div>
         <p id="cnt" aria-live="polite">{t.T.count.replace('{n}', String(allProducts.length))}</p>
         <div id="grid" class="grid">
-          {initialProducts.map((p) => {
+          {allProducts.map((p) => {
             const name = tsMap[p.code] || catMap[p.cats[0]] || p.code;
-            const tags = p.tags.map((x) => tagMap[x]).filter(Boolean).slice(0, 2);
+            const tags = p.code === 'TS-01' ? [t.T.flexible] : p.tags.map((x) => tagMap[x]).filter(Boolean).slice(0, 2);
             const href = localePath(locale, `styles/${p.slug}/`);
             return (
-              <article class="item">
+              <article class="item" data-style={p.code}>
                 <a class="ph" href={href} aria-label={`${t.T.details} ${p.code}`}>
                   <picture>
                     <source srcset={`/selection/webp/${p.code}.webp`} type="image/webp" />
@@ -337,6 +337,14 @@ const ws = workshopLabels[locale] || workshopLabels.en;
                     <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em;display:inline-block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14" /></svg>
                   </span>
                 </a>
+                {p.swatches.length > 1 && (
+                  <div class="swatches" role="group" aria-label={colorsLabel[locale]}>
+                    {p.swatches.map(({code, hex}) => (
+                      <button type="button" class="sw" data-code={code} style={{background:hex}}
+                        aria-pressed={String(code === p.code)} aria-label={tsMap[code] || code} title={tsMap[code] || code}></button>
+                    ))}
+                  </div>
+                )}
                 <div class="tx">
                   <div class="row"><bdi>{p.code}</bdi><bdi>{p.size}</bdi></div>
                   <h3>{name}</h3>
@@ -347,7 +355,7 @@ const ws = workshopLabels[locale] || workshopLabels.en;
             );
           })}
         </div>
-        <div class="more">
+        <div class="more" hidden>
           <button type="button" class="btn o" id="more">{t.catalog.more}</button>
         </div>
       </div>
@@ -374,7 +382,11 @@ const ws = workshopLabels[locale] || workshopLabels.en;
               aria-label={ws.items[idx]}
             >
               <picture>
-                <source srcset={`/img/workshop/${slug}.webp`} type="image/webp" />
+                <source
+                  type="image/webp"
+                  srcset={`/img/workshop/${slug}-sm.webp 480w, /img/workshop/${slug}.webp ${slug === '09-packing' ? 768 : 880}w`}
+                  sizes={`(max-width: 640px) 90vw, (max-width: 1024px) 45vw, ${[0, 8].includes(idx) ? '58vw' : [1, 9].includes(idx) ? '42vw' : '33vw'}`}
+                />
                 <img
                   src={`/img/workshop/${slug}.jpg`}
                   alt={ws.items[idx]}
@@ -581,8 +593,8 @@ const ws = workshopLabels[locale] || workshopLabels.en;
 
   <Footer locale={locale} showCollections={true} />
 
-  <script is:inline defer src="/navigation.js?v=20261216e"></script>
+  <script is:inline defer src="/navigation.js?v=20261217a"></script>
   <script is:inline set:html={`window.T=${JSON.stringify(clientT)};`}></script>
   <template id="catalog-backup" set:html={JSON.stringify(rawCatalog)}></template>
-  <script is:inline defer src="/site.js?v=20261216e"></script>
+  <script is:inline defer src="/site.js?v=20261217a"></script>
 </BaseLayout>

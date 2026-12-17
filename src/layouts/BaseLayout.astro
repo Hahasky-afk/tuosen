@@ -13,6 +13,7 @@ interface Props {
   description: string;
   canonicalPath: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
   bodyClass?: string;
   hreflangSubpath?: string;
   includeHreflang?: boolean;
@@ -26,6 +27,7 @@ const {
   description,
   canonicalPath,
   ogImage = `${siteConfig.siteUrl}/img/hero-poster.jpg`,
+  ogType = 'website',
   bodyClass = 'transit',
   hreflangSubpath = '',
   includeHreflang = true,
@@ -38,7 +40,11 @@ const canonical = absoluteUrl(canonicalPath);
 const hreflangs = includeHreflang ? buildHreflangs(hreflangSubpath) : [];
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || siteConfig.turnstileSiteKey || '';
 const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN || siteConfig.cfBeaconToken || '';
-const gaId = import.meta.env.PUBLIC_GA_ID || siteConfig.gaMeasurementId || '';
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || import.meta.env.PUBLIC_GA_ID || siteConfig.gaMeasurementId;
+const ogLocales = {
+  en: 'en_US', es: 'es_ES', pt: 'pt_BR', fr: 'fr_FR',
+  ar: 'ar_SA', 'zh-cn': 'zh_CN', 'zh-tw': 'zh_TW',
+};
 ---
 <!doctype html>
 <html lang={meta.htmlLang} dir={meta.dir} data-pv="astro2">
@@ -51,27 +57,42 @@ const gaId = import.meta.env.PUBLIC_GA_ID || siteConfig.gaMeasurementId || '';
   {hreflangs.map((item) => (
     <link rel="alternate" hreflang={item.hreflang} href={item.href} />
   ))}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content={ogLocales[locale]} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%230B0B0C'/%3E%3Cpath%20d='M12%2012h40v11H37.5v20L26.5%2054V23H12z'%20fill='%23D7FF3B'/%3E%3C/svg%3E" />
   {preloadHero && (
-    <link rel="preload" as="image" href="/img/hero-poster.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/img/hero-poster.webp" fetchpriority="high" />
   )}
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-400.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-700.woff2" />
   <link rel="stylesheet" href="/fonts/fonts.css?v=40" />
-  <link rel="stylesheet" href="/site.css?v=20261216i" />
+  <link rel="stylesheet" href="/site.css?v=20261217a" />
   {turnstileKey && (
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   )}
   {gaId && (
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+    <>
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId);
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest('a[data-track], a[href^="https://wa.me/"]');
+          if (!link) return;
+          const action = link.dataset.track || 'whatsapp';
+          window.gtag('event', action + '_click', { language: document.documentElement.lang });
+        });
+      </script>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+    </>
   )}
   {jsonLd.map((block) => (
-    <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    <script type="application/ld+json" set:html={JSON.stringify(block).replaceAll('<', '\\u003c')} />
   ))}
 </head>
 <body class={bodyClass}>

@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+const posts = (await getCollection('blog')).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<BlogLayout title="Apparel buying guides" description="Practical notes on sizing, fabrics and ordering from our factory in Guangdong, China." canonicalPath="/blog/">
+  {posts.map(({ id, data }) => (
+    <a class="post" href={`/blog/${id}/`}>
+      <time class="k">{data.date.toISOString().slice(0,10)}</time>
+      <h2>{data.title} ↗</h2>
+      <p>{data.description}</p>
+    </a>
+  ))}
+</BlogLayout>
+<style>
+  .post{display:block;padding:28px 0;border-top:1px solid var(--line)}
+  .post:hover h2{text-decoration:underline}
+  time{display:block;margin-bottom:16px;color:var(--mut)}
+</style>

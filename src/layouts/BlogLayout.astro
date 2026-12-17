@@ -1,0 +1,46 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  article?: Record<string, unknown>;
+}
+const { title, description, canonicalPath, article } = Astro.props;
+const waHref = 'https://wa.me/' + siteConfig.whatsappNumber + '?text=' +
+  encodeURIComponent('Hi Tuosen, I would like a quote. I read your guide “' + title + '”.');
+---
+<BaseLayout title={title + ' | Tuosen Apparel'} description={description} canonicalPath={canonicalPath}
+  includeHreflang={false} ogType={article ? 'article' : 'website'} jsonLd={article ? [article] : []}>
+  <Header locale="en" showLangSwitcher={false} />
+  <main id="main" class="w block guide">
+    <a class="link" href={article ? '/blog/' : '/'}>← {article ? 'All buying guides' : 'Tuosen Apparel'}</a>
+    <h1>{title}</h1>
+    <p class="intro">{description}</p>
+    <slot />
+    <aside class="dark">
+      <h2>Have a style in mind?</h2>
+      <p>Share your size breakdown, quantity and a reference photo for a quote.</p>
+      <div class="actions">
+        <a class="btn" href="/#contact">Request a quote ↗</a>
+        <a class="link" href={waHref} target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+    </aside>
+  </main>
+  <Footer locale="en" waHref={waHref} />
+  <script is:inline defer src="/navigation.js?v=20261217a"></script>
+</BaseLayout>
+<style>
+  .guide{max-width:780px;overflow-wrap:anywhere}
+  h1{font-size:clamp(38px,5vw,66px);margin:36px 0 18px}
+  .intro{color:var(--mut);font-size:20px;margin-bottom:30px}
+  .guide :global(h2){font-size:clamp(26px,3vw,36px);margin-bottom:14px}
+  .guide :global(article h2){margin-top:42px}
+  .guide :global(article p){margin:16px 0;font-size:18px;line-height:1.72}
+  .guide :global(article a){text-decoration:underline;text-underline-offset:4px}
+  aside{margin-top:48px;padding:clamp(22px,4vw,40px);border-radius:6px}
+</style>

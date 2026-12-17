@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import {
   siteConfig,
   allCollections,
+  allProducts,
   absoluteUrl,
   organizationJsonLd,
 } from '../lib/site';
@@ -14,6 +15,18 @@ interface Props {
 }
 
 const { collection } = Astro.props;
+const styleLinks = new Map<string, {href:string, moq:number}>();
+for (const product of allProducts) {
+  const path = `/styles/${product.slug}/`;
+  const moq = (product as {moq?:number}).moq ?? siteConfig.moq;
+  styleLinks.set(product.code, {href:path, moq});
+  for (const { code } of product.swatches) {
+    if (code !== product.code) styleLinks.set(code, {href:`${path}?variant=${code}`, moq});
+  }
+}
+for (const item of collection.items) {
+  if (!styleLinks.has(item.code)) throw new Error(`Unknown collection style: ${item.code}`);
+}
 const canonicalPath = `/collections/${collection.slug}/`;
 const otherCollections = allCollections.filter((c) => c.slug !== collection.slug);
 
@@ -74,7 +87,7 @@ const graphJsonLd = {
     <section id="grid" class="grid" style="margin:32px 0 48px">
       {collection.items.map((item) => (
         <article class="item">
-          <a class="ph" href={`/styles/${item.code.toLowerCase()}/`} aria-label={`Style details ${item.code}`}>
+          <a class="ph" href={styleLinks.get(item.code)!.href} aria-label={`Style details ${item.code}`}>
             <picture>
               <source srcset={`/selection/webp/${item.code}.webp`} type="image/webp" />
               <img
@@ -93,7 +106,7 @@ const graphJsonLd = {
             </span>
           </a>
           <div class="tx">
-            <div class="row"><bdi>{item.code}</bdi><bdi>MOQ {siteConfig.moq}</bdi></div>
+            <div class="row"><bdi>{item.code}</bdi><bdi>MOQ {styleLinks.get(item.code)!.moq}</bdi></div>
             <h3>{item.name}</h3>
             <a class="add" href={`/?style=${item.code}#contact`}>Request quote</a>
           </div>
@@ -135,5 +148,5 @@ const graphJsonLd = {
     </section>
   </main>
   <Footer locale="en" waHref={collection.waHref} />
-  <script is:inline defer src="/navigation.js?v=20261216hd39"></script>
+  <script is:inline defer src="/navigation.js?v=20261217a"></script>
 </BaseLayout>

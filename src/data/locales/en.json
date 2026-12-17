@@ -56,7 +56,7 @@
   "film": {
     "k": "Jieyang, Guangdong · China",
     "h2": "About Tuosen",
-    "p": "Based in Jieyang, Guangdong, our team has over a decade of experience delivering professional garment manufacturing solutions.",
+    "p": "Based in Jieyang, Guangdong, our team has over a decade of experience delivering professional garment manufacturing solutions. We have produced over 10 million units of a single T-shirt style, TS-01, across multiple production runs.",
     "legalLabel": "Registered company name",
     "licenseBtn": "View business license",
     "playAria": "Play the factory video"
@@ -85,7 +85,7 @@
     "h2": "Product catalog",
     "placeholder": "Style or name",
     "srchAria": "Search by style or name",
-    "note": "Choose a style or send us a sample. Order from 500 pieces per style. Mix colors and sizes within each style.",
+    "note": "Choose a style or send us a sample. Order from {moq} pieces per style. Mix colors and sizes within each style.",
     "more": "Show more styles",
     "filters": [
       {
@@ -283,7 +283,7 @@
       },
       {
         "dt": "Minimum order",
-        "dd": "500 pieces per style. You can mix colors and sizes within that quantity."
+        "dd": "{moq} pieces per style. You can mix colors and sizes within that quantity."
       },
       {
         "dt": "Production times",
@@ -296,13 +296,14 @@
     ]
   },
   "featuredDescs": {
-    "TS-01": "Relaxed fit with dropped shoulders. For sampling, specify chest width measured flat, body length and neck rib dimensions.",
+    "TS-01": "Relaxed fit with dropped shoulders. For sampling, specify chest width measured flat, body length and neck rib dimensions. Start with one style. Mix colors and sizes within your order.",
     "TS-11": "Pullover hoodie with a front pocket. For embroidery, include the artwork dimensions and placement.",
     "TS-02": "Wide-leg knit pants. Specify the relaxed waist measurement, inseam and leg opening width.",
     "TS-08": "Straight-leg shorts with belt loops and slanted front pockets. Let us know the inseam, waist measurements and pocket details you need.",
     "TS-09": "Long sleeves with flatlock seams. Specify sleeve length, cuff finish and fabric stretch requirements."
   },
   "T": {
+    "flexible": "Flexible colors & sizes",
     "add": "Add to inquiry",
     "added": "Selected",
     "picked": "Selected styles",
