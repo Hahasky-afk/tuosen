@@ -39,7 +39,6 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('aria-label',labels[i]);
-      btn.textContent = i ? '›' : '‹';
       btn.onclick = () => show(index + dir);
       frame.append(btn);
     });
@@ -47,11 +46,6 @@
       if (!frame.classList.contains('active') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       show(index + (e.key === 'ArrowRight' ? 1 : -1));
-    });
-    frame.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const box = frame.getBoundingClientRect();
-      photo.style.transformOrigin = ((e.clientX-box.left-photo.offsetLeft)/photo.offsetWidth*100) + '% ' + ((e.clientY-box.top-photo.offsetTop)/photo.offsetHeight*100) + '%';
     });
     let start;
     frame.addEventListener('touchstart', e => {
