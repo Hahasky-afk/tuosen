@@ -19,16 +19,46 @@
     (anchor || frame).append(photo);
     const counter = document.createElement('output');
     frame.append(counter);
-    let code, index;
+    const flat = document.createElement('img');
+    flat.className = 'studio-photo studio-flat';
+    flat.alt = '';
+    photo.after(flat);
+    let code, index = 0, timer;
+    function resetHover() {
+      clearTimeout(timer);
+      timer = undefined;
+      frame.classList.remove('show-flat');
+      counter.textContent = '0' + (index + 1) + ' / 06';
+    }
+    frame.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || index !== 0 || !codes.has(code) ||
+          !matchMedia('(hover:hover)').matches) return;
+      const file = code + '-04';
+      const src = sources[file] || '/studio/' + file + '.webp';
+      if (flat.getAttribute('src') !== src) flat.src = src;
+      const pending = timer = setTimeout(async () => {
+        try { await flat.decode(); } catch { return; }
+        if (timer !== pending || !frame.matches(':hover')) return;
+        frame.classList.add('show-flat');
+        counter.textContent = '04 / 06';
+      }, 110);
+    });
+    frame.addEventListener('pointerleave', resetHover);
+    frame.addEventListener('pointercancel', resetHover);
+
+    function step(offset) {
+      show((frame.classList.contains('show-flat') ? 3 : index) + offset);
+    }
     function show(i) {
       index = (i + 6) % 6;
+      resetHover();
       const file = code + '-0' + (index + 1);
       photo.alt = picture.querySelector('img').alt + ' · ' + (index + 1) + '/6';
       photo.dataset.view = file;
       photo.src = sources[file] || '/studio/' + file + '.webp';
-      counter.textContent = '0' + (index + 1) + ' / 06';
     }
     function refresh() {
+      resetHover();
       code = card.querySelector('.add')?.dataset.code || card.querySelector('[data-style-code]')?.textContent;
       frame.classList.toggle('active', codes.has(code));
       if (codes.has(code)) show(0);
@@ -39,13 +69,13 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('aria-label',labels[i]);
-      btn.onclick = () => show(index + dir);
+      btn.onclick = () => step(dir);
       frame.append(btn);
     });
     frame.addEventListener('keydown', e => {
       if (!frame.classList.contains('active') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
       e.preventDefault();
-      show(index + (e.key === 'ArrowRight' ? 1 : -1));
+      step((e.key === 'ArrowRight' ? 1 : -1));
     });
     let start;
     frame.addEventListener('touchstart', e => {
@@ -56,7 +86,7 @@
       const dx = e.changedTouches[0].clientX - start.clientX;
       if (Math.abs(dx) > Math.max(38, Math.abs(e.changedTouches[0].clientY - start.clientY)*1.4)) {
         e.preventDefault();
-        show(index + (dx < 0 ? 1 : -1));
+        step((dx < 0 ? 1 : -1));
       }
       start = null;
     }, {passive:false});
