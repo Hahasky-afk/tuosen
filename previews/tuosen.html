@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tuosen · Studio preview</title>
+<style>
+@font-face{font-family:I;src:url(../public/fonts/inter-400.woff2)}
+@font-face{font-family:I;font-weight:700;src:url(../public/fonts/inter-700.woff2)}
+@font-face{font-family:A;src:url(../public/fonts/anton-400.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#101112;color:#fafaf7;font:16px/1.55 I,Arial,sans-serif;--lime:#d7ff3b;--line:#383a3b;--mut:#b5b7b7}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button{background:none;border:0;padding:0}a:hover,button:hover{opacity:.82}
+header,nav,.row,.cta,.brand,.pick,.buy{display:flex;align-items:center;gap:14px}
+header,.row{justify-content:space-between}header{height:72px;border-bottom:1px solid var(--line);padding:0 5%}
+.brand{font:24px A;gap:9px}.brand b{background:var(--lime);color:#101112;width:31px;text-align:center;font:900 24px/31px I}
+nav{gap:5px}nav button{padding:8px 15px;border-radius:4px;color:#ccc;font-size:13px}nav button[aria-pressed=true]{color:#111;background:var(--lime);font-weight:700}
+main{width:min(90%,1290px);margin:0 auto 55px}
+small,.label,time,dt{font:700 11px/1.4 I;letter-spacing:.13em;text-transform:uppercase}
+small{color:var(--mut)}.path{margin:24px 0;color:var(--mut);font-size:13px}.path span{color:#666;margin:0 11px}
+.product{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:start}
+.studio,.crop,.mini,.sample{position:relative;overflow:hidden;background:radial-gradient(ellipse at 25% 10%,#faf9f5,#dfded8);isolation:isolate;color:#20221f}
+.studio{aspect-ratio:1.16;border-radius:6px}.classic .studio{aspect-ratio:1.02}
+.studio img,.crop img,.mini img,.sample img{position:absolute;mix-blend-mode:multiply;max-width:none}
+.studio .whole{width:86%;left:7%;top:-4%;clip-path:inset(0 0 9%)}
+.studio .jersey{width:100%;left:-21%;top:3%;clip-path:polygon(0 0,100% 0,100% 54.5%,63% 54.5%,56% 55.5%,50% 55.8%,40% 55.3%,34% 54.5%,0 54.5%);transform:rotate(-10deg);transform-origin:50% 30%}
+.studio .shorts{width:99%;left:24%;bottom:-3%;clip-path:polygon(0 54.5%,34% 54.5%,40% 55.3%,50% 55.8%,56% 55.5%,63% 54.5%,100% 54.5%,100% 92%,0 92%);transform:rotate(9deg);transform-origin:50% 71%}
+.black .jersey{clip-path:inset(0 0 43.5%)}.black .shorts{clip-path:inset(56.5% 0 8%)}
+.classic .jersey,.classic .shorts,.laid .whole,.classic .closeups{display:none}
+.studio .label{position:absolute;top:5%;left:5%}.studio .num{position:absolute;bottom:5%;left:5%;font:20px A;letter-spacing:.03em}
+.closeups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.crop{aspect-ratio:2.25;border-radius:5px}.crop img{width:225%;top:-51%;left:-61%}.crop+.crop img{width:258%;top:-399%;left:-85%}
+.crop span{position:absolute;bottom:9px;left:10px;background:#131519d9;color:white;padding:3px 7px;font-size:11px}
+.info{padding-top:10px}.label{color:var(--lime)}.studio .label{color:#31332e}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.048em;line-height:1.06}
+h1{font-size:clamp(38px,4.7vw,70px);margin:14px 0 20px}p{color:var(--mut)}.info p{max-width:46ch}
+.choose{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.pick{margin:12px 0 26px;gap:10px}.pick button{flex:1;display:flex;align-items:center;gap:10px;border:1px solid #484a49;padding:8px;border-radius:5px;font-size:13px;text-align:left}
+.pick button[aria-pressed=true]{border-color:var(--lime);background:#20231c}
+.mini{width:50px;aspect-ratio:.8;border-radius:2px;flex:none}.mini img{width:120%;left:-10%;top:-8%;clip-path:inset(0 0 10%)}.pick small{display:block;font-size:10px;margin-top:3px}
+dl{margin:0 0 24px}dl div{display:grid;grid-template-columns:32% 1fr;align-items:baseline;gap:8px;padding:12px 0;border-top:1px solid var(--line)}dt{color:#a4a6a4}dd{margin:0;font-size:14px}
+.cta,.outline{display:inline-flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;background:var(--lime);color:#121212;border-radius:4px;padding:16px 22px}.cta{flex:1}.outline{background:transparent;color:#fff;border:1px solid #666}.cta b{font-size:21px;line-height:1}
+.hero{background:linear-gradient(90deg,#080a0bf7,#090a0ce6 32%,#10111300 97%),url(../public/img/workshop/05-cutting.webp) center 49%/cover;padding:5%;border-radius:5px}.hero h1{max-width:16ch;text-wrap:balance}.hero p{color:#edece9;max-width:42ch}.hero time{display:block;margin-top:24px;color:#ccc}
+.read{display:grid;grid-template-columns:22% 1fr;gap:6%;margin:46px auto;max-width:1120px}
+aside a{display:block;border-top:1px solid var(--line);padding:14px 0;font-size:14px}aside small{display:block;margin-bottom:16px}
+h2{font-size:clamp(27px,3vw,42px);margin-bottom:14px}.read p{color:#d1d1ce;max-width:66ch}.read h2:not(:first-child){margin-top:38px}
+.chart{background:#edeee8;color:#151714;display:grid;grid-template-columns:48% 1fr;align-items:center;border-radius:6px;margin:23px 0;padding:3%;gap:5%}.chart svg{width:100%}.chart div{font-size:14px}.chart b{display:block;font-size:17px;margin:12px 0 2px}.chart b:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:20px 0;text-align:left}th,td{border-bottom:1px solid var(--line);padding:10px 3px}th{color:var(--lime)}
+blockquote{border-left:3px solid var(--lime);margin:25px 0;padding:17px 20px;background:#1b1e1a}
+.related{margin-top:30px;display:flex;align-items:center;gap:22px;background:#1d1f20;padding:22px;border-radius:5px}.sample{width:130px;flex:none;aspect-ratio:1;border-radius:3px}.sample img{width:100%;top:-11%}h3{font-size:26px;margin:8px 0 17px}
+dialog{background:#181919;border:1px solid #555;border-radius:8px;color:white;max-width:min(92%,460px);padding:32px}dialog::backdrop{background:#000b}dialog p{margin:18px 0}
+[hidden]{display:none!important}
+@media(max-width:850px){.product,.read{grid-template-columns:1fr;gap:26px}.info{padding-top:0}header{height:62px;gap:3px}.brand{font-size:18px;gap:5px}.brand b{font-size:18px;width:24px;line-height:24px}nav button{padding:7px;font-size:12px}header>small{display:none}.classic .studio{aspect-ratio:1.16}.classic .whole{width:76%;left:12%;top:-4%}.path{font-size:11px;margin:17px 0}.hero{padding:30px 6%;background-position:60% center}.hero{background-image:linear-gradient(#0008,#0008),url(../public/img/workshop/05-cutting.webp)}.hero p{text-shadow:0 1px 5px black}.read{margin:26px 0}.chart{grid-template-columns:1fr;gap:8px;padding:6%}.chart svg{max-height:245px}.sample{width:75px}.related{gap:12px;padding:12px}.pick button{gap:6px;font-size:12px}.mini{width:37px}.cta,.outline{padding:13px;font-size:13px}.buy{gap:8px}.read h3{font-size:20px}table{font-size:12px}aside a{padding:8px 0}.crop span{font-size:9px;left:5px;bottom:4px}}
+</style>
+<header><div class="brand"><b>T</b>TUOSEN</div><nav lang="zh-CN"><button data-view="classic">A 原图</button><button data-view="laid">B 平铺</button><button data-view="guide">博客</button></nav><small>Design preview</small></header>
+<main id="product" class="laid">
+<div class="path">Product catalog <span>/</span> Training sets <span>/</span> <strong data-code>TS-81</strong></div>
+<div class="product">
+<div class="gallery">
+<div class="studio"><img class="whole" alt="Two-piece training set"><img class="jersey" alt="Short sleeve training top"><img class="shorts" alt="Matching shorts"><div class="label">Training collection</div><div class="num" data-code>TS-81</div></div>
+<div class="closeups"><div class="crop"><img alt="Neckline"><span>Crew neck</span></div><div class="crop"><img alt="Shorts waistband"><span>Waistband</span></div></div>
+</div>
+<section class="info">
+<div class="label">Sportswear　 /　 Two-piece set</div>
+<h1>Training tee<br>& shorts</h1>
+<p id="description"></p>
+<div class="choose row"><strong>Colorway</strong><small data-code>TS-81</small></div>
+<div class="pick"><button data-style="81"><div class="mini"><img src="../public/selection/TS-81.jpg" alt=""></div><div>Grey / Navy<small>TS-81</small></div></button><button data-style="80"><div class="mini"><img src="../public/selection/TS-80.jpg" alt=""></div><div>Black / Lime<small>TS-80</small></div></button></div>
+<dl><div><dt>Set contents</dt><dd>1 short-sleeve tee + 1 pair of shorts</dd></div><div><dt>For a quote</dt><dd>Share the fabric, weight and size range you need.</dd></div><div><dt>Branding</dt><dd>Send your logo and preferred placement.</dd></div></dl>
+<div class="buy"><button class="cta" data-action="Quote"><span>Quote <span data-code>TS-81</span></span> <b>↗</b></button><button class="outline" data-action="WhatsApp">WhatsApp ↗</button></div>
+</section></div></main>
+<main id="guide" hidden>
+<div class="path">Buying guides <span>/</span> Fit & sizing</div>
+<div class="hero"><div class="label">Buyer’s field guide　 /　 01</div>
+<h1>How to measure a T‑shirt for a repeat order</h1>
+<p>Keep the fit that sells. Share three measurements and a photo before the next sample is cut.</p>
+<time>17 Dec 2026　 ·　 2 min read</time></div>
+<div class="read"><aside><small>In this guide</small><a href="#sample">01　Choose your sample</a><a href="#measure">02　Measure the fit</a><a href="#order">03　Send the size sheet</a></aside>
+<article><h2 id="sample">Start with a size that sells</h2>
+<p>Choose a shirt your customers reorder. Note the label size and whether it has been washed. Lay it flat, smooth the wrinkles and let the fabric relax.</p>
+<h2 id="measure">Three measurements to record</h2>
+<div class="chart"><svg viewBox="0 0 320 285" role="img" aria-label="T-shirt diagram. A chest width, B body length, C shoulder width.">
+<defs><pattern id="rib" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#999"/></pattern></defs>
+<path d="M123 35Q160 53 197 35L246 51L302 119L254 151L231 122V263H89V122L66 151L18 119L74 51Z" fill="#fff" stroke="#222" stroke-width="2"/>
+<path d="M123 35C132 77 188 77 197 35Q160 53 123 35" fill="url(#rib)" stroke="#222"/>
+<path d="M74 51Q100 78 89 122M246 51Q220 78 231 122M89 253H231M24 112L72 144M248 144L296 112" fill="none" stroke="#888" stroke-dasharray="3 2"/>
+<path d="M89 131H231M123 35V263M74 51H246" stroke="#161616" stroke-width="2" stroke-dasharray="4 2"/>
+<g fill="#161616"><circle cx="89" cy="131" r="4"/><circle cx="231" cy="131" r="4"/><circle cx="123" cy="35" r="4"/><circle cx="123" cy="263" r="4"/><circle cx="74" cy="51" r="4"/><circle cx="246" cy="51" r="4"/></g>
+<g fill="#d7ff3b" stroke="#222"><circle cx="175" cy="131" r="14"/><circle cx="123" cy="206" r="14"/><circle cx="161" cy="51" r="14"/></g>
+<g font-size="14" font-weight="bold" text-anchor="middle"><text x="175" y="136">A</text><text x="123" y="211">B</text><text x="161" y="56">C</text></g></svg>
+<div><b>A　Chest width</b>Measure across the front, from underarm seam to underarm seam.<b>B　Body length</b>Start beside the collar at the high shoulder point. Measure straight down to the hem.<b>C　Shoulder width</b>Turn the shirt over and measure between the two sleeve seams.</div></div>
+<blockquote>Label A as flat width. A shirt measuring 56 cm across the chest measures roughly 112 cm around.</blockquote>
+<h2 id="order">Send a size sheet with your photo</h2><p>Use one unit throughout. Photograph the tape in place. For a dropped shoulder, add sleeve length so the factory can match where the sleeve ends.</p>
+<table><caption style="text-align:left;margin-bottom:10px" class="label">Example only · measurements in cm</caption><thead><tr><th>Size</th><th>A · Chest</th><th>B · Length</th><th>C · Shoulder</th><th>Qty</th></tr></thead>
+<tbody><tr><td>M</td><td>54</td><td>71</td><td>49</td><td>200</td></tr><tr><td>L</td><td>56</td><td>73</td><td>51</td><td>300</td></tr></tbody></table>
+<div class="related"><div class="sample"><img src="../public/selection/TS-01.jpg" alt="Black oversized T-shirt"></div><div><small>Related style　 /　 TS-01</small><h3>Oversized T-shirt</h3><button data-action="Quote" class="cta">Quote this style <b>↗</b></button></div></div>
+</article></div></main>
+<dialog lang="zh-CN"><small id="channel"></small><h3 id="selection"></h3><p>这是本地样板，只演示询盘带入的款号，不会发送消息。</p><button class="cta" id="close">返回预览</button></dialog>
+<script>
+const product=document.querySelector('#product'),guide=document.querySelector('#guide'),dialog=document.querySelector('dialog');
+let sku='81';
+function style(id){
+ sku=id;product.classList.toggle('black',id==='80');
+ document.querySelectorAll('[data-code]').forEach(el=>el.textContent='TS-'+id);
+ document.querySelectorAll('.gallery img').forEach(el=>el.src=document.querySelector('[data-style="'+id+'"] img').src);
+ document.querySelectorAll('[data-style]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.style===id));
+ document.querySelector('#description').textContent=id==='81'?'A heather-grey crew neck with navy piping along the shoulders, paired with navy shorts and a slim white side stripe.':'A black crew neck with lime piping along the sides. The same lime detail runs down the matching black shorts.';
+}
+function show(view){
+ product.hidden=view==='guide';guide.hidden=!product.hidden;
+ product.classList.toggle('classic',view==='classic');product.classList.toggle('laid',view==='laid');
+ document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-style]').forEach(el=>el.onclick=()=>style(el.dataset.style));
+document.querySelectorAll('[data-view]').forEach(el=>el.onclick=()=>show(el.dataset.view));
+document.querySelectorAll('[data-action]').forEach(el=>el.onclick=()=>{
+ document.querySelector('#selection').textContent='已选款号 TS-'+(guide.hidden?sku:'01');
+ document.querySelector('#channel').textContent=el.dataset.action==='Quote'?'询盘预览':'WhatsApp 预览';dialog.showModal()
+});
+document.querySelector('#close').onclick=()=>dialog.close();
+style('81');show('laid');
+</script></html>
