@@ -19,7 +19,8 @@ const T=window.T||{};
 const picked = new Set();
 const initial = new URL(location.href);
 const inquiryCode = initial.searchParams.get('style');
-if(T.featured.includes(inquiryCode)){
+const validCodes = Array.isArray(T.allCodes) ? T.allCodes : T.featured;
+if(Array.isArray(validCodes) && validCodes.includes(inquiryCode)){
   picked.add(inquiryCode);
   initial.searchParams.delete('style');
   history.replaceState(null,'',initial.href);
@@ -242,8 +243,9 @@ const tour=playback(
   ()=>{fb.classList.remove('on');fv.controls=false}
 );
 if(!limited&&!reduced.matches)loop.start();
-if(hero.paused||limited||reduced.matches)loadPoster(hero,'/img/hero-poster.jpg','low');
-else setTimeout(()=>{if(hero.readyState<2)loadPoster(hero,'/img/hero-poster.jpg','low')},900);
+const heroPoster=matchMedia('(max-width:768px)').matches?'/img/hero-poster-m.webp':'/img/hero-poster.webp';
+if(hero.paused||limited||reduced.matches)loadPoster(hero,heroPoster,'low');
+else setTimeout(()=>{if(hero.readyState<2)loadPoster(hero,heroPoster,'low')},900);
 let resumeLoop=false;
 function syncBackground(){
   const visible=!document.hidden && hero.getBoundingClientRect().bottom>0;

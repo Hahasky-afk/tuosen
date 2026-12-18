@@ -26,6 +26,35 @@ export const siteConfig = site;
 export const allProducts = products;
 export const allCollections = collections;
 
+const productByCode = new Map(allProducts.map((p) => [p.code, p]));
+const variantToParent = new Map<string, (typeof allProducts)[number]>();
+for (const p of allProducts) {
+  for (const sw of p.swatches || []) {
+    if (!productByCode.has(sw.code)) {
+      variantToParent.set(sw.code, p);
+    }
+  }
+}
+
+export function resolveStyleSlug(code: string): string {
+  const direct = productByCode.get(code);
+  if (direct) return direct.slug;
+  const parent = variantToParent.get(code);
+  if (parent) return parent.slug;
+  return code.toLowerCase();
+}
+
+export function getAllSelectableCodes(): string[] {
+  const codes = new Set<string>();
+  for (const p of allProducts) {
+    codes.add(p.code);
+    for (const sw of p.swatches || []) {
+      codes.add(sw.code);
+    }
+  }
+  return [...codes];
+}
+
 export function getLocaleMeta(code: LocaleCode) {
   return site.locales.find((l) => l.code === code) || site.locales[0];
 }

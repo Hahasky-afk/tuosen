@@ -9,6 +9,7 @@ import {
   allCollections,
   absoluteUrl,
   organizationJsonLd,
+  resolveStyleSlug,
 } from '../lib/site';
 
 interface Props {
@@ -77,7 +78,7 @@ const graphJsonLd = {
     <section id="grid" class="grid" style="margin:32px 0 48px">
       {collection.items.map((item) => (
         <article class="item" data-studio={item.code}>
-          <a class="ph" href={`/styles/${item.code.toLowerCase()}/`} aria-label={`Style details ${item.code}`}>
+          <a class="ph" href={`/styles/${resolveStyleSlug(item.code)}/`} aria-label={`Style details ${item.code}`}>
             <picture>
               <source srcset={cover(item.code)} type="image/webp" />
               <img

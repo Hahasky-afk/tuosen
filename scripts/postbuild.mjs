@@ -45,7 +45,13 @@ if (hasCfBeacon) {
 }
 if (hasGa) {
   scriptOrigins.push('https://www.googletagmanager.com');
-  connectOrigins.push('https://www.google-analytics.com', 'https://region1.google-analytics.com');
+  imgOrigins.push('https://www.google-analytics.com', 'https://www.googletagmanager.com');
+  connectOrigins.push(
+    'https://www.google-analytics.com',
+    'https://*.google-analytics.com',
+    'https://*.analytics.google.com',
+    'https://www.googletagmanager.com'
+  );
 }
 
 const files = await walkHtml(DIST_DIR);

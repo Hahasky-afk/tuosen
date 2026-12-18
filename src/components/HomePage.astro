@@ -7,6 +7,7 @@ import Footer from './Footer.astro';
 import {
   siteConfig,
   allProducts,
+  getAllSelectableCodes,
   getLocaleMeta,
   getLocaleData,
   getCategoryCounts,
@@ -55,6 +56,7 @@ const clientT = {
   ...t.T,
   root: homeHref,
   featured: allProducts.map((p) => p.code),
+  allCodes: getAllSelectableCodes(),
   mediaBase,
   cdnMirror: siteConfig.cdnMirror,
   email: siteConfig.email,
@@ -214,7 +216,7 @@ const ws = workshopLabels[locale] || workshopLabels.en;
 
   <main id="main">
     <section class="hero">
-      <video muted loop playsinline preload="auto" poster="/img/hero-poster.jpg" aria-hidden="true"></video>
+      <video muted loop playsinline preload="auto" poster="/img/hero-poster.webp" aria-hidden="true"></video>
       <div class="w lead">
         <div class="pitch">
           <div class="eyebrow"><i></i>{t.hero.eyebrow}</div>
