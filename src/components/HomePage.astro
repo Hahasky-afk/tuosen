@@ -1,4 +1,6 @@
 ---
+import Studio from './Studio.astro';
+import { cover } from '../lib/studio';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -207,6 +209,7 @@ const ws = workshopLabels[locale] || workshopLabels.en;
   preloadHero={true}
   jsonLd={[organizationJsonLd(), faqJsonLd]}
 >
+  <Studio />
   <Header locale={locale} subpath="" />
 
   <main id="main">
@@ -321,7 +324,7 @@ const ws = workshopLabels[locale] || workshopLabels.en;
               <article class="item">
                 <a class="ph" href={href} aria-label={`${t.T.details} ${p.code}`}>
                   <picture>
-                    <source srcset={`/selection/webp/${p.code}.webp`} type="image/webp" />
+                    <source srcset={cover(p.code)} type="image/webp" />
                     <img
                       class="concept"
                       data-full={`/selection/${p.code}.jpg`}
