@@ -34,6 +34,16 @@ const {
 } = Astro.props;
 
 const meta = getLocaleMeta(locale);
+const ogLocaleMap: Record<LocaleCode, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  pt: 'pt_BR',
+  fr: 'fr_FR',
+  ar: 'ar_AR',
+  'zh-cn': 'zh_CN',
+  'zh-tw': 'zh_TW',
+};
+const ogLocale = ogLocaleMap[locale] || 'en_US';
 const canonical = absoluteUrl(canonicalPath);
 const hreflangs = includeHreflang ? buildHreflangs(hreflangSubpath) : [];
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || siteConfig.turnstileSiteKey || '';
@@ -52,13 +62,21 @@ const gaId = import.meta.env.PUBLIC_GA_ID || siteConfig.gaMeasurementId || '';
     <link rel="alternate" hreflang={item.hreflang} href={item.href} />
   ))}
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content={ogLocale} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%230B0B0C'/%3E%3Cpath%20d='M12%2012h40v11H37.5v20L26.5%2054V23H12z'%20fill='%23D7FF3B'/%3E%3C/svg%3E" />
   {preloadHero && (
-    <link rel="preload" as="image" href="/img/hero-poster.jpg" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/img/hero-poster-m.webp 720w, /img/hero-poster.webp 1440w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
   )}
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-400.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-700.woff2" />
@@ -68,7 +86,16 @@ const gaId = import.meta.env.PUBLIC_GA_ID || siteConfig.gaMeasurementId || '';
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   )}
   {gaId && (
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', gaId);
+      </script>
+    </>
   )}
   {jsonLd.map((block) => (
     <script type="application/ld+json" set:html={JSON.stringify(block)} />
