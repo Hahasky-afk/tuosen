@@ -1,4 +1,6 @@
 ---
+import Studio from './Studio.astro';
+import { cover } from '../lib/studio';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -49,6 +51,7 @@ const graphJsonLd = {
   includeHreflang={false}
   jsonLd={[graphJsonLd]}
 >
+  <Studio />
   <Header locale="en" showLangSwitcher={false} />
   <main id="main" class="w detail">
     <a class="back" href="/#catalog">
@@ -73,10 +76,10 @@ const graphJsonLd = {
 
     <section id="grid" class="grid" style="margin:32px 0 48px">
       {collection.items.map((item) => (
-        <article class="item">
+        <article class="item" data-studio={item.code}>
           <a class="ph" href={`/styles/${item.code.toLowerCase()}/`} aria-label={`Style details ${item.code}`}>
             <picture>
-              <source srcset={`/selection/webp/${item.code}.webp`} type="image/webp" />
+              <source srcset={cover(item.code)} type="image/webp" />
               <img
                 class="concept"
                 data-full={`/selection/${item.code}.jpg`}

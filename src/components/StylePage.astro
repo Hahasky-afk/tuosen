@@ -1,4 +1,6 @@
 ---
+import Studio from './Studio.astro';
+import { cover, studioCodes } from '../lib/studio';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -46,8 +48,8 @@ const desc =
 
 const waText = encodeURIComponent(`${t.T.wa} ${product.code}`);
 const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${waText}`;
-const imageUrl = absoluteUrl(`/selection/${product.code}.jpg`);
-const webpThumb = `/selection/webp/${product.code}.webp`;
+const imageUrl = absoluteUrl(studioCodes.includes(product.code) ? cover(product.code) : `/selection/${product.code}.jpg`);
+const webpThumb = cover(product.code);
 const fullJpg = `/selection/${product.code}.jpg`;
 
 const productSchema = {
@@ -89,13 +91,14 @@ const productSchema = {
   ogImage={imageUrl}
   jsonLd={[organizationJsonLd(), productSchema]}
 >
+  {studioCodes.includes(product.code) && <Studio />}
   <Header locale={locale} subpath={subpath} ctaHref={`${homeHref}?style=${product.code}#contact`} />
   <main id="main" class="w detail">
     <a class="back" href={`${homeHref}#catalog`}>
       <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.125em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7" /></svg>{' '}
       {t.styleUi.back}
     </a>
-    <div class="sheet">
+    <div class="sheet" data-studio={studioCodes.includes(product.code) ? product.code : undefined}>
       <figure>
         <picture>
           <source srcset={webpThumb} type="image/webp" />
