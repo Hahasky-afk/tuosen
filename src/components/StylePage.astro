@@ -53,9 +53,7 @@ const webpThumb = cover(product.code);
 const fullJpg = `/selection/${product.code}.jpg`;
 
 const isStockBasic = product.cats.includes('basics') && !product.cats.includes('development');
-const availability = isStockBasic
-  ? 'https://schema.org/InStock'
-  : 'https://schema.org/MadeToOrder';
+const primaryCategory = catMap[product.cats[0]] || product.cats[0] || 'Apparel';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -72,6 +70,7 @@ const productSchema = {
   '@type': 'Product',
   name: `${name} (${product.code})`,
   sku: product.code,
+  category: primaryCategory,
   description: desc,
   image: imageUrl,
   url: absoluteUrl(canonicalPath),
@@ -82,19 +81,23 @@ const productSchema = {
     legalName: siteConfig.legalName,
     url: `${siteConfig.siteUrl}/`,
   },
-  offers: {
-    '@type': 'Offer',
-    url: absoluteUrl(canonicalPath),
-    availability,
-    businessFunction: 'http://purl.org/goodrelations/v1#Sell',
-    eligibleQuantity: {
-      '@type': 'QuantitativeValue',
-      minValue: siteConfig.moq,
-      unitCode: 'C62',
-      unitText: 'pieces',
+  additionalProperty: [
+    {
+      '@type': 'PropertyValue',
+      name: 'Minimum Order Quantity (MOQ)',
+      value: `${siteConfig.moq} pieces`,
     },
-    seller: { '@type': 'Organization', name: siteConfig.brand },
-  },
+    {
+      '@type': 'PropertyValue',
+      name: 'Production Type',
+      value: isStockBasic ? 'Wholesale Blank / OEM Custom' : 'OEM / ODM Made to Order',
+    },
+    {
+      '@type': 'PropertyValue',
+      name: 'Pricing Model',
+      value: 'Wholesale quote on request',
+    },
+  ],
 };
 ---
 <BaseLayout
