@@ -14,3 +14,11 @@ https://tuosen-check-ddeb8be.pages.dev/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /product-previews.json
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/studio/*
+  Cache-Control: public, max-age=31536000, immutable
+/studio/t/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
