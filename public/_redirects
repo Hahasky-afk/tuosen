@@ -200,8 +200,8 @@
 /styles/ts-125 /styles/ts-058/ 301
 /styles/ts-126/ /styles/ts-061/ 301
 /styles/ts-126 /styles/ts-061/ 301
-/styles/ts-127/ /styles/ts-020/ 301
-/styles/ts-127 /styles/ts-020/ 301
+/styles/ts-127/ /catalog/ 301
+/styles/ts-127 /catalog/ 301
 /styles/ts-128/ /styles/ts-018/ 301
 /styles/ts-128 /styles/ts-018/ 301
 /styles/ts-129/ /styles/ts-019/ 301
@@ -424,8 +424,8 @@
 /zh-cn/styles/ts-125 /zh-cn/styles/ts-058/ 301
 /zh-cn/styles/ts-126/ /zh-cn/styles/ts-061/ 301
 /zh-cn/styles/ts-126 /zh-cn/styles/ts-061/ 301
-/zh-cn/styles/ts-127/ /zh-cn/styles/ts-020/ 301
-/zh-cn/styles/ts-127 /zh-cn/styles/ts-020/ 301
+/zh-cn/styles/ts-127/ /catalog/ 301
+/zh-cn/styles/ts-127 /catalog/ 301
 /zh-cn/styles/ts-128/ /zh-cn/styles/ts-018/ 301
 /zh-cn/styles/ts-128 /zh-cn/styles/ts-018/ 301
 /zh-cn/styles/ts-129/ /zh-cn/styles/ts-019/ 301
@@ -648,8 +648,8 @@
 /zh-tw/styles/ts-125 /zh-tw/styles/ts-058/ 301
 /zh-tw/styles/ts-126/ /zh-tw/styles/ts-061/ 301
 /zh-tw/styles/ts-126 /zh-tw/styles/ts-061/ 301
-/zh-tw/styles/ts-127/ /zh-tw/styles/ts-020/ 301
-/zh-tw/styles/ts-127 /zh-tw/styles/ts-020/ 301
+/zh-tw/styles/ts-127/ /catalog/ 301
+/zh-tw/styles/ts-127 /catalog/ 301
 /zh-tw/styles/ts-128/ /zh-tw/styles/ts-018/ 301
 /zh-tw/styles/ts-128 /zh-tw/styles/ts-018/ 301
 /zh-tw/styles/ts-129/ /zh-tw/styles/ts-019/ 301
@@ -872,8 +872,8 @@
 /es/styles/ts-125 /es/styles/ts-058/ 301
 /es/styles/ts-126/ /es/styles/ts-061/ 301
 /es/styles/ts-126 /es/styles/ts-061/ 301
-/es/styles/ts-127/ /es/styles/ts-020/ 301
-/es/styles/ts-127 /es/styles/ts-020/ 301
+/es/styles/ts-127/ /catalog/ 301
+/es/styles/ts-127 /catalog/ 301
 /es/styles/ts-128/ /es/styles/ts-018/ 301
 /es/styles/ts-128 /es/styles/ts-018/ 301
 /es/styles/ts-129/ /es/styles/ts-019/ 301
@@ -1096,8 +1096,8 @@
 /pt/styles/ts-125 /pt/styles/ts-058/ 301
 /pt/styles/ts-126/ /pt/styles/ts-061/ 301
 /pt/styles/ts-126 /pt/styles/ts-061/ 301
-/pt/styles/ts-127/ /pt/styles/ts-020/ 301
-/pt/styles/ts-127 /pt/styles/ts-020/ 301
+/pt/styles/ts-127/ /catalog/ 301
+/pt/styles/ts-127 /catalog/ 301
 /pt/styles/ts-128/ /pt/styles/ts-018/ 301
 /pt/styles/ts-128 /pt/styles/ts-018/ 301
 /pt/styles/ts-129/ /pt/styles/ts-019/ 301
@@ -1320,8 +1320,8 @@
 /fr/styles/ts-125 /fr/styles/ts-058/ 301
 /fr/styles/ts-126/ /fr/styles/ts-061/ 301
 /fr/styles/ts-126 /fr/styles/ts-061/ 301
-/fr/styles/ts-127/ /fr/styles/ts-020/ 301
-/fr/styles/ts-127 /fr/styles/ts-020/ 301
+/fr/styles/ts-127/ /catalog/ 301
+/fr/styles/ts-127 /catalog/ 301
 /fr/styles/ts-128/ /fr/styles/ts-018/ 301
 /fr/styles/ts-128 /fr/styles/ts-018/ 301
 /fr/styles/ts-129/ /fr/styles/ts-019/ 301
@@ -1544,8 +1544,8 @@
 /ar/styles/ts-125 /ar/styles/ts-058/ 301
 /ar/styles/ts-126/ /ar/styles/ts-061/ 301
 /ar/styles/ts-126 /ar/styles/ts-061/ 301
-/ar/styles/ts-127/ /ar/styles/ts-020/ 301
-/ar/styles/ts-127 /ar/styles/ts-020/ 301
+/ar/styles/ts-127/ /catalog/ 301
+/ar/styles/ts-127 /catalog/ 301
 /ar/styles/ts-128/ /ar/styles/ts-018/ 301
 /ar/styles/ts-128 /ar/styles/ts-018/ 301
 /ar/styles/ts-129/ /ar/styles/ts-019/ 301
@@ -1967,3 +1967,5 @@
 /zh-tw/styles/dv-30/ /zh-tw/styles/ts-073/ 301
 /zh-tw/styles/dv-31/ /zh-tw/styles/ts-056/?shade=Stone 301
 /zh-tw/styles/dv-32/ /zh-tw/styles/ts-071/ 301
+/styles/ts-020/ /catalog/ 301
+/styles/ts-020 /catalog/ 301
