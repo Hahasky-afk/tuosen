@@ -1,0 +1,16 @@
+https://tuosen-check-ddeb8be.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+/fonts/*.woff2
+  Cache-Control: public, max-age=2592000
+/video/*
+  Cache-Control: public, max-age=86400
+/film.mp4
+  Cache-Control: public, max-age=86400
+/selection/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/selection/webp/*
+  Cache-Control: public, max-age=2592000, immutable
+/img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/product-previews.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
