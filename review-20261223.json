@@ -1,0 +1,182 @@
+{
+  "remove_styles": [
+    "TS-020"
+  ],
+  "decisions": [
+    {
+      "index": 1,
+      "file": "TS-063-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 2,
+      "file": "TS-063-02.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 3,
+      "file": "TS-060-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 4,
+      "file": "TS-060-03.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 5,
+      "file": "TS-060-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 6,
+      "file": "TS-010-c1-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 7,
+      "file": "TS-023-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 8,
+      "file": "TS-023-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 9,
+      "file": "TS-023-c2-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 10,
+      "file": "TS-023-c3-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 11,
+      "file": "TS-023-c1-02.webp",
+      "action": "keep_original"
+    },
+    {
+      "index": 12,
+      "file": "TS-023-c1-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 13,
+      "file": "TS-045-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 14,
+      "file": "TS-045-04.webp",
+      "action": "keep_original"
+    },
+    {
+      "index": 15,
+      "file": "TS-020-01.webp",
+      "action": "remove_style"
+    },
+    {
+      "index": 16,
+      "file": "TS-020-04.webp",
+      "action": "remove_style"
+    },
+    {
+      "index": 17,
+      "file": "TS-029-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 18,
+      "file": "TS-007-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 19,
+      "file": "TS-003-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 20,
+      "file": "TS-008-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 21,
+      "file": "TS-009-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 22,
+      "file": "TS-078-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 23,
+      "file": "TS-075-01.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 24,
+      "file": "TS-006-c3-04.webp",
+      "action": "keep_original"
+    },
+    {
+      "index": 25,
+      "file": "TS-006-c4-04.webp",
+      "action": "keep_original"
+    },
+    {
+      "index": 26,
+      "file": "TS-006-c5-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 27,
+      "file": "TS-030-c1-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 28,
+      "file": "TS-030-c2-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 29,
+      "file": "TS-030-c3-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 30,
+      "file": "TS-014-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 31,
+      "file": "TS-014-05.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 32,
+      "file": "TS-025-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 33,
+      "file": "TS-031-c1-04.webp",
+      "action": "use_new"
+    },
+    {
+      "index": 34,
+      "file": "TS-039-04.webp",
+      "action": "keep_original"
+    },
+    {
+      "index": 35,
+      "file": "TS-043-04.webp",
+      "action": "use_new"
+    }
+  ]
+}

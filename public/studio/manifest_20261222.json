@@ -4,349 +4,279 @@
     "color": "Black",
     "view": "01",
     "live_path": "/studio/TS-063-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-063-01.webp",
     "group": "P0",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-063-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-063-01.webp?v=261222p",
+    "local_path": "public/studio/TS-063-01.webp"
   },
   {
     "code": "TS-063",
     "color": "Black",
     "view": "02",
     "live_path": "/studio/TS-063-02.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-063-02.webp",
     "group": "P0",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-063-02.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-063-02.webp?v=261222p",
+    "local_path": "public/studio/TS-063-02.webp"
   },
   {
     "code": "TS-060",
     "color": "Heather grey",
     "view": "01",
     "live_path": "/studio/TS-060-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-060-01.webp",
     "group": "P0",
     "needs_sample_check": true,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-060-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-060-01.webp?v=261222p",
+    "local_path": "public/studio/TS-060-01.webp"
   },
   {
     "code": "TS-060",
     "color": "Heather grey",
     "view": "03",
     "live_path": "/studio/TS-060-03.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-060-03.webp",
     "group": "P0",
     "needs_sample_check": true,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-060-03.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-060-03.webp?v=261222p",
+    "local_path": "public/studio/TS-060-03.webp"
   },
   {
     "code": "TS-060",
     "color": "Heather grey",
     "view": "04",
     "live_path": "/studio/TS-060-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-060-04.webp",
     "group": "P0",
     "needs_sample_check": true,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-060-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-060-04.webp?v=261222p",
+    "local_path": "public/studio/TS-060-04.webp"
   },
   {
     "code": "TS-010",
     "color": "White",
     "view": "04",
     "live_path": "/studio/TS-010-c1-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-010-c1-04.webp",
     "group": "P0",
     "needs_sample_check": true,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-010-c1-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-010-c1-04.webp?v=261222p",
+    "local_path": "public/studio/TS-010-c1-04.webp"
   },
   {
     "code": "TS-023",
     "color": "Lime",
     "view": "01",
     "live_path": "/studio/TS-023-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-023-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-023-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-023-01.webp?v=261222p",
+    "local_path": "public/studio/TS-023-01.webp"
   },
   {
     "code": "TS-023",
     "color": "Lime",
     "view": "04",
     "live_path": "/studio/TS-023-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-023-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-023-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-023-04.webp?v=261222p",
+    "local_path": "public/studio/TS-023-04.webp"
   },
   {
     "code": "TS-023",
     "color": "Grey & yellow",
     "view": "04",
     "live_path": "/studio/TS-023-c2-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-023-c2-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-023-c2-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-023-c2-04.webp?v=261222p",
+    "local_path": "public/studio/TS-023-c2-04.webp"
   },
   {
     "code": "TS-023",
     "color": "Grey & burgundy",
     "view": "04",
     "live_path": "/studio/TS-023-c3-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-023-c3-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-023-c3-04.webp?v=261222p"
-  },
-  {
-    "code": "TS-023",
-    "color": "Navy, curved seam",
-    "view": "02",
-    "live_path": "/studio/TS-023-c1-02.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-023-c1-02.webp",
-    "group": "P1",
-    "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-023-c1-02.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-023-c3-04.webp?v=261222p",
+    "local_path": "public/studio/TS-023-c3-04.webp"
   },
   {
     "code": "TS-023",
     "color": "Navy, curved seam",
     "view": "04",
     "live_path": "/studio/TS-023-c1-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-023-c1-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-023-c1-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-023-c1-04.webp?v=261222p",
+    "local_path": "public/studio/TS-023-c1-04.webp"
   },
   {
     "code": "TS-045",
     "color": "White & red",
     "view": "01",
     "live_path": "/studio/TS-045-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-045-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-045-01.webp?v=261222p"
-  },
-  {
-    "code": "TS-045",
-    "color": "White & red",
-    "view": "04",
-    "live_path": "/studio/TS-045-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-045-04.webp",
-    "group": "P1",
-    "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-045-04.webp?v=261222p"
-  },
-  {
-    "code": "TS-020",
-    "color": "Marine print",
-    "view": "01",
-    "live_path": "/studio/TS-020-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-020-01.webp",
-    "group": "P1",
-    "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-020-01.webp?v=261222p"
-  },
-  {
-    "code": "TS-020",
-    "color": "Marine print",
-    "view": "04",
-    "live_path": "/studio/TS-020-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-020-04.webp",
-    "group": "P1",
-    "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-020-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-045-01.webp?v=261222p",
+    "local_path": "public/studio/TS-045-01.webp"
   },
   {
     "code": "TS-029",
     "color": "Royal blue",
     "view": "01",
     "live_path": "/studio/TS-029-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-029-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-029-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-029-01.webp?v=261222p",
+    "local_path": "public/studio/TS-029-01.webp"
   },
   {
     "code": "TS-007",
     "color": "Mint",
     "view": "01",
     "live_path": "/studio/TS-007-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-007-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-007-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-007-01.webp?v=261222p",
+    "local_path": "public/studio/TS-007-01.webp"
   },
   {
     "code": "TS-003",
     "color": "White",
     "view": "01",
     "live_path": "/studio/TS-003-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-003-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-003-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-003-01.webp?v=261222p",
+    "local_path": "public/studio/TS-003-01.webp"
   },
   {
     "code": "TS-008",
     "color": "White",
     "view": "01",
     "live_path": "/studio/TS-008-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-008-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-008-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-008-01.webp?v=261222p",
+    "local_path": "public/studio/TS-008-01.webp"
   },
   {
     "code": "TS-009",
     "color": "Black & brown",
     "view": "01",
     "live_path": "/studio/TS-009-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-009-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-009-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-009-01.webp?v=261222p",
+    "local_path": "public/studio/TS-009-01.webp"
   },
   {
     "code": "TS-078",
     "color": "Black & lime",
     "view": "01",
     "live_path": "/studio/TS-078-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-078-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-078-01.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-078-01.webp?v=261222p",
+    "local_path": "public/studio/TS-078-01.webp"
   },
   {
     "code": "TS-075",
     "color": "Black",
     "view": "01",
     "live_path": "/studio/TS-075-01.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-075-01.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-075-01.webp?v=261222p"
-  },
-  {
-    "code": "TS-006",
-    "color": "Washed blue",
-    "view": "04",
-    "live_path": "/studio/TS-006-c3-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-006-c3-04.webp",
-    "group": "P1",
-    "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-006-c3-04.webp?v=261222p"
-  },
-  {
-    "code": "TS-006",
-    "color": "Rust, layered hem",
-    "view": "04",
-    "live_path": "/studio/TS-006-c4-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-006-c4-04.webp",
-    "group": "P1",
-    "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-006-c4-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-075-01.webp?v=261222p",
+    "local_path": "public/studio/TS-075-01.webp"
   },
   {
     "code": "TS-006",
     "color": "Grey, no pocket",
     "view": "04",
     "live_path": "/studio/TS-006-c5-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-006-c5-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-006-c5-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-006-c5-04.webp?v=261222p",
+    "local_path": "public/studio/TS-006-c5-04.webp"
   },
   {
     "code": "TS-030",
     "color": "Butter yellow",
     "view": "04",
     "live_path": "/studio/TS-030-c1-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-030-c1-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-030-c1-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-030-c1-04.webp?v=261222p",
+    "local_path": "public/studio/TS-030-c1-04.webp"
   },
   {
     "code": "TS-030",
     "color": "Pink",
     "view": "04",
     "live_path": "/studio/TS-030-c2-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-030-c2-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-030-c2-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-030-c2-04.webp?v=261222p",
+    "local_path": "public/studio/TS-030-c2-04.webp"
   },
   {
     "code": "TS-030",
     "color": "Grey, line print",
     "view": "04",
     "live_path": "/studio/TS-030-c3-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-030-c3-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-030-c3-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-030-c3-04.webp?v=261222p",
+    "local_path": "public/studio/TS-030-c3-04.webp"
   },
   {
     "code": "TS-014",
     "color": "Heather grey",
     "view": "04",
     "live_path": "/studio/TS-014-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-014-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-014-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-014-04.webp?v=261222p",
+    "local_path": "public/studio/TS-014-04.webp"
   },
   {
     "code": "TS-014",
     "color": "Heather grey",
     "view": "05",
     "live_path": "/studio/TS-014-05.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-014-05.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-014-05.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-014-05.webp?v=261222p",
+    "local_path": "public/studio/TS-014-05.webp"
   },
   {
     "code": "TS-025",
     "color": "Washed black",
     "view": "04",
     "live_path": "/studio/TS-025-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-025-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-025-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-025-04.webp?v=261222p",
+    "local_path": "public/studio/TS-025-04.webp"
   },
   {
     "code": "TS-031",
     "color": "Slate blue",
     "view": "04",
     "live_path": "/studio/TS-031-c1-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-031-c1-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-031-c1-04.webp?v=261222p"
-  },
-  {
-    "code": "TS-039",
-    "color": "Light green",
-    "view": "04",
-    "live_path": "/studio/TS-039-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-039-04.webp",
-    "group": "P1",
-    "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-039-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-031-c1-04.webp?v=261222p",
+    "local_path": "public/studio/TS-031-c1-04.webp"
   },
   {
     "code": "TS-043",
     "color": "Grey & burgundy",
     "view": "04",
     "live_path": "/studio/TS-043-04.webp",
-    "local_path": "/Users/xiaomianyang/tuosen-ops/收件箱/2026-12-22_官网终修候选图/TS-043-04.webp",
     "group": "P1",
     "needs_sample_check": false,
-    "source_url": "https://www.tuosenapparel.com/studio/TS-043-04.webp?v=261222p"
+    "source_url": "https://www.tuosenapparel.com/studio/TS-043-04.webp?v=261222p",
+    "local_path": "public/studio/TS-043-04.webp"
   }
 ]
